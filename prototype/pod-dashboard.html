@@ -765,7 +765,6 @@ h2 .cd { font-size: 12px; margin-left: 8px; vertical-align: 3px; }
 .tree .hb .cd, .hb.cpr .cd, .fb-leg .cd { border-left-width: 0; background: transparent; padding: 0 4px 0 0; color: var(--muted); }
 
 /* ---------- v24: alur POD sebagai langkah bertanya ---------- */
-.flow-intro { color: var(--muted); font-size: 13px; margin: 0 0 14px; max-width: 90ch; }
 .st { margin-bottom: 20px; }
 .st-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 8px; }
 .st-h h3 { margin: 0; font-size: 14px; color: var(--ink); }
@@ -797,6 +796,50 @@ h2 .cd { font-size: 12px; margin-left: 8px; vertical-align: 3px; }
 .fm.f-nd { border-left-style: dashed; }
 .st-leg .fm, .st-chip .fm, .tree .hb .fm, .fb-leg .fm { display: none; }
 .dlg-title .fm { height: 18px; vertical-align: -1px; }
+
+/* ---------- v27: peran teks — tiap peran beda ukuran/tebal/warna DAN posisi ----------
+   judul bagian 18/700 di pita · deskripsi 13/400 muted tepat di bawah judulnya · subjudul 15/700 + garis kiri
+   label angka 13.5/600 tinta · angka 30 & 24 /700 · isi & poin 13.5 · keterangan 12.5 muted · kaki bagian 12 muted di bawah garis putus */
+:root { --t-value: 30px; --t-value-2: 24px; --t-title: 18px; --t-sub: 15px; --t-body: 13.5px; --t-desc: 13px; --t-meta: 12.5px; --t-foot: 12px; }
+/* judul bagian: pita, deskripsi di baris kedua sejajar teks judul, Excel di kanan */
+.sec { padding: 16px 0 16px; }
+.sec > .sec-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 0; align-items: center; padding: 7px 14px; margin-bottom: 14px; }
+.sec-h h2 { grid-column: 1; font-size: var(--t-title); font-weight: 700; line-height: 1.25; }
+.sec-h .sec-m { grid-column: 1; grid-row: 2; padding-left: 30px; font-size: var(--t-desc); line-height: 1.35; color: var(--muted); }
+.sec-h .xbtn { grid-column: 2; grid-row: 1 / span 2; margin-left: 0; }
+/* judul bukan tautan: garis titik diganti tanda (i); hint tetap lewat hover/fokus */
+h2 .term { text-decoration: none; }
+h2 .term::after { content: "i"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 8px; border: 1px solid var(--muted); border-radius: 50%; color: var(--muted); font-size: 10.5px; font-weight: 700; vertical-align: 2px; }
+h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.rules-box > .sec-sum { font-size: var(--t-title); font-weight: 700; }
+/* subjudul: SATU gaya untuk semua (1.1, 2.1, 3.1–3.6, 5.1–5.2) */
+.sub-h, h3.sub-h, .st-h h3.sub-h, .tg-k.sub-h { display: block; font-size: var(--t-sub); font-weight: 700; color: var(--ink); line-height: 1.35; margin: 0 0 10px; }
+/* deskripsi subjudul: baris tepat di bawahnya, garis kiri bersambung = satu blok judul */
+.sub-d { display: block; border-left: 3px solid var(--ink); padding: 2px 0 1px 8px; margin: 0 0 12px; font-size: var(--t-desc); line-height: 1.4; color: var(--muted); }
+.sub-h + .sub-d { margin-top: -10px; }
+.st-h, .tg-h { display: block; margin-bottom: 0; }
+.fd-sub.sub-d { margin-bottom: 10px; }
+/* label angka (nama yang diukur) = tinta tebal; keterangan di bawah/samping angka = muted */
+.k-l, .tg-l { font-size: var(--t-body); font-weight: 600; color: var(--ink); }
+.k-v b { font-size: var(--t-value); font-weight: 700; }
+.tg-v b { font-size: var(--t-value-2); font-weight: 700; }
+.k-v .kv, .k-c, .tg-v span { font-size: var(--t-meta); font-weight: 400; color: var(--muted); }
+.tg-c { font-size: var(--t-body); }
+/* poin "Perlu tindakan": kotak bergaris + daftar berbutir (bukan kalimat panjang) */
+.verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: var(--t-body); }
+.verdict > b { margin-right: 0; }
+.verdict .sep { display: none; }
+.verdict .go { position: relative; display: inline-block; min-height: 24px; padding: 2px 0 2px 13px; box-sizing: border-box; }
+.verdict .go::before { content: ""; position: absolute; left: 0; top: calc(2px + .55em); width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+/* kaki bagian: legenda & catatan — garis putus di atas, kecil, muted, grup utuh */
+.legend { margin-top: 18px; padding-top: 10px; border-top: 1px dashed var(--line); gap: 6px 26px; font-size: var(--t-foot); color: var(--muted); }
+.legend .lg-gap { display: none; }
+.lg-g { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.legend .lg { color: var(--muted); }
+.legend .lg-k { color: var(--ink); font-weight: 600; }
+.legend .lg i { width: 10px; height: 10px; }
+.map-note { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: var(--t-foot); }
+@media (max-width: 640px) { .sec-h .sec-m { grid-column: 1 / -1; padding-left: 0; margin-top: 4px; } .sec-h .xbtn { grid-row: 1; } .verdict { padding: 10px 12px; } }
 </style>
 
 <div class="wrap">
@@ -1038,7 +1081,7 @@ const T = {
   'map.title': ['Where POD not returned are · per main branch', 'Sebaran POD belum balik · per cabang utama'],
   'map.tip': ['Each circle = POD not returned that belong to one main branch (its sub-branches and sites included), placed at the main branch. Size = AWB, colours = age. Click a circle for its AWB list.', 'Setiap lingkaran = POD belum balik milik satu cabang utama (termasuk sub-cabang & site di bawahnya), di lokasi cabang utama. Ukuran = AWB, warna = umur. Klik lingkaran untuk daftar AWB-nya.'],
   'map.sub': ['dot = main branch · size = AWB · colour = age', 'titik = cabang utama · ukuran = AWB · warna = umur'],
-  'map.top': ['Main branches with most not returned', 'Cabang utama dengan belum balik terbanyak'],
+  'map.top': ['Top main branches', 'Cabang utama terbanyak'],
   'map.none': ['Not on the map: {n} AWB · {v}', 'Belum di peta: {n} AWB · {v}'], 'map.off': ['Not on the map', 'Belum di peta'],
   'map.sug': ['{n} branches: nearest main branch (provisional)', '{n} cabang: cabang utama terdekat (sementara)'],
   'tp.kids': ['Member branches with most not returned · {n} branches', 'Cabang anggota terbanyak · {n} cabang'], 'tp.usulan': ['Grouping is provisional (nearest main branch).', 'Pengelompokan sementara (cabang utama terdekat).'],
@@ -1063,8 +1106,7 @@ const T = {
   'kx.kirim': ['{p} of {n} shipments · {x} not delivered yet', '{p} dari {n} kiriman · {x} belum terkirim'],
   'kx.crit': ['{n} purple ({p}) · limit {m}%', '{n} ungu ({p}) · batas {m}%'],
   'lg.k': ['Colour', 'Warna'], 'lg.when': ['Back in', 'Balik di'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['below · late', 'di bawah · terlambat'],
-  'fl.sub': ['read top to bottom', 'baca dari atas ke bawah'],
-  'st.intro': ['Each step splits the previous one into two. Percentages are always of the previous step (= 100%). Click any number for its AWB list.', 'Setiap langkah memecah langkah sebelumnya menjadi dua. Persen selalu dari langkah sebelumnya (= 100%). Klik angka mana pun untuk daftar AWB-nya.'],
+  'fl.sub': ['Read top to bottom: each step splits the previous one; % is always of the previous step (= 100%). Click any number for its AWB list.', 'Baca dari atas ke bawah: setiap langkah memecah langkah sebelumnya; persen selalu dari langkah sebelumnya (= 100%). Klik angka untuk daftar AWB-nya.'],
   'st.from': ['From', 'Dari'], 'st.next': ['see {x}', 'lanjut di {x}'], 'st.when': ['Returned in:', 'Kembali di:'],
   'st.q1': ['Delivered yet?', 'Sudah terkirim?'], 'st.q2': ['Must the POD come back?', 'Wajib POD balik?'], 'st.q3': ['Is the POD back?', 'POD sudah balik?'],
   'st.q4': ['Returned: which checkpoint has it reached?', 'Sudah balik: sampai tahap mana?'], 'st.q5': ['Not returned: where is it stuck?', 'Belum balik: tertahan di mana?'],
@@ -1571,14 +1613,16 @@ function renderNow() {
     <span class="tg-v"><b class="${k !== 'm0' && S2.met && S2.rows.length ? 't-ok' : ''}">${S2.p == null ? '–' : fp(S2.p)}</b> <span>${t('tg.back')} · ${k === 'm0' ? t('tg.t0') : k === 'm2' ? t('tg.t100') : t('tg.tgt', { t: TARGET.m1 })}</span></span>
     <span class="k-bar">${k === 'm0' ? track(S2.p, 'var(--data-ret)') : track(S2.p, S2.met ? 'var(--success)' : 'hollow', TARGET[k])}</span>
     <span class="tg-c">${S2.out.length ? `${go({ node: 'belum', coh: k }, `<b>${esc(t('tg.left', { n: fmt(S2.out.length) }))}</b> <small>${rp(sumV(S2.out))}</small>`, 'tg-left', rp(sumV(S2.out), true))}` : `<span class="t-ok">${esc(t(S2.rows.length ? 'tg.done' : 'tg.none'))}</span>`}${S2.nd.length ? `<br>${go({ node: 'ND', coh: k, rq: 1 }, esc(t(k === 'm0' ? 'tg.nd0' : 'tg.nd', { n: fmt(S2.nd.length) })), 'tg-nd', `${t('tg.nd', { n: fmt(S2.nd.length) })} · ${rp(sumV(S2.nd), true)}`)}` : ''}</span></div>`;
-  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k sub-h"><span class="no">2.1</span>${t('tg.title')}</span><span class="sec-m">${t('tg.sub')}</span></div>${tg('m0', cohStats('m0'))}${tg('m1', T1)}${tg('m2', T2)}`;
+  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k sub-h"><span class="no">2.1</span>${t('tg.title')}</span><span class="sub-d">${t('tg.sub')}</span></div>${tg('m0', cohStats('m0'))}${tg('m1', T1)}${tg('m2', T2)}`;
 }
 
 function renderLegend() {
   const sw = (cls, txt, tip) => `<span class="lg" data-tip="${esc(tip || '')}"><i class="${cls}"></i>${esc(txt)}</span>`;
-  $('#legend').innerHTML = `<span class="lg-k">${t('lg.k')}</span>${sw('c-ret', nl('sudah'))}${sw('c-none', nl('tidak'))}${sw('c-nd', nl('ND'))}<span class="lg-gap"></span><span class="lg-k">${t('lg.when')}</span>${[0, 1, 2, 3].map(k => sw('c-ret c-r' + k, k < 3 ? `M+${k}` : '>M+2', nl('r' + k))).join('')}<span class="lg-gap"></span><span class="lg-k">${t('lg.age')}</span>`
-    + SEV.map(x => sw('bg-' + x.k, `${L(x.label)} ${rangeTxt(x, 6)}`, `${L(x.short)}. ${sevRanges(x)}`)).join('') + `<span class="lg-n">${t('lg.sla')}</span>`
-    + `<span class="lg-gap"></span><span class="lg-k">${t('lg.tgt')}</span>${sw('bg-ok', t('lg.met'))}${sw('bg-late', t('lg.below'))}`;
+  const grp = (k, items) => `<span class="lg-g"><span class="lg-k">${t(k)}</span>${items}</span>`;
+  $('#legend').innerHTML = grp('lg.k', sw('c-ret', nl('sudah')) + sw('c-none', nl('tidak')) + sw('c-nd', nl('ND')))
+    + grp('lg.when', [0, 1, 2, 3].map(k => sw('c-ret c-r' + k, k < 3 ? `M+${k}` : '>M+2', nl('r' + k))).join(''))
+    + grp('lg.age', SEV.map(x => sw('bg-' + x.k, `${L(x.label)} ${rangeTxt(x, 6)}`, `${L(x.short)}. ${sevRanges(x)}`)).join('') + `<span class="lg-n">${t('lg.sla')}</span>`)
+    + grp('lg.tgt', sw('bg-ok', t('lg.met')) + sw('bg-late', t('lg.below')));
 }
 
 function prevRows() { const [a, b] = range(), len = b - a + 1; return ROWS.filter(r => r.pos >= a - len && r.pos <= a - 1 && inDims(r)); }
@@ -1653,7 +1697,7 @@ function renderFlow(cnt) {
   const leg = (id, par, next) => `<button type="button" class="st-leg" ${at(id, par)}><i class="sw-i ${VIS[id]}"></i>${fm(id)}<span class="st-l">${esc(nl(id))}</span>${amt(N(id), V(id))}<span class="pc">${pcOf(id, par)}</span>${next ? `<span class="st-nx">↓ ${t('st.next', { x: next })}</span>` : ''}</button>`;
   const step = (no, q, from, bar, legs, extra = '') => `<div class="st" data-step="${no}">
     <div class="st-h"><h3 class="sub-h"><span class="no">${no}</span>${esc(t(q))}</h3>
-      <span class="st-from">${t('st.from')} <button type="button" class="go" ${at(from, NODE[from].p)}>${fm(from)}${esc(nl(from))} · ${fmt(N(from))} AWB · ${rp(V(from))}</button> = 100%</span></div>
+      <span class="st-from sub-d">${t('st.from')} <button type="button" class="go" ${at(from, NODE[from].p)}>${fm(from)}${esc(nl(from))} · ${fmt(N(from))} AWB · ${rp(V(from))}</button> = 100%</span></div>
     <div class="st-bar">${bar}</div><div class="st-legs">${legs}</div>${extra}</div>`;
   // langkah 3: sudah balik dipecah menurut kapan kembali (M+n dari bulan POS)
   const when = [0, 1, 2, 3].map(k => `<span class="c-ret c-r${k}" style="flex:${N('r' + k)} 0 0" data-open="${spec({ node: 'r' + k })}" data-tip="${esc(tip('r' + k, 'balik'))}"></span>`).join('');
@@ -1669,7 +1713,7 @@ function renderFlow(cnt) {
   const bl = N('belum') || 1;
   const sts = ['MDP', 'PODC', 'REDOC', 'UPLOAD'].map(id => { const rr = cnt[id], w = pct(rr.length, bl);
     return `<button type="button" class="hb f-open${rr.length ? '' : ' zero'}" ${at(id, 'belum')}><span class="hb-l">${fm(id)}${esc(nl(id))}</span><span class="hb-t"><span class="hb-fill agestack" style="width:${w}%">${ageSegs(rr)}</span></span>${amt(rr.length, sumV(rr))}<span class="pc">${fp(w)}</span></button>`; }).join('');
-  const panel = (no, q, from, body) => `<div class="fd-col tree"><h3 class="sub-h"><span class="no">${no}</span>${esc(t(q))}</h3><p class="fd-sub">${t('st.from')} ${fm(from)}${esc(nl(from))} · ${fmt(N(from))} AWB = 100%</p>${body}</div>`;
+  const panel = (no, q, from, body) => `<div class="fd-col tree"><h3 class="sub-h"><span class="no">${no}</span>${esc(t(q))}</h3><p class="fd-sub sub-d">${t('st.from')} ${fm(from)}${esc(nl(from))} · ${fmt(N(from))} AWB = 100%</p>${body}</div>`;
   // 3.6 Intracity / Domestik (POD balik terkirim per rute)
   const sc = scope => {
     const b2 = cnt.balik.filter(r => r.scope === scope), sd = b2.filter(r => r.grp === 'S'), blr = b2.filter(r => r.grp === 'D'), otn = sd.filter(r => !r.over);
@@ -1678,7 +1722,7 @@ function renderFlow(cnt) {
       <span class="sc-bar">${sd.length ? `<span class="c-ret" style="flex:${sd.length} 0 0" data-open="${spec({ node: 'sudah', scope })}" data-tip="${esc(`${t('sc.' + scope)} · ${nl('sudah')}: ${fmt(sd.length)} AWB · ${rp(sumV(sd), true)}`)}"></span>` : ''}${blr.length ? `<span class="agestack" style="flex:${blr.length} 0 0">${ageSegs(blr, { node: 'belum', scope })}</span>` : ''}</span>
       <span class="sc-v">${go({ node: 'sudah', scope }, esc(t('sc.ret', { p: fp(pct(sd.length, b2.length)) })))}<span class="sep">·</span>${go({ node: 'sudah', ot: true, scope }, esc(t('sc.ot', { p: fp(pct(otn.length, sd.length)) })))}</span></div>`;
   };
-  $('#flow').innerHTML = `<p class="flow-intro">${t('st.intro')}</p>${steps}
+  $('#flow').innerHTML = `${steps}
     <div class="fd">${panel('3.4', 'st.q4', 'sudah', cps)}${panel('3.5', 'st.q5', 'belum', sts)}</div>
     <div class="scs"><h3 class="sub-h"><span class="no">3.6</span>${t('fl.sc')}</h3>${sc('INTRACITY')}${sc('DOMESTIK')}</div>`;
 }

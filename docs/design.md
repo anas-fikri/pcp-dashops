@@ -282,3 +282,43 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - Disembunyikan di tempat yang sudah berwarna (legenda langkah, chip M+n, baris status, legenda) agar tidak ganda.
 - Excel: kolom "Kode" dihapus; urutan baris Performance POD tetap mengikuti hierarki.
 - **Jangan:** memperkenalkan singkatan/kode baru untuk kelompok data; pakai nama + penanda warna.
+
+## v27 — peran teks & anatomi bagian (30 Nov 2026)
+**Masalah (dari user):** sulit membedakan judul, isi, poin, footer section, dan deskripsi. Audit gaya terhitung (Playwright, 1440px) menemukan 26 kombinasi gaya di rentang 11–16 px. Rinciannya:
+- Judul bagian 16 px hanya 1 px lebih besar dari kalimat "Perlu tindakan" (15 px).
+- Subjudul punya 3 gaya: 14/700 tinta (3.1–3.3), 12/700 abu (1.1, 3.4–3.6, 5.1–5.2), dan 14/600 (2.1). Gaya 14/700 sama persis dengan angka baris.
+- Label KPI (13 abu) sama dengan keterangan di bawahnya.
+- Legenda (12.5, warna tinta) sama dengan isi.
+- Deskripsi menempel sebaris dengan judulnya.
+
+**Aturan:** setiap peran berbeda dari tetangganya minimal di **dua** hal dari ukuran, tebal, warna, dan **posisi/wadah**. Nilainya ada di `tokens.json` → `font.role`, dan di CSS → `var(--t-*)`.
+
+| Peran | Token | Gaya | Posisi / wadah |
+|---|---|---|---|
+| Angka utama | `font.role.value` / `value-2` | 30 / 24 px · 700 · tinta | di bawah labelnya |
+| Judul bagian | `font.role.title` | 18 px · 700 · tinta | pita `--soft` + nomor blok; hint lewat tanda (i), **tanpa garis titik** (judul bukan tautan) |
+| Deskripsi | `font.role.desc` | 13 px · 400 · muted | **baris sendiri tepat di bawah** judul/subjudulnya (di pita, atau bersambung garis kiri subjudul) |
+| Subjudul | `font.role.sub` | 15 px · 700 · tinta | garis kiri 3 px + nomor bergaris; **satu gaya untuk semua** (1.1, 2.1, 3.1–3.6, 5.1–5.2) |
+| Label angka/kolom | `font.role.label` | 13.5 px · 600 · tinta | di atas angka |
+| Isi & poin | `font.role.body` | 13.5 px · 400/600 · tinta | baris data; poin = butir di kotak "Perlu tindakan" |
+| Keterangan | `font.role.meta` | 12.5 px · 400 · muted | menempel di angka (Rp, %, "dari X") |
+| Kaki bagian | `font.role.foot` | 12 px · 400 · muted (nama grup 600 tinta) | paling bawah bagian, di bawah **garis putus** (`.legend`, `.map-note`) |
+
+**Anatomi satu bagian (urutan tetap):**
+1. Pita: nomor, judul, (i), dan Excel; deskripsi di baris kedua.
+2. Poin (opsional): kotak bergaris tipis `--line` berlatar `--card`, berisi label tebal dan butir. Tanpa titik pemisah kalimat; tiap butir ≥ 24 px.
+3. Angka utama.
+4. Subjudul dan deskripsinya.
+5. Isi.
+6. Kaki bagian.
+
+- Deskripsi Alur POD yang tadinya dua tempat (pita + paragraf pembuka) kini cukup satu, di pita.
+- Subjudul 1.1 dipendekkan menjadi "Cabang utama terbanyak", karena judul bagian sudah menyebut "POD belum balik".
+- Legenda dibagi 4 grup utuh (`.lg-g`): Warna · Balik di · Umur · Target. Baris yang terlalu panjang patah di antara grup, bukan di tengah grup.
+- Kerapatan: `.sec` padding 16/16 dan pita 7/14 px, supaya peta tetap muat di layar pertama 1366×768 (bawah peta 766 px).
+- HP: Excel di baris judul, deskripsi selebar pita.
+- **Jangan:**
+  - membuat ukuran teks di luar `font.role`;
+  - menaruh deskripsi sebaris dengan judul;
+  - memberi subjudul gaya lain;
+  - menaruh legenda di tengah isi.

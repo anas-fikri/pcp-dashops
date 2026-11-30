@@ -122,6 +122,19 @@ Masukan pengguna: masih terlalu rumit, terlalu banyak yang harus diklik; AWB dan
 
 **v26 — tanpa kode hierarki (30 Nov 2026).** Masukan user: hindari istilah A1a, A1b, dll. Semua kode teks dihapus (angka utama, langkah 3.1–3.6, legenda, judul & jejak detail, posisi AWB, Aturan, kolom "Kode" di Excel). Kelompok kini ditandai garis warna keluarga di kiri label (tinta = induk, biru = sudah balik, warna umur = belum balik, abu = bukan POD balik, putus-putus = belum terkirim). Catatan v22–v25 di atas adalah riwayat; kode yang disebut di sana sudah tidak dipakai. *Verifikasi:* E2E v26 **99/99** (cek baru: tidak ada pola kode di teks halaman maupun detail, penanda garis di angka utama & judul detail, urutan langkah per id node). axe 0 pelanggaran.
 
+**v27 — peran teks & anatomi bagian (30 Nov 2026).** Masukan user: sulit membedakan judul, isi, poin, footer section, dan deskripsi. Mode re-verifikasi SCR-DSH-001 dengan audit gaya terhitung. Perubahannya:
+- 9 peran teks (`font.role`) masing-masing punya gaya dan posisi tetap.
+- Semua subjudul memakai satu gaya; dulu ada 3.
+- Deskripsi di baris sendiri di bawah judulnya.
+- "Perlu tindakan" jadi kotak berbutir.
+- Legenda jadi kaki bagian bergaris putus dengan 4 grup.
+- Judul bagian tanpa garis titik; hint lewat tanda (i).
+
+Lihat `design.md` v27. *Verifikasi:*
+- E2E v27 **105/105**. 6 cek baru: subjudul satu gaya; urutan ukuran angka > judul > subjudul > label > deskripsi > keterangan > kaki; deskripsi di bawah judulnya; label ≠ keterangan; legenda di kaki bergaris putus; poin ≥ 24 px.
+- axe 0 pelanggaran (6 kondisi).
+- Target sentuh < 24 px di HP turun dari 5 menjadi 1. Yang tersisa ikon (i) 17 px, yang area kliknya 33 px.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

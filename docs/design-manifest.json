@@ -44,17 +44,27 @@
         "neutral_section_bands": true,
         "flow_question_steps": true,
         "map_by_main_branch": true,
-        "group_colour_line_markers": true
+        "group_colour_line_markers": true,
+        "text_roles": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-11-30",
-        "reason": "v26: kode hierarki (A1a dst.) dihapus dari layar, detail, Aturan, dan Excel; kelompok ditandai garis warna keluarga",
+        "reason": "v27: peran teks (font.role) & anatomi bagian — judul/deskripsi/subjudul/label/isi/keterangan/kaki bagian dibedakan ukuran, tebal, warna, dan posisi",
         "conformance": "pass",
-        "e2e": "99/99 (suite v26)",
+        "e2e": "105/105 (suite v27)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
-      }
+      },
+      "escalations": [
+        {
+          "date": "2026-11-30",
+          "type": "design-system-amendment",
+          "target": "docs/design.md v27 + docs/tokens.json font.role",
+          "summary": "Skala peran teks baru (9 peran) menggantikan font.size lama untuk teks baru; diterapkan atas permintaan user",
+          "status": "applied"
+        }
+      ]
     },
     "SCR-DSH-002": {
       "name": "Daftar AWB (modal)",
