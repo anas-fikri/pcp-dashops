@@ -38,6 +38,19 @@ return [
         'DOMESTIK' => (int) env('POD_SLA_DOMESTIK_DAYS', 10),
     ],
 
+    // Target performa (persen). Dasar: docs/pod-dashboard-spec.md §4.
+    // Target pengembalian dihitung per bulan tanggal POS (kohort), dua tingkat:
+    //  - kiriman bulan lalu minimal return_last_month_pct sudah balik (bisa diatur),
+    //  - kiriman 2 bulan lalu atau lebih lama wajib return_older_pct = 100.
+    // [ASUMSI] nilai awal 90 untuk bulan lalu; tetapkan bersama tim bisnis.
+    'targets' => [
+        'on_time_pct' => (float) env('POD_TARGET_ON_TIME_PCT', 80),
+        'purple_max_pct' => (float) env('POD_TARGET_PURPLE_MAX_PCT', 15),
+        'return_last_month_pct' => (float) env('POD_TARGET_RETURN_LAST_MONTH_PCT', 90),
+        'return_older_pct' => 100,
+        'cohort_date' => 'pos_date',
+    ],
+
     // Periode default (berdasarkan tanggal kirim) bila filter tanggal kosong.
     'default_period_days' => (int) env('POD_DEFAULT_PERIOD_DAYS', 90),
 

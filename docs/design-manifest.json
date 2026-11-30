@@ -13,12 +13,12 @@
       "source": "prototype/pod-dashboard.html (#s-map peta, #s-now, #s-tree alur, #s-aging, #s-rank; detail #dialog; v21)",
       "spec": "docs/features/FEAT-001-pod-dashboard/ui-design.md#scr-dsh-001--dashboard-ringkasan",
       "contracts": [
-        "/api/pod/summary",
-        "/api/pod/status-tree",
         "/api/pod/aging",
-        "/api/pod/ranking",
         "/api/pod/map",
-        "/api/pod/options"
+        "/api/pod/options",
+        "/api/pod/ranking",
+        "/api/pod/status-tree",
+        "/api/pod/summary"
       ],
       "states": {
         "default": true,
@@ -35,15 +35,16 @@
         "dark_mode_validated": true,
         "returned_uses_ontime_not_age_colour": true,
         "detail_table_no_horizontal_scroll": true,
-        "sticky_header_opaque": true
+        "sticky_header_opaque": true,
+        "monthly_cohort_targets": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
-        "date": "2026-11-26",
-        "reason": "v21: review fungsi & kerapian — warna umur khusus POD belum balik, di bawah target = berongga, detail datar 8 kolom, header lengket buram, tooltip, rentang tanggal",
+        "date": "2026-11-30",
+        "reason": "v21: target bertingkat per bulan kirim (bulan lalu ≥ X% bisa diatur, ≥ 2 bulan = 100%), tooltip peta visual, teks filter ID tidak terpotong",
         "conformance": "pass",
-        "e2e": "78/78 (suite v21)",
+        "e2e": "83/83 (suite v21)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

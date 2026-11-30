@@ -677,6 +677,28 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
 .tp-mini { height: 8px; display: flex; }
 .tp-br b { text-align: right; font-variant-numeric: tabular-nums; }
 .tp-go, .tp-z { color: var(--muted); }
+
+/* ---------- v21: target bertingkat per bulan kirim ---------- */
+.tgts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.tg-h { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.tg-k { font-weight: 600; font-size: 14px; }
+.tg { display: grid; gap: 6px; align-content: start; padding-right: 20px; margin-right: 20px; border-right: 1px solid var(--line); min-width: 0; }
+.tg:last-child { border-right: 0; margin-right: 0; }
+.tg-l { color: var(--muted); font-size: 13px; }
+.tg-v b { font-size: 26px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.tg-v span { color: var(--muted); font-size: 13px; }
+.tg-c { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.tg-c .go { color: var(--ink); min-height: 24px; font-weight: 400; }
+.tg-c .tg-left b { font-weight: 700; }
+.tg-c .tg-left small { color: var(--muted); }
+.tg-c .sep { margin: 0 6px; color: var(--muted); }
+.tg-edit { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.tg-edit input { font: inherit; width: 72px; padding: 5px 8px; border: 1px solid var(--muted); border-radius: 6px; background: var(--card); color: var(--ink); }
+@media (max-width: 640px) {
+  .tgts { grid-template-columns: 1fr; }
+  .tg { border-right: 0; margin-right: 0; padding-right: 0; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .tg:last-child { border-bottom: 0; margin-bottom: 0; }
+}
 </style>
 
 <div class="wrap">
@@ -727,6 +749,7 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
     <div class="sec-h"><h2 id="now-title"><span class="term" data-t="now.title" data-tt="now.tip"></span></h2><span class="sec-m" id="now-meta"></span><button type="button" class="xbtn" data-xport="now" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <p class="verdict" id="status" aria-live="polite"></p>
     <div class="kpis" id="kpis"></div>
+    <div class="tgts" id="targets"></div>
     <div class="legend" id="legend"></div>
   </section>
 
@@ -753,6 +776,7 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
       <span class="seg" role="group"><button type="button" id="ww-ms" data-ww="ms" data-t="ww.ms"></button><button type="button" id="ww-mf" data-ww="mf" data-t="ww.mf"></button></span>
       <i class="info" tabindex="0" data-tt="rules.ww.tip">i</i>
     </div>
+    <div class="tg-edit"><label for="tg-m1" data-t="tg.edit"></label><input type="number" id="tg-m1" min="50" max="100" step="1" value="90" inputmode="numeric"><span>%</span><span class="muted" data-t="tg.edit2"></span></div>
   </details>
 
   <footer data-t="footer"></footer>
@@ -922,12 +946,20 @@ const T = {
   'map.zero': ['no POD not returned', 'tidak ada POD belum balik'], 'map.click': ['Click for the AWB list', 'Klik untuk daftar AWB'],
   'col.prov': ['Province', 'Provinsi'],
   'v.act': ['Needs action:', 'Perlu tindakan:'], 'v.ok': ['On track:', 'Sesuai target:'],
-  'v.ot': ['on time {p} (target 80%)', 'tepat waktu {p} (target 80%)'],
-  'v.crit': ['{n} POD purple ({p}, limit 15%)', '{n} POD ungu ({p}, batas 15%)'],
+  'v.ot': ['on time {p} (target {t}%)', 'tepat waktu {p} (target {t}%)'],
+  'v.m1': ['{m} shipments {p} back (target {t}%)', 'kiriman {m} {p} balik (target {t}%)'], 'v.m2': ['{n} POD 2+ months old not back ({v})', '{n} POD ≥ 2 bulan belum balik ({v})'],
+  'tg.title': ['Return target per shipment month', 'Target pengembalian per bulan kirim'], 'tg.sub': ['by POS date · not affected by the period filter', 'menurut tanggal POS · tidak terpengaruh filter periode'],
+  'tg.m1': ['Shipped in {m} · last month', 'Kiriman {m} · 1 bulan lalu'], 'tg.m2': ['Shipped up to {m} · 2+ months ago', 'Kiriman sampai {m} · ≥ 2 bulan lalu'],
+  'tg.back': ['returned', 'sudah balik'], 'tg.tgt': ['target ≥ {t}%', 'target ≥ {t}%'], 'tg.t100': ['must be 100%', 'wajib 100%'],
+  'tg.left': ['{n} AWB left', 'Sisa {n} AWB'], 'tg.nd': ['{n} not delivered', '{n} belum terkirim'], 'tg.dlv': ['{n} delivered, POD not back', '{n} terkirim, POD belum balik'],
+  'tg.done': ['All returned', 'Semua sudah balik'], 'tg.none': ['No POD to return', 'Tidak ada POD balik'],
+  'tg.edit': ['Target for last month’s shipments', 'Target kiriman 1 bulan lalu'], 'tg.edit2': ['2+ months ago is always 100%. In production this is set in config/pod.php.', '≥ 2 bulan lalu selalu 100%. Di produksi diatur di config/pod.php.'],
+  'ru.tg': ['Monthly return target', 'Target pengembalian bulanan'], 'ru.tg.d': ['POD to return grouped by POS month. Last month’s shipments: at least {t}% back (configurable). Shipments 2 or more months old: 100% back. What is left is split into not delivered and delivered with POD not back.', 'POD balik dikelompokkan per bulan POS. Kiriman bulan lalu: minimal {t}% sudah balik (bisa diatur). Kiriman 2 bulan lalu atau lebih lama: 100% sudah balik. Sisanya dipisah: belum terkirim dan sudah terkirim tapi POD belum balik.'],
+  'v.crit': ['{n} POD purple ({p}, limit {m}%)', '{n} POD ungu ({p}, batas {m}%)'],
   'v.hold': ['{v} not returned', '{v} belum balik'],
   'kx.balik': ['{p} of {n} shipments', '{p} dari {n} kiriman'],
-  'kx.crit': ['{n} purple ({p}) · limit 15%', '{n} ungu ({p}) · batas 15%'],
-  'lg.k': ['Colour', 'Warna'], 'lg.tgt': ['On-time target ≥ 80%', 'Target tepat waktu ≥ 80%'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['below · late', 'di bawah · terlambat'],
+  'kx.crit': ['{n} purple ({p}) · limit {m}%', '{n} ungu ({p}) · batas {m}%'],
+  'lg.k': ['Colour', 'Warna'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['below · late', 'di bawah · terlambat'],
   'fl.sub': ['bar length = AWB', 'panjang batang = AWB'],
   'fl.not': ['Not returned · where it is stuck', 'Belum balik · tertahan di mana'],
   'fl.ret': ['Returned · document status', 'Sudah balik · status dokumen'],
@@ -943,7 +975,7 @@ const T = {
   'rk.tip': ['Open the AWB list not returned for {x}', 'Buka daftar AWB belum balik untuk {x}'],
   'kl.ot': ['On time', 'Tepat waktu'], 
   'kx.ret': ['{n} of {b} POD to return', '{n} dari {b} POD balik'],
-  'kx.ot': ['{n} of {s} returned · target ≥ 80%', '{n} dari {s} yang sudah balik · target ≥ 80%'],
+  'kx.ot': ['{n} of {s} returned · target ≥ {t}%', '{n} dari {s} yang sudah balik · target ≥ {t}%'],
   'lg.age': ['Age of POD not returned', 'Umur POD belum balik'], 'lg.sla': ['days for SLA 6 WD; SLA 7 WD +1', 'hari untuk SLA 6 HK; SLA 7 HK +1'],
   
   'ag.sub.c': ['per 5 working days', 'per 5 hari kerja'],
@@ -1168,6 +1200,21 @@ try { const saved = JSON.parse(localStorage.getItem('pod-proto-v3') || '{}'); ['
 const VIEW_KEYS = ['pmode', 'period', 'from', 'to', 'cust', 'reg', 'btype', 'lv', 'branch', 'basis'];
 function loadView() { try { const v = JSON.parse(localStorage.getItem('pod-my-view') || 'null'); if (v) { VIEW_KEYS.forEach(k => { if (k in v) S[k] = v[k]; }); return true; } } catch (e) { /* abaikan */ } return false; }
 function hasView() { try { return !!localStorage.getItem('pod-my-view'); } catch (e) { return false; } }
+// target performa (di produksi: config/pod.php 'targets'); m1 bisa diatur, m2 selalu 100%
+const TARGET = { ot: 80, purpleMax: 15, m1: 90, m2: 100 };
+// kohort target = bulan tanggal POS. m1 = kiriman bulan lalu; m2 = kiriman 2 bulan lalu dan sebelumnya
+const COH = (() => {
+  const d = dDate(TODAY), y = d.getUTCFullYear(), m = d.getUTCMonth(), day = (yy, mm, dd) => Date.UTC(yy, mm, dd) / DAY;
+  return { m1: { a: day(y, m - 1, 1), b: day(y, m, 0), mon: day(y, m - 1, 1) }, m2: { a: -Infinity, b: day(y, m - 1, 0), mon: day(y, m - 2, 1) } };
+})();
+const monTxt = (k, opt) => dDate(COH[k].mon).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID', { month: 'short', ...(opt || { year: 'numeric' }), timeZone: 'UTC' });
+const cohLabel = k => t(k === 'm1' ? 'tg.m1' : 'tg.m2', { m: monTxt(k) });
+function cohStats(k) {
+  const rows = ROWS.filter(r => inDims(r) && r.req && r.pos >= COH[k].a && r.pos <= COH[k].b);
+  const back = rows.filter(r => r.grp === 'S'), out = rows.filter(r => r.grp !== 'S');
+  const p = rows.length ? pct(back.length, rows.length) : null;
+  return { rows, back, out, nd: out.filter(NODE.ND.t), dl: out.filter(NODE.dlv.t), p, met: rows.length ? (k === 'm2' ? out.length === 0 : r1(p) >= TARGET.m1) : true };
+}
 const remember = () => { try { localStorage.setItem('pod-proto-v3', JSON.stringify({ ww: S.ww, basis: S.basis, lang: LANG })); } catch (e) { /* abaikan */ } };
 const range = () => (S.pmode === 'preset' ? [TODAY - S.period + 1, TODAY] : [S.from, S.to]);
 let F = [];
@@ -1183,7 +1230,7 @@ function testOf(sp) {
   const n = NODE[sp.node || 'all'];
   return r => n.t(r) && (!sp.scope || r.scope === sp.scope) && (sp.bk == null || r.bk === sp.bk) && (!sp.sev || (r.sev === sp.sev && r.grp !== 'S'))
     && (!sp.br || r.br === sp.br) && (!sp.cust || r.cust === sp.cust) && (!sp.lv || r.lv === sp.lv) && (!sp.btype || r.btype === sp.btype)
-    && (!sp.reg || r.reg === sp.reg) && (!sp.prov || r.prov === sp.prov) && (!sp.over || r.over) && (!sp.ot || (r.grp === 'S' && !r.over)) && (!sp.sla || r.sla === sp.sla) && (!sp.podp || r.podp === sp.podp) && (!sp.stpod || r.stpod === sp.stpod) && (sp.wk == null || weekOf(r.pos) === sp.wk);
+    && (!sp.reg || r.reg === sp.reg) && (!sp.prov || r.prov === sp.prov) && (!sp.over || r.over) && (!sp.ot || (r.grp === 'S' && !r.over)) && (!sp.sla || r.sla === sp.sla) && (!sp.podp || r.podp === sp.podp) && (!sp.stpod || r.stpod === sp.stpod) && (sp.wk == null || weekOf(r.pos) === sp.wk) && (!sp.coh || (r.pos >= COH[sp.coh].a && r.pos <= COH[sp.coh].b));
 }
 const sevCounts = rows => { const o = { hitam: 0, oranye: 0, merah: 0, ungu: 0 }; rows.forEach(r => { if (r.sev) o[r.sev]++; }); return o; };
 function groupCount(rows, key) { const m = new Map(); rows.forEach(r => { if (r[key] != null) m.set(r[key], (m.get(r[key]) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); }
@@ -1349,13 +1396,16 @@ addEventListener('resize', () => { const w = $('#map').clientWidth; if (Math.abs
 function renderNow() {
   const c = core(F), cp = core(prevRows());
   const ot = pct(c.ontime, c.sudah), crit = pct(c.ungu, c.belum);
-  const okOt = r1(ot ?? 0) >= 80, okCrit = r1(crit ?? 0) < 15;
-  $('#status').className = 'verdict ' + (okOt && okCrit ? 'ok' : 'act');
-  $('#status').innerHTML = `<b>${t(okOt && okCrit ? 'v.ok' : 'v.act')}</b> ` + [
-    go({ node: 'sudah', ot: true }, esc(t('v.ot', { p: fp(ot) })), okOt ? 't-ok' : ''),
-    go({ node: 'belum', sev: 'ungu' }, esc(t('v.crit', { n: fmt(c.ungu), p: fp(crit) })), 't-ungu'),
+  const okOt = r1(ot ?? 0) >= TARGET.ot, okCrit = r1(crit ?? 0) < TARGET.purpleMax, T1 = cohStats('m1'), T2 = cohStats('m2');
+  const allOk = okOt && okCrit && T1.met && T2.met;
+  $('#status').className = 'verdict ' + (allOk ? 'ok' : 'act');
+  $('#status').innerHTML = `<b>${t(allOk ? 'v.ok' : 'v.act')}</b> ` + [
+    T2.out.length ? go({ node: 'belum', coh: 'm2' }, esc(t('v.m2', { n: fmt(T2.out.length), v: rp(sumV(T2.out)) }))) : '',
+    T1.met ? '' : go({ node: 'belum', coh: 'm1' }, esc(t('v.m1', { m: monTxt('m1', {}), p: fp(T1.p), t: TARGET.m1 }))),
+    go({ node: 'sudah', ot: true }, esc(t('v.ot', { p: fp(ot), t: TARGET.ot })), okOt ? 't-ok' : ''),
+    go({ node: 'belum', sev: 'ungu' }, esc(t('v.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax })), 't-ungu'),
     go({ node: 'belum' }, esc(t('v.hold', { v: rp(c.vBelum) }))),
-  ].join('<span class="sep">·</span>');
+  ].filter(Boolean).join('<span class="sep">·</span>');
   const tile = o => `<button type="button" class="kpi" data-k="${o.k}" data-n="${o.n}" data-open="${spec(o.sp)}">
     <span class="k-l" data-tip="${esc(o.tip)}">${esc(o.lbl)}</span>
     <span class="k-v">${o.big}<small class="kv" data-tip="${esc(t('v.tip') + ' ' + rp(o.v, true))}">${rp(o.v)}</small></span>
@@ -1368,10 +1418,17 @@ function renderNow() {
     tile({ k: 'ret', n: c.sudah, sp: { node: 'sudah' }, lbl: nl('sudah'), tip: L(NODE.sudah.def), big: `<b>${fp(pct(c.sudah, c.balik))}</b>`, v: c.vSudah,
       bar: track(pct(c.sudah, c.balik), 'var(--data-ret)'), ctx: esc(t('kx.ret', { n: fmt(c.sudah), b: fmt(c.balik) })) }),
     tile({ k: 'ot', n: c.ontime, sp: { node: 'sudah', ot: true }, lbl: t('kl.ot'), tip: t('k5.tip'), big: `<b class="${okOt ? 't-ok' : ''}">${fp(ot)}</b>`, v: c.vOntime,
-      bar: track(ot, okOt ? 'var(--success)' : 'hollow', 80), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah) }))} ${deltaHtml(ot, pct(cp.ontime, cp.sudah), 'p', true)}` }),
+      bar: track(ot, okOt ? 'var(--success)' : 'hollow', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${deltaHtml(ot, pct(cp.ontime, cp.sudah), 'p', true)}` }),
     tile({ k: 'not', n: c.belum, sp: { node: 'belum' }, lbl: nl('belum'), tip: L(NODE.belum.def), big: `<b>${fmt(c.belum)}</b>`, v: c.vBelum,
-      bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit) }))}</span>` }),
+      bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>` }),
   ].join('');
+  // target bertingkat per bulan kirim: 1 bulan lalu >= TARGET.m1 %, >= 2 bulan lalu wajib 100%
+  const tg = (k, S2) => `<div class="tg" data-k="${k}" data-n="${S2.out.length}" data-v="${sumV(S2.out)}" data-all="${S2.rows.length}">
+    <span class="tg-l">${esc(cohLabel(k))}</span>
+    <span class="tg-v"><b class="${S2.met && S2.rows.length ? 't-ok' : ''}">${S2.p == null ? '–' : fp(S2.p)}</b> <span>${t('tg.back')} · ${k === 'm2' ? t('tg.t100') : t('tg.tgt', { t: TARGET.m1 })}</span></span>
+    <span class="k-bar">${track(S2.p, S2.met ? 'var(--success)' : 'hollow', TARGET[k])}</span>
+    <span class="tg-c">${S2.out.length ? `${go({ node: 'belum', coh: k }, `<b>${esc(t('tg.left', { n: fmt(S2.out.length) }))}</b> <small>${rp(sumV(S2.out))}</small>`, 'tg-left', rp(sumV(S2.out), true))}<span class="sep">=</span>${go({ node: 'ND', coh: k }, esc(t('tg.nd', { n: fmt(S2.nd.length) })), 'tg-nd', `${t('tg.nd', { n: fmt(S2.nd.length) })} · ${rp(sumV(S2.nd), true)}`)}<span class="sep">+</span>${go({ node: 'dlv', coh: k }, esc(t('tg.dlv', { n: fmt(S2.dl.length) })), 'tg-dl', `${t('tg.dlv', { n: fmt(S2.dl.length) })} · ${rp(sumV(S2.dl), true)}`)}` : `<span class="t-ok">${esc(t(S2.rows.length ? 'tg.done' : 'tg.none'))}</span>`}</span></div>`;
+  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k">${t('tg.title')}</span><span class="sec-m">${t('tg.sub')}</span></div>${tg('m1', T1)}${tg('m2', T2)}`;
 }
 
 function renderLegend() {
@@ -1516,7 +1573,7 @@ function renderRules() {
     ...SEV.map(s => [t('colourW', { x: L(s.label) }), `${L(s.short)}. ${L(s.def)} ${sevRanges(s)}.`]),
     [t('ru.aging'), t('ru.aging.d')], [t('f.type'), t('ru.type.d')], [t('f.level'), t('ru.lv.d')], [t('ru.dest'), t('ru.dest.d')],
     [t('ru.pos'), t('ru.pos.d')], [t('ru.basis'), t('ru.basis.d')],
-    [t('ru.stno'), t('ru.stno.d')], [t('ru.ppno'), t('ru.ppno.d')], [t('ru.val'), t('ru.val.d')],
+    [t('ru.tg'), t('ru.tg.d', { t: TARGET.m1 })], [t('ru.stno'), t('ru.stno.d')], [t('ru.ppno'), t('ru.ppno.d')], [t('ru.val'), t('ru.val.d')],
   ];
   $('#rules').innerHTML = items.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 }
@@ -1579,6 +1636,7 @@ function specLabel(sp) {
   if (sp.btype) parts.push(['btype', t('ty.' + sp.btype)]);
   if (sp.sla) parts.push(['sla', t('g.sla', { n: sp.sla })]);
   if (sp.wk != null) parts.push(['wk', t('sp.wk', { d: fd(sp.wk) })]);
+  if (sp.coh) parts.push(['coh', cohLabel(sp.coh)]);
   if (sp.podp) parts.push(['podp', t('sp.podp', { x: sp.podp })]);
   if (sp.stpod) parts.push(['stpod', t('sp.stpod', { x: sp.stpod })]);
   return parts;
@@ -1586,7 +1644,7 @@ function specLabel(sp) {
 function openModal(sp) { M.why = window.innerWidth > 720; M.last = document.activeElement; M.sp = { node: 'all', ...sp }; M.q = ''; M.page = 0; M.sort = 'age'; M.dir = -1; M.awb = null; $('#modal').hidden = false; document.body.style.overflow = 'hidden'; renderModal(true); }
 function closeModal() { $('#modal').hidden = true; document.body.style.overflow = ''; hideTip(); if (M.last && M.last.focus) M.last.focus(); }
 const docMode = sp => !!(sp.podp || sp.stpod);
-const pool = sp => (docMode(sp) ? ROWS : F).filter(testOf(sp));
+const pool = sp => (docMode(sp) ? ROWS : sp.coh ? ROWS.filter(inDims) : F).filter(testOf(sp));
 
 function renderModal(focus) {
   if (M.awb) return renderAwb(focus);
@@ -1701,7 +1759,7 @@ function otTrend(sp) {
   if (!W.length) return '';
   const cols = W.map(x => {
     const p = x.s >= MIN_OT ? pct(x.ot, x.s) : null, on = sp.wk === x.w;
-    return `<button type="button" class="wt-col${on ? ' on' : ''}${p == null ? ' few' : p >= 80 ? ' hit' : ''}" data-wk="${x.w}" data-n="${x.ot}" data-mrefine='${esc(JSON.stringify({ wk: x.w }))}'
+    return `<button type="button" class="wt-col${on ? ' on' : ''}${p == null ? ' few' : p >= TARGET.ot ? ' hit' : ''}" data-wk="${x.w}" data-n="${x.ot}" data-mrefine='${esc(JSON.stringify({ wk: x.w }))}'
       data-tip="${esc(t('wt.tip', { d: fd(x.w), n: fmt(x.ot), s: fmt(x.s), v: rp(x.v, true), p: p == null ? t('wt.few') : fp(p) }))}">
       <span class="wt-v">${p == null ? '–' : fp(p)}</span><span class="wt-plot"><span class="wt-bar" style="height:${p || 0}%"></span><span class="wt-tgt"></span></span>
       <span class="wt-x">${fd(x.w)}</span><span class="wt-n">${fmt(x.ot)}/${fmt(x.s)}<small>${rp(x.v)}</small></span></button>`;
@@ -1848,6 +1906,9 @@ function exportGroup(key) {
       [t('tot.title'), c.all, c.vAll, 100], [nl('balik'), c.balik, c.vBalik, r1(pct(c.balik, c.all))], [nl('tidak'), no, c.vAll - c.vBalik, r1(pct(no, c.all))], [],
       [t('k2'), c.sudah, c.vSudah, r1(pct(c.sudah, c.balik))], [t('k3'), c.belum, c.vBelum, r1(pct(c.belum, c.balik))], [t('k4'), c.overD, c.vOverD, r1(pct(c.overD, c.dlv))],
       [t('k5'), c.ontime, c.vOntime, r1(pct(c.ontime, c.sudah))], [t('bl.crit'), c.ungu, c.vUngu, r1(pct(c.ungu, c.belum))], [t('p.avg'), Math.round(c.avgLead || 0)], [],
+      [t('tg.title'), t('c.count'), t('c.val'), '%', 'Target %'],
+      ...['m1', 'm2'].flatMap(k => { const q = cohStats(k); return [[cohLabel(k), q.rows.length, sumV(q.rows), q.p == null ? '' : r1(q.p), TARGET[k]],
+        ['  ' + t('tg.left', { n: '' }).trim(), q.out.length, sumV(q.out)], ['    ' + t('tg.nd', { n: '' }).trim(), q.nd.length, sumV(q.nd)], ['    ' + t('tg.dlv', { n: '' }).trim(), q.dl.length, sumV(q.dl)]]; }), [],
       [t('fo.title'), t('c.count'), t('c.val'), '%'],
       ...[['br', 'fo.br'], ['cust', 'fo.cu'], ['st', 'fo.st']].map(([k, lk]) => { const top = groupCount(c.belumRows, k)[0]; if (!top) return [t(lk)]; const rr = c.belumRows.filter(r => r[k] === top[0]); return [`${t(lk)}: ${nameOf(k, top[0])}`, rr.length, sumV(rr), r1(pct(rr.length, c.belum))]; })], 'Overview');
   } else if (key === 'map') {
@@ -1958,6 +2019,7 @@ document.addEventListener('input', e => { if (e.target.id === 'm-q') { M.q = e.t
 document.addEventListener('change', e => {
   const id = e.target.id;
   if (id === 'f-period') { S.period = +e.target.value; return render(); }
+  if (id === 'tg-m1') { const v = Math.round(+e.target.value); TARGET.m1 = Math.min(100, Math.max(50, Number.isFinite(v) ? v : 90)); e.target.value = TARGET.m1; return render(); }
   const k = { 'f-cust': 'cust', 'f-scope': 'scope', 'f-reg': 'reg', 'f-btype': 'btype', 'f-lv': 'lv', 'f-branch': 'branch' }[id];
   if (k) { S[k] = e.target.value; render(); }
 });

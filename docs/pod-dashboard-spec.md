@@ -81,10 +81,21 @@ Implikasi data: tabel kanonik perlu kolom `stpod_no` dan `podp_no` supaya satu r
 | Overdue | Belum Balik dengan umur ≥ 10 hari (ungu) |
 | Rata-rata lead time | AVG(pod_returned_at − delivered_at) untuk Sudah Balik |
 | On-time return | Sudah Balik dengan lead time ≤ SLA scope |
+| Target pengembalian bulan lalu | Kohort = POD Balik dengan `pos_date` di bulan kalender sebelumnya. Sudah Balik / kohort ≥ `targets.return_last_month_pct` (bisa diatur; nilai awal 90 **[ASUMSI]**) |
+| Target pengembalian ≥ 2 bulan | Kohort = POD Balik dengan `pos_date` ≤ akhir bulan ke-2 sebelumnya. Wajib 100%: sisa harus 0 |
 
 **SLA kembali POD ✅:** ditentukan **per pelanggan**, 6 atau 7 hari kerja sejak delivered.
 Perlu kolom `sla_days` di master customer. "Lewat SLA" = POD delivered yang belum kembali dengan umur > SLA pelanggan.
 Catatan: aplikasi Laravel saat ini masih memakai SLA per scope (5/10 hari kalender); akan disesuaikan setelah UX prototype disetujui.
+
+### Target bertingkat per bulan kirim (30 Nov 2026)
+- Dua tingkat, dihitung per **bulan tanggal POS** (kohort kiriman), **tidak terpengaruh filter periode**, tetap mengikuti filter customer/kantor/level/region/cabang:
+  1. **Kiriman 1 bulan lalu** (mis. Oktober saat ini November): persentase sudah balik ≥ target yang bisa diatur (`config/pod.php` → `targets.return_last_month_pct`).
+  2. **Kiriman 2 bulan lalu dan sebelumnya**: wajib 100% sudah balik.
+- Bulan berjalan belum diberi target.
+- **Sisa** (belum balik) selalu dipecah: **belum terkirim** (Not Yet Delivered) + **terkirim, POD belum balik** (Delivered). Setiap angka membuka daftar AWB-nya.
+- Tampil di bagian Kondisi di bawah 4 angka utama. Bila target tidak tercapai, kalimat "Perlu tindakan" menyebutnya lebih dulu. Warna: tercapai = hijau, di bawah = batang berongga.
+- **[ASUMSI]** kohort memakai `pos_date` agar kiriman yang belum terkirim ikut dihitung. Alternatif: `delivered_at` (yang belum terkirim tidak masuk target). Diatur di `targets.cohort_date`.
 
 ## 5. Alur layar (summary → detail)
 
@@ -196,3 +207,4 @@ Driver yang didukung oleh ekspresi umur: SQLite (dev/test), SQL Server, MySQL/Ma
 3. Target SLA kembali per scope, mungkin juga per tier kota.
 4. Definisi Intracity vs Domestik di sistem sumber.
 5. Siapa saja pengguna dashboard, dan scope akses masing-masing (pusat, cabang, perwakilan, customer?).
+6. Target pengembalian kiriman bulan lalu (berapa persen), dan apakah kohort target memakai tanggal POS atau tanggal delivered.

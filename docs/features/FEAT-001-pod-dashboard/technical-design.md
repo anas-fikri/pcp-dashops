@@ -58,7 +58,7 @@ Error validasi: `422 {"message": "...", "errors": {field: [..]}}` (default Larav
 ### Endpoint
 | Method & path | Untuk layar | Respons `data` |
 |---|---|---|
-| `GET /api/pod/summary` | SCR-DSH-001 | `totals{all{n,v}, balik{n,v}, tidak{n,v}}`, `kpi{sudah, belum, past_sla, on_time, avg_wd}` (masing-masing `{n,v,pct}`), `health{level, reasons[]}`, `focus{branch, customer, status}` |
+| `GET /api/pod/summary` | SCR-DSH-001 | `totals{all{n,v}, balik{n,v}, tidak{n,v}}`, `kpi{sudah, belum, past_sla, on_time, avg_wd}` (masing-masing `{n,v,pct}`), `targets{last_month{month, n, v, returned{n,v}, pct, target_pct, met, left{n,v}, not_delivered{n,v}, delivered{n,v}}, older{…same, target_pct: 100}}`, `health{level, reasons[]}`, `focus{branch, customer, status}` |
 | `GET /api/pod/trend` | SCR-DSH-001 | `weeks[{week_start, n, returned{n,v}, not_returned{n,v}, on_time_pct|null}]` (`on_time_pct` null bila returned < 10) |
 | `GET /api/pod/status-tree` | SCR-DSH-001 | `nodes[{id, parent, n, v, pct_parent, pct_return, scope{INTRACITY{n,v},DOMESTIK{n,v}}, colours{hitam{n,v},…}}]` |
 | `GET /api/pod/aging?metric=n\|v&mode=bucket\|colour` | SCR-DSH-001 | `rows[{node, cells[{key, n, v, dominant_colour}], total{n,v}}]` |
@@ -94,3 +94,4 @@ Error validasi: `422 {"message": "...", "errors": {field: [..]}}` (default Larav
 5. Setiap jumlah AWB disertai Rp; invarian §3 berlaku untuk semua endpoint.
 6. Trend: `on_time_pct` null bila returned < 10.
 7. Export memuat kolom POS, nilai, berat, dan sheet Aging (Rp).
+8. Target bulanan: kohort per bulan `pos_date` (tidak terikat filter periode); bulan lalu ≥ `targets.return_last_month_pct`, ≥ 2 bulan lalu = 100%; sisa = belum terkirim + terkirim-POD-belum-balik; `/api/pod/awb?cohort=last_month|older` mengembalikan baris yang sama.
