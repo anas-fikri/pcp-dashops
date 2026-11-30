@@ -69,6 +69,7 @@ Error validasi: `422 {"message": "...", "errors": {field: [..]}}` (default Larav
 | `GET /api/pod/awb?node=&colour=&bucket=&week=&podp=&stpod=&q=&sort=&dir=&page=` | SCR-DSH-002 | paginated `items[{awb, customer, origin, dest_branch, level, office_type, region, scope, status, pos_date, delivered_at, returned_at, age_wd, colour, sla_days, past_sla, freight_amount, stpod_no, podp_no, note}]` + `stats{n, v, avg_wd, past{n,v}, contributors{branch[],customer[],status[]}}` |
 | `GET /api/pod/awb/{awb}` | SCR-DSH-003 | AWB lengkap + `journey[]` + `related{podp{n,v}, stpod{n,v}, branch_outstanding{n,v}, customer_outstanding{n,v}}` |
 | `GET /api/pod/export?…` | SCR-DSH-005 | XLSX streaming (Summary, Aging, Aging (Rp), Branch, Customer, AWB); `throttle:10,1` |
+| `GET /api/pod/map` | SCR-DSH-001 | `mains[{code, name, region, lat, lon, members, belum{n,v}, colours{…}, source}]` + `off{n,v}` (belum di peta); dikelompokkan per `main_branch_code` |
 | `GET /api/pod/options` | filter | customers (dengan SLA), regions, branches (dengan level & office group) |
 
 **Invarian (wajib diuji):** setiap `n` di summary/tree/aging/ranking/trend = `total` dari `/api/pod/awb` dengan saringan yang sama; setiap `v` = Σ `freight_amount` baris yang sama.

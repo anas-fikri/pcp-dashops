@@ -175,7 +175,15 @@ Temuan kualitas data:
 - Ada kolom tanpa judul (kolom ke-12) berisi angka pada 4 baris; diabaikan.
 - 233 baris INTERNATIONAL dikecualikan.
 
-### Peta sebaran (v20, 26 Nov 2026)
+### Peta per cabang utama (v25, 30 Nov 2026)
+Ringkasan peta dihitung **per cabang utama**, bukan per provinsi: satu titik per cabang utama di lokasi cabang utama itu; POD belum balik milik sub-cabang & site ikut cabang utamanya.
+- **Cabang utama** = kode cabang yang punya area Tier 1 (kota utama) di master coverage: **78 cabang**.
+- **Induk sub-cabang/site** mengikuti **daftar resmi** `prototype/data/cabang-utama.csv` (kolom `kode_cabang,kode_cabang_utama`). Daftar resmi **belum diterima**; sementara dipakai cabang utama **terdekat di region yang sama** (jarak garis lurus; 337 cabang, median 92 km, maks 512 km) dan ditandai *usulan* di layar & Excel. 46 cabang tanpa titik lokasi = *belum ditentukan* ("Belum di peta").
+- Bangun ulang: `python3 -I prototype/tools/build_main_branch.py` (setelah build_branch_master & build_geo). Template revisi untuk tim: `prototype/data/cabang-utama-usulan.csv` (isi kolom `kode_cabang_utama_resmi`).
+- Wilayah provinsi tetap digambar sebagai latar, tidak bisa diklik. Excel peta: sheet per cabang utama + sheet "Cabang ke cabang utama" (cara penetapan).
+- Untuk Laravel: kolom `main_branch_code` + `main_branch_source` (resmi/usulan) di master cabang; `/api/pod/map` mengembalikan per cabang utama (n, v, warna umur, cabang anggota).
+
+### Peta sebaran (v20, 26 Nov 2026 — dasar lokasi)
 Lokasi cabang tujuan dibangun dengan `python3 -I prototype/tools/build_geo.py <coverage.xlsx> <IDN_adm_2_kabkota.json> <indonesia-prov.geojson>` (jalankan setelah `build_branch_master.py`). Hasil: `p` (provinsi), `ll` (lon, lat), `q` (cara cocok) per cabang di `branch-master.json`, dan peta provinsi tersederhanakan (±62 KB) di penanda `/*MAP_START*/…/*MAP_END*/`.
 - Sumber: batas provinsi "Peta Dasar BAKOSURTANAL 1:250.000" (github.com/ans-4175/peta-indonesia-geojson); titik kabupaten/kota turunan GADM (github.com/rifani/geojson-political-indonesia) — **lisensi GADM non-komersial: untuk produksi ganti dengan data resmi BIG**. File mentah tidak disimpan di repo.
 - Penempatan: kabupaten dari DistrictName coverage (343 cabang) → nama cabang (5) → kecocokan kata dibatasi region bisnis (65) → provinsi = poligon yang memuat titik. **48 cabang (±2,4% volume) belum terpetakan** (mis. Sangatta, Konawe, Duri — kabupaten pemekaran baru) dan ditampilkan apa adanya sebagai "Lokasi belum terpetakan".
@@ -237,3 +245,4 @@ Driver yang didukung oleh ekspresi umur: SQLite (dev/test), SQL Server, MySQL/Ma
 5. Siapa saja pengguna dashboard, dan scope akses masing-masing (pusat, cabang, perwakilan, customer?).
 6. Target pengembalian kiriman bulan lalu (berapa persen). Kohort target = bulan POS dan penyebut = POD balik yang sudah terkirim (keputusan user 30 Nov 2026).
 7. Definisi dan urutan checkpoint PODR, PODS (dan apakah STPOD menjadi checkpoint).
+8. Daftar resmi sub-cabang/site → cabang utama (`prototype/data/cabang-utama.csv`); sementara memakai cabang utama terdekat.

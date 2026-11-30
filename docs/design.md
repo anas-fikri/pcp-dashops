@@ -257,3 +257,10 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - Persen di sebuah langkah SELALU dari "Dari …" langkah itu; total legenda = 100% (diuji).
 - Persentase per bulan kirim (M+0 berjalan, M+1 target, M+2 wajib 100%) pindah ke **2.1** (tiga kolom), menyatu dengan targetnya.
 - Dipensiunkan: batang besar dengan dua kurung (`.fb-*`), pohon 14 baris berkode, grafik `.wb` per bulan.
+
+## v25 — peta per cabang utama (30 Nov 2026)
+- Titik peta `g.mb[data-mb]` = satu cabang utama (lokasi cabang utama, bukan rata-rata provinsi). Ukuran = AWB belum balik, isi = pie warna umur, label = jumlah + kode + Rp.
+- Titik kecil digambar terakhir agar tetap bisa diklik di atas titik besar.
+- Wilayah provinsi `.pv` = latar netral, tidak interaktif.
+- Kartu tooltip: nama (kode), peringkat, angka, batang umur, jumlah per warna, 3 cabang anggota teratas, catatan "Pengelompokan sementara" bila ada anggota *usulan*.
+- `#map-note`: "Belum di peta" (cabang utama belum ditentukan / tanpa titik) + catatan jumlah cabang usulan.

@@ -118,6 +118,8 @@ Masukan pengguna: masih terlalu rumit, terlalu banyak yang harus diklik; AWB dan
 
 **v24 — Alur POD diubah menjadi langkah bertanya (30 Nov 2026).** Masukan user: bagian 3 sulit dipahami. Penyebab: angka ganda (batang + pohon), % tanpa penyebut yang jelas, dua kurung, grafik per bulan terlalu banyak sandi. Sekarang: 3.1 Sudah terkirim? → 3.2 Wajib POD balik? → 3.3 POD sudah balik? (sudah balik dipecah M+0…>M+2) → 3.4 sampai tahap mana (checkpoint) · 3.5 tertahan di mana (status) → 3.6 rute. Setiap langkah menyebut "Dari X = 100%". Per bulan kirim M+0/M+1/M+2 pindah ke 2.1 (tiga kolom, dengan target). *Verifikasi:* E2E v24 **97/97** (cek baru: urutan langkah & kode, setiap langkah berjumlah 100%, 2.1 = M+0/M+1/M+2). axe 0 pelanggaran.
 
+**v25 — peta per cabang utama (30 Nov 2026).** Masukan user: angka ringkasan peta harus berdasarkan cabang utama. Sekarang satu titik per cabang utama (78; kota utama/Tier 1), sub-cabang & site ikut induknya. Daftar resmi induk belum ada → sementara cabang utama terdekat di region yang sama (ditandai sementara di peta & Excel; template revisi `cabang-utama-usulan.csv`). *Verifikasi:* E2E v25 **99/99** (titik + belum di peta = Belum balik, titik & daftar = detail, klik titik menyebut cabang utama, provinsi hanya latar, Excel per cabang utama + daftar penetapan). axe 0 pelanggaran.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.
