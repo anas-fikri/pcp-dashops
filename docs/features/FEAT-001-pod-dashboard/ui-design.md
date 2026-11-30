@@ -120,6 +120,8 @@ Masukan pengguna: masih terlalu rumit, terlalu banyak yang harus diklik; AWB dan
 
 **v25 — peta per cabang utama (30 Nov 2026).** Masukan user: angka ringkasan peta harus berdasarkan cabang utama. Sekarang satu titik per cabang utama (78; kota utama/Tier 1), sub-cabang & site ikut induknya. Daftar resmi induk belum ada → sementara cabang utama terdekat di region yang sama (ditandai sementara di peta & Excel; template revisi `cabang-utama-usulan.csv`). *Verifikasi:* E2E v25 **99/99** (titik + belum di peta = Belum balik, titik & daftar = detail, klik titik menyebut cabang utama, provinsi hanya latar, Excel per cabang utama + daftar penetapan). axe 0 pelanggaran.
 
+**v26 — tanpa kode hierarki (30 Nov 2026).** Masukan user: hindari istilah A1a, A1b, dll. Semua kode teks dihapus (angka utama, langkah 3.1–3.6, legenda, judul & jejak detail, posisi AWB, Aturan, kolom "Kode" di Excel). Kelompok kini ditandai garis warna keluarga di kiri label (tinta = induk, biru = sudah balik, warna umur = belum balik, abu = bukan POD balik, putus-putus = belum terkirim). Catatan v22–v25 di atas adalah riwayat; kode yang disebut di sana sudah tidak dipakai. *Verifikasi:* E2E v26 **99/99** (cek baru: tidak ada pola kode di teks halaman maupun detail, penanda garis di angka utama & judul detail, urutan langkah per id node). axe 0 pelanggaran.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

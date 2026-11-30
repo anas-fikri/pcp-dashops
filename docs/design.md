@@ -215,14 +215,14 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 | Elemen | Kelas | Aturan |
 |---|---|---|
 | Nomor judul | `.no` | Bagian: blok tinta penuh (1–6). Subjudul (`h3 .no`, `.tg-k .no`, `summary .no`): garis tinta (1.1, 2.1, 3.1…) |
-| Kode pohon | `.cd` | Monospace kecil bergaris `--line`; A/B → 1/2 → a/b → 1–4; dipakai di semua tempat angka dari pohon muncul |
+| ~~Kode pohon~~ | ~~`.cd`~~ | Dipensiunkan di v26 — diganti penanda garis warna `.fm` |
 | Belum terkirim | `.c-nd` | Arsir 135° `--muted` di atas `--soft` (bukan warna baru) |
 | Balik M+0…>M+2 | `.c-ret.c-r0…c-r3` | Biru `--data-ret` dengan opasitas 1 / .72 / .5 / .32 (tetap satu warna = sudah balik) |
 | Kapan balik per bulan | `.wb` (`.wb-l`, `.wb-bar`, `.wb-v`) | Batang 100% per bulan POS; `.tick` = target M+1; teks kanan hijau bila tercapai |
-| Checkpoint | `.hb.cpr` | Corong dari `CHECKPOINTS` (urutan dinamis), % dari A1a |
+| Checkpoint | `.hb.cpr` | Corong dari `CHECKPOINTS` (urutan dinamis), % dari Sudah balik |
 
 ## v23 — penanda struktur & warna keluarga (30 Nov 2026)
-**Masalah:** nomor saja (1, 2.1, A1a) harus dibaca; pengguna ingin mengenali bagian & kelompok hierarki dari warna/latar. Batas: aturan *satu warna = satu fungsi* tidak boleh rusak.
+**Masalah:** nomor saja (1, 2.1, …) harus dibaca; pengguna ingin mengenali bagian & kelompok hierarki dari warna/latar. Batas: aturan *satu warna = satu fungsi* tidak boleh rusak.
 
 **Keputusan:** dua lapis penanda yang tidak menambah arti warna baru.
 1. **Struktur (netral)** — judul bagian `.sec > .sec-h` = pita `--soft` + nomor blok tinta; subjudul `.sub-h` = garis kiri 3 px `--ink` + nomor bergaris. Struktur tidak pernah memakai warna data.
@@ -230,13 +230,13 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 
 | Keluarga | Kelas | Rail | Latar (token) | Dipakai untuk |
 |---|---|---|---|---|
-| A Terkirim, A1 POD balik (campuran) | `.f-ink` | `--ink` | — (chip: `--soft`) | baris induk |
-| A1a Sudah balik + A1a1–A1a4, checkpoint | `.f-ret` | `--data-ret` | `color.family.ret` `--fam-ret` | biru = sudah balik |
-| A1b Belum balik + A1b1–A1b4 | `.f-open` | 4 warna umur (border-image) | `color.family.open` `--fam-open` (netral hangat) | warna umur = belum balik |
-| A2 Bukan POD balik | `.f-none` | `--data-none` | `color.family.none` `--fam-none` | abu = tidak balik |
-| B Belum terkirim | `.f-nd` | `--muted` putus-putus | `--card` | arsir/putus = belum terjadi |
+| Terkirim, POD balik (campuran) | `.f-ink` | `--ink` | — (chip: `--soft`) | baris induk |
+| Sudah balik + M+0…>M+2, checkpoint | `.f-ret` | `--data-ret` | `color.family.ret` `--fam-ret` | biru = sudah balik |
+| Belum balik + 4 status | `.f-open` | 4 warna umur (border-image) | `color.family.open` `--fam-open` (netral hangat) | warna umur = belum balik |
+| Bukan POD balik | `.f-none` | `--data-none` | `color.family.none` `--fam-none` | abu = tidak balik |
+| Belum terkirim | `.f-nd` | `--muted` putus-putus | `--card` | arsir/putus = belum terjadi |
 
-- Penerapan: baris pohon 3.1 & checkpoint 3.3 (rail + latar per baris; jarak 6 px antar keluarga), chip kode `.cd.f-*` di angka utama, judul detail, posisi AWB. Di baris/legenda yang sudah berwarna, chip dibuat polos (hindari tanda ganda).
+- Penerapan: baris pohon 3.1 & checkpoint (rail + latar per baris; jarak 6 px antar keluarga), penanda `.fm.f-*` di angka utama, judul detail, posisi AWB (v26). Di baris/legenda yang sudah berwarna, penanda disembunyikan (hindari tanda ganda).
 - Tint: terang ≈ 6–10% warna data di atas putih; gelap ≈ 12–14% di atas `--bg`. Kontras teks tetap AA (axe 0 pelanggaran). Hover baris = `--hi`.
 - **Jangan:** memberi tiap bagian (1–6) warna sendiri — semua warna kromatik sudah punya fungsi; jangan memakai tint keluarga untuk hal lain (mis. status target).
 
@@ -246,12 +246,12 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 **Pola baru `.st` (langkah):** setiap langkah = satu pertanyaan + satu batang 100% dari langkah sebelumnya + legenda yang bisa diklik.
 | Langkah | Pertanyaan | Dari (= 100%) | Pecahan |
 |---|---|---|---|
-| 3.1 | Sudah terkirim? | Semua kiriman | A Terkirim (`.c-go`, label di dalam, "↓ lanjut di 3.2") · B Belum terkirim (arsir) |
-| 3.2 | Wajib POD balik? | A Terkirim | A1 POD balik (`.c-go`) · A2 Bukan POD balik (abu) |
-| 3.3 | POD sudah balik? | A1 POD balik | A1a Sudah balik (biru, dipecah M+0…>M+2 = `.c-r0…3`) · A1b Belum balik (warna umur) |
-| 3.4 | Sudah balik: sampai tahap mana? | A1a | checkpoint (corong, keluarga biru) |
-| 3.5 | Belum balik: tertahan di mana? | A1b | status A1b1–A1b4 (keluarga umur) |
-| 3.6 | POD balik per rute | A1 | Intracity / Domestik |
+| 3.1 | Sudah terkirim? | Semua kiriman | Terkirim (`.c-go`, label di dalam, "↓ lanjut di 3.2") · Belum terkirim (arsir) |
+| 3.2 | Wajib POD balik? | Terkirim | POD balik (`.c-go`) · Bukan POD balik (abu) |
+| 3.3 | POD sudah balik? | POD balik | Sudah balik (biru, dipecah M+0…>M+2 = `.c-r0…3`) · Belum balik (warna umur) |
+| 3.4 | Sudah balik: sampai tahap mana? | Sudah balik | checkpoint (corong, keluarga biru) |
+| 3.5 | Belum balik: tertahan di mana? | Belum balik | 4 status (keluarga umur) |
+| 3.6 | POD balik per rute | POD balik | Intracity / Domestik |
 
 - `.c-go` = bagian yang dilanjutkan ke langkah berikut: latar `--soft` + garis `--line` + label tinta di dalam batang (bukan warna data).
 - Persen di sebuah langkah SELALU dari "Dari …" langkah itu; total legenda = 100% (diuji).
@@ -264,3 +264,21 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - Wilayah provinsi `.pv` = latar netral, tidak interaktif.
 - Kartu tooltip: nama (kode), peringkat, angka, batang umur, jumlah per warna, 3 cabang anggota teratas, catatan "Pengelompokan sementara" bila ada anggota *usulan*.
 - `#map-note`: "Belum di peta" (cabang utama belum ditentukan / tanpa titik) + catatan jumlah cabang usulan.
+
+## v26 — tanpa kode hierarki (30 Nov 2026)
+**Masalah (dari user):** istilah A1a, A1b, dst. adalah sandi buatan — pengguna harus menghafal artinya, dan terasa seperti hasil mesin.
+
+**Keputusan:** kode teks dihapus dari semua tempat (angka utama, langkah alur, legenda, judul & jejak detail, posisi AWB, Aturan, Excel). Nama kelompok selalu ditulis lengkap ("Sudah Balik", "Belum Balik"). Kelompoknya dikenali dari **penanda garis warna** `.fm` yang memakai warna keluarga v23 — tidak ada warna baru.
+
+| Penanda `.fm` | Tampilan | Arti |
+|---|---|---|
+| `.fm.f-ink` | garis tinta 4 px | induk campuran (Terkirim, POD balik) |
+| `.fm.f-ret` | garis biru | sudah balik |
+| `.fm.f-open` | garis 4 warna umur (border-image) | belum balik |
+| `.fm.f-none` | garis abu | bukan POD balik |
+| `.fm.f-nd` | garis putus-putus | belum terkirim |
+
+- Ukuran: lebar 4 px, tinggi 14 px (18 px di judul detail); `aria-hidden` — arti tetap dibawa teks label.
+- Disembunyikan di tempat yang sudah berwarna (legenda langkah, chip M+n, baris status, legenda) agar tidak ganda.
+- Excel: kolom "Kode" dihapus; urutan baris Performance POD tetap mengikuti hierarki.
+- **Jangan:** memperkenalkan singkatan/kode baru untuk kelompok data; pakai nama + penanda warna.

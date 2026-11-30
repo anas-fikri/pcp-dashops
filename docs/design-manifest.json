@@ -37,21 +37,22 @@
         "detail_table_no_horizontal_scroll": true,
         "sticky_header_opaque": true,
         "monthly_cohort_targets": true,
-        "hierarchy_codes": true,
+        "hierarchy_codes": false,
         "numbered_headings": true,
         "dynamic_checkpoints": true,
         "family_colour_markers": true,
         "neutral_section_bands": true,
         "flow_question_steps": true,
-        "map_by_main_branch": true
+        "map_by_main_branch": true,
+        "group_colour_line_markers": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-11-30",
-        "reason": "v25: peta diringkas per cabang utama (daftar resmi / usulan terdekat), provinsi hanya latar",
+        "reason": "v26: kode hierarki (A1a dst.) dihapus dari layar, detail, Aturan, dan Excel; kelompok ditandai garis warna keluarga",
         "conformance": "pass",
-        "e2e": "99/99 (suite v25)",
+        "e2e": "99/99 (suite v26)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

@@ -13,30 +13,30 @@ oleh tim operasional/POD sebelum go-live. Nilai yang bisa berubah ada di `config
 
 ## 2. Hierarki angka (acuan user, 30 Nov 2026)
 
-Setiap angka mengikuti urutan ini; kode dipakai di layar, detail, dan Excel:
+Setiap angka mengikuti urutan ini (tanpa kode singkatan; di layar kelompok ditandai garis warna — lihat `docs/design.md` v26):
 
 ```
 Semua kiriman
-├── A  Terkirim                          delivered_at terisi
-│   ├── A1  POD Balik                    pod_required = true   ← dasar semua persentase & target POD
-│   │   ├── A1a  Sudah Balik             POD fisik kembali
-│   │   │   ├── A1a1  Balik di M+0       bulan kembali = bulan POS
-│   │   │   ├── A1a2  Balik di M+1
-│   │   │   ├── A1a3  Balik di M+2
-│   │   │   └── A1a4  Balik > M+2
+├── Terkirim                          delivered_at terisi
+│   ├── POD Balik                     pod_required = true   ← dasar semua persentase & target POD
+│   │   ├── Sudah Balik               POD fisik kembali
+│   │   │   ├── Balik di M+0          bulan kembali = bulan POS
+│   │   │   ├── Balik di M+1
+│   │   │   ├── Balik di M+2
+│   │   │   └── Balik > M+2
 │   │   │   (+ checkpoint yang sudah dilewati: POD → PODR → PODS → PODP → Arsip, urutan dari config)
-│   │   └── A1b  Belum Balik             warna umur relatif SLA
-│   │       ├── A1b1  Masih di Pelanggan
-│   │       ├── A1b2  PODC
-│   │       ├── A1b3  Redoc
-│   │       └── A1b4  Upload
-│   └── A2  Bukan POD Balik              pod_required = false
-└── B  Belum Terkirim                    delivered_at kosong (wajib POD balik maupun tidak) — di luar kinerja POD
+│   │   └── Belum Balik               warna umur relatif SLA
+│   │       ├── Masih di Pelanggan
+│   │       ├── PODC
+│   │       ├── Redoc
+│   │       └── Upload
+│   └── Bukan POD Balik               pod_required = false
+└── Belum Terkirim                    delivered_at kosong (wajib POD balik maupun tidak) — di luar kinerja POD
 ```
 
 - **M+n** = selisih bulan kalender antara tanggal POD kembali dan tanggal POS.
 - **Checkpoint** (`config/pod.php` → `checkpoints`) bersifat dinamis: daftar & urutan diatur di satu tempat; "sudah melewati X" = AWB punya tanggal checkpoint X. Menukar urutan tidak mengubah jumlah. **[ASUMSI]** definisi PODR dan PODS menunggu tim POD; STPOD tetap disimpan sebagai nomor dokumen dan bisa dijadikan checkpoint dengan menambah satu baris config.
-- Warna umur hanya untuk **A1b Belum Balik**. Belum terkirim (B) menampilkan umur sejak POS tanpa warna.
+- Warna umur hanya untuk **Belum Balik**. Belum terkirim menampilkan umur sejak POS tanpa warna.
 - Implikasi data: tanggal per checkpoint per AWB (tabel `pod_checkpoints(awb, code, at)` atau kolom per kode) — entitas baru, perlu keputusan arsitektur.
 
 ### Pohon status lama (sketsa awal, digantikan oleh hierarki di atas)
