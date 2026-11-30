@@ -239,3 +239,21 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - Penerapan: baris pohon 3.1 & checkpoint 3.3 (rail + latar per baris; jarak 6 px antar keluarga), chip kode `.cd.f-*` di angka utama, judul detail, posisi AWB. Di baris/legenda yang sudah berwarna, chip dibuat polos (hindari tanda ganda).
 - Tint: terang ≈ 6–10% warna data di atas putih; gelap ≈ 12–14% di atas `--bg`. Kontras teks tetap AA (axe 0 pelanggaran). Hover baris = `--hi`.
 - **Jangan:** memberi tiap bagian (1–6) warna sendiri — semua warna kromatik sudah punya fungsi; jangan memakai tint keluarga untuk hal lain (mis. status target).
+
+## v24 — Alur POD sebagai langkah bertanya (30 Nov 2026)
+**Masalah (dari user: "bagian 3 sulit dipahami"):** angka yang sama tampil dua kali (batang besar + pohon), kolom % berganti arti di tiap baris tanpa keterangan, dua kurung bertumpuk, dan grafik per bulan memakai empat sandi sekaligus.
+
+**Pola baru `.st` (langkah):** setiap langkah = satu pertanyaan + satu batang 100% dari langkah sebelumnya + legenda yang bisa diklik.
+| Langkah | Pertanyaan | Dari (= 100%) | Pecahan |
+|---|---|---|---|
+| 3.1 | Sudah terkirim? | Semua kiriman | A Terkirim (`.c-go`, label di dalam, "↓ lanjut di 3.2") · B Belum terkirim (arsir) |
+| 3.2 | Wajib POD balik? | A Terkirim | A1 POD balik (`.c-go`) · A2 Bukan POD balik (abu) |
+| 3.3 | POD sudah balik? | A1 POD balik | A1a Sudah balik (biru, dipecah M+0…>M+2 = `.c-r0…3`) · A1b Belum balik (warna umur) |
+| 3.4 | Sudah balik: sampai tahap mana? | A1a | checkpoint (corong, keluarga biru) |
+| 3.5 | Belum balik: tertahan di mana? | A1b | status A1b1–A1b4 (keluarga umur) |
+| 3.6 | POD balik per rute | A1 | Intracity / Domestik |
+
+- `.c-go` = bagian yang dilanjutkan ke langkah berikut: latar `--soft` + garis `--line` + label tinta di dalam batang (bukan warna data).
+- Persen di sebuah langkah SELALU dari "Dari …" langkah itu; total legenda = 100% (diuji).
+- Persentase per bulan kirim (M+0 berjalan, M+1 target, M+2 wajib 100%) pindah ke **2.1** (tiga kolom), menyatu dengan targetnya.
+- Dipensiunkan: batang besar dengan dua kurung (`.fb-*`), pohon 14 baris berkode, grafik `.wb` per bulan.

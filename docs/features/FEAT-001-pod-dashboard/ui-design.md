@@ -116,6 +116,8 @@ Masukan pengguna: masih terlalu rumit, terlalu banyak yang harus diklik; AWB dan
 
 **v23 — penanda struktur & warna keluarga (30 Nov 2026).** Selain nomor: judul bagian berpita netral, subjudul bergaris kiri tinta; kelompok hierarki ditandai warna keluarganya sendiri (A1a biru, A1b warna umur, A2 abu, B putus-putus, A/A1 tinta) sebagai rail + latar tipis di pohon, checkpoint, dan chip kode. Tidak ada warna baru untuk fungsi baru (lihat design.md v23). *Verifikasi:* E2E v23 **97/97** (+5 cek: keluarga per baris pohon, latar keluarga berbeda, pita judul & garis subjudul, chip kode di angka utama, latar keluarga gelap berbeda). axe 0 pelanggaran.
 
+**v24 — Alur POD diubah menjadi langkah bertanya (30 Nov 2026).** Masukan user: bagian 3 sulit dipahami. Penyebab: angka ganda (batang + pohon), % tanpa penyebut yang jelas, dua kurung, grafik per bulan terlalu banyak sandi. Sekarang: 3.1 Sudah terkirim? → 3.2 Wajib POD balik? → 3.3 POD sudah balik? (sudah balik dipecah M+0…>M+2) → 3.4 sampai tahap mana (checkpoint) · 3.5 tertahan di mana (status) → 3.6 rute. Setiap langkah menyebut "Dari X = 100%". Per bulan kirim M+0/M+1/M+2 pindah ke 2.1 (tiga kolom, dengan target). *Verifikasi:* E2E v24 **97/97** (cek baru: urutan langkah & kode, setiap langkah berjumlah 100%, 2.1 = M+0/M+1/M+2). axe 0 pelanggaran.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

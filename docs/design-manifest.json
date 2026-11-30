@@ -41,15 +41,16 @@
         "numbered_headings": true,
         "dynamic_checkpoints": true,
         "family_colour_markers": true,
-        "neutral_section_bands": true
+        "neutral_section_bands": true,
+        "flow_question_steps": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-11-30",
-        "reason": "v23: penanda struktur netral (pita judul, garis subjudul) + warna keluarga hierarki (rail + tint dari warna data kelompok); token color.family.*",
+        "reason": "v24: Alur POD sebagai langkah bertanya (3.1–3.6), setiap langkah 100% dari langkah sebelumnya; M+0/M+1/M+2 per bulan kirim di 2.1",
         "conformance": "pass",
-        "e2e": "97/97 (suite v23)",
+        "e2e": "97/97 (suite v24)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
