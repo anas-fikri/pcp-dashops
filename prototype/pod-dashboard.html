@@ -699,6 +699,40 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
   .tg { border-right: 0; margin-right: 0; padding-right: 0; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
   .tg:last-child { border-bottom: 0; margin-bottom: 0; }
 }
+
+.hb.zero { opacity: 1; } .hb.zero .hb-l, .hb.zero .amt b, .hb.zero .pc { color: var(--muted); font-weight: 400; }
+.wb-l .go { display: inline-block; min-height: 24px; padding: 3px 0; box-sizing: border-box; }
+/* ---------- v22: hierarki acuan, kode, nomor judul & subjudul ---------- */
+.no { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-right: 8px; border-radius: 6px; background: var(--ink); color: var(--card); font-size: 12px; font-weight: 700; line-height: 1; vertical-align: 3px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+h3 .no, .tg-k .no, summary .no { background: none; color: var(--ink); border: 1px solid var(--ink); min-width: 20px; height: 20px; font-size: 11.5px; vertical-align: 1px; }
+.cd { display: inline-block; font: 600 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 6px; white-space: nowrap; vertical-align: 1px; letter-spacing: 0; text-transform: none; }
+h2 .cd { font-size: 12px; margin-left: 8px; vertical-align: 3px; }
+.k-l .cd { margin-right: 6px; }
+.c-nd { background: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 5px), var(--soft); }
+.c-r1 { opacity: .72; } .c-r2 { opacity: .5; } .c-r3 { opacity: .32; }
+.fb-brace + .fb-brace { margin-top: 2px; }
+.fb-bl .cd, .fb-leg .cd { margin-right: 0; }
+.tree .hb { grid-template-columns: minmax(200px, 250px) minmax(60px, 1fr) minmax(96px, auto) 50px; }
+.hb.lv1 .hb-l, .hb.lv2 .hb-l { font-weight: 600; }
+.hb.lv2 .hb-l { padding-left: 16px; } .hb.lv3 .hb-l { padding-left: 32px; } .hb.lv4 .hb-l { padding-left: 48px; color: var(--muted); }
+.fd-sub { color: var(--muted); font-size: 12.5px; margin: -6px 0 8px; }
+.fd-h2 { margin-top: 20px; }
+.wbs { display: grid; gap: 8px; }
+.wb { display: grid; grid-template-columns: 112px minmax(80px, 1fr) minmax(150px, auto); gap: 10px; align-items: center; font-size: 13px; }
+.wb-l small { display: block; color: var(--muted); font-size: 12px; }
+.wb-bar { position: relative; display: flex; gap: 1px; height: 16px; background: var(--soft); }
+.wb-bar > span { display: block; min-width: 2px; cursor: pointer; }
+.wb-bar > .agestack { display: flex; height: 100%; }
+.wb-bar .tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); cursor: default; }
+.wb-v { text-align: right; font-size: 12.5px; white-space: nowrap; }
+.cp-edit { margin-top: 16px; display: grid; gap: 6px; font-size: 13px; }
+.cp-ord { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.cp-ord li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cp-ord .btn.sm { min-width: 32px; min-height: 28px; padding: 0 8px; }
+@media (max-width: 860px) {
+  .tree .hb { grid-template-columns: minmax(150px, 1fr) minmax(40px, 70px) auto; } .tree .hb .pc { display: none; }
+  .wb { grid-template-columns: 92px minmax(0, 1fr); } .wb-v { grid-column: 1 / -1; text-align: left; }
+}
 </style>
 
 <div class="wrap">
@@ -740,13 +774,13 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
   </section>
 
   <section class="sec slide" id="s-map" aria-labelledby="map-title">
-    <div class="sec-h"><h2 id="map-title"><span class="term" data-t="map.title" data-tt="map.tip"></span></h2><span class="sec-m" data-t="map.sub"></span><button type="button" class="xbtn" data-xport="map" data-tt="xp.tip"><span data-t="xp"></span></button></div>
+    <div class="sec-h"><h2 id="map-title"><span class="no">1</span><span class="term" data-t="map.title" data-tt="map.tip"></span><span class="cd" data-code="belum"></span></h2><span class="sec-m" data-t="map.sub"></span><button type="button" class="xbtn" data-xport="map" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <div class="map-wrap"><div class="map-box" id="map"></div>
-      <div class="map-side"><h3 data-t="map.top"></h3><ol class="rk-list" id="map-list"></ol><p class="map-note" id="map-note"></p></div></div>
+      <div class="map-side"><h3><span class="no">1.1</span><span data-t="map.top"></span></h3><ol class="rk-list" id="map-list"></ol><p class="map-note" id="map-note"></p></div></div>
   </section>
 
   <section class="sec slide" id="s-now" aria-labelledby="now-title">
-    <div class="sec-h"><h2 id="now-title"><span class="term" data-t="now.title" data-tt="now.tip"></span></h2><span class="sec-m" id="now-meta"></span><button type="button" class="xbtn" data-xport="now" data-tt="xp.tip"><span data-t="xp"></span></button></div>
+    <div class="sec-h"><h2 id="now-title"><span class="no">2</span><span class="term" data-t="now.title" data-tt="now.tip"></span></h2><span class="sec-m" id="now-meta"></span><button type="button" class="xbtn" data-xport="now" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <p class="verdict" id="status" aria-live="polite"></p>
     <div class="kpis" id="kpis"></div>
     <div class="tgts" id="targets"></div>
@@ -754,28 +788,29 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
   </section>
 
   <section class="sec slide" id="s-tree" aria-labelledby="flow-title">
-    <div class="sec-h"><h2 id="flow-title"><span class="term" data-t="tree.title" data-tt="tree.tip"></span></h2><span class="sec-m" data-t="fl.sub"></span><button type="button" class="xbtn" data-xport="flow" data-tt="xp.tip"><span data-t="xp"></span></button></div>
+    <div class="sec-h"><h2 id="flow-title"><span class="no">3</span><span class="term" data-t="tree.title" data-tt="tree.tip"></span></h2><span class="sec-m" data-t="fl.sub"></span><button type="button" class="xbtn" data-xport="flow" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <div id="flow"></div>
   </section>
 
   <section class="sec slide" id="s-aging" aria-labelledby="aging-title">
-    <div class="sec-h"><h2 id="aging-title"><span class="term" data-t="aging.title" data-tt="aging.tip"></span></h2><span class="sec-m" data-t="ag.sub.c"></span><button type="button" class="xbtn" data-xport="aging" data-tt="xp.tip"><span data-t="xp"></span></button></div>
+    <div class="sec-h"><h2 id="aging-title"><span class="no">4</span><span class="term" data-t="aging.title" data-tt="aging.tip"></span><span class="cd" data-code="belum"></span></h2><span class="sec-m" data-t="ag.sub.c"></span><button type="button" class="xbtn" data-xport="aging" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <div id="aging-viz"></div>
   </section>
 
   <section class="sec slide" id="s-rank" aria-labelledby="rank-title">
-    <div class="sec-h"><h2 id="rank-title"><span class="term" data-t="rank.title" data-tt="rank.tip"></span></h2><span class="sec-m" data-t="rank.sub"></span><button type="button" class="xbtn" data-xport="rank" data-tt="xp.tip"><span data-t="xp"></span></button></div>
-    <div class="rank2"><div><h3 data-t="rank.br"></h3><ol class="rk-list" id="rk-br"></ol></div><div><h3 data-t="f.cust"></h3><ol class="rk-list" id="rk-cust"></ol></div></div>
+    <div class="sec-h"><h2 id="rank-title"><span class="no">5</span><span class="term" data-t="rank.title" data-tt="rank.tip"></span><span class="cd" data-code="belum"></span></h2><span class="sec-m" data-t="rank.sub"></span><button type="button" class="xbtn" data-xport="rank" data-tt="xp.tip"><span data-t="xp"></span></button></div>
+    <div class="rank2"><div><h3><span class="no">5.1</span><span data-t="rank.br"></span></h3><ol class="rk-list" id="rk-br"></ol></div><div><h3><span class="no">5.2</span><span data-t="f.cust"></span></h3><ol class="rk-list" id="rk-cust"></ol></div></div>
   </section>
 
   <details class="sec rules-box">
-    <summary data-t="rules.title"></summary>
+    <summary><span class="no">6</span><span data-t="rules.title"></span></summary>
     <div class="rules" id="rules"></div>
     <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
       <span class="muted" style="font-size:13px" data-t="rules.ww"></span>
       <span class="seg" role="group"><button type="button" id="ww-ms" data-ww="ms" data-t="ww.ms"></button><button type="button" id="ww-mf" data-ww="mf" data-t="ww.mf"></button></span>
       <i class="info" tabindex="0" data-tt="rules.ww.tip">i</i>
     </div>
+    <div class="cp-edit"><b data-t="ru.cp"></b><span class="muted" data-t="ru.cp.d"></span><ol class="cp-ord" id="cp-ord"></ol></div>
     <div class="tg-edit"><label for="tg-m1" data-t="tg.edit"></label><input type="number" id="tg-m1" min="50" max="100" step="1" value="90" inputmode="numeric"><span>%</span><span class="muted" data-t="tg.edit2"></span></div>
   </details>
 
@@ -896,7 +931,7 @@ const T = {
   'pastMark': ['Past customer SLA', 'Melewati SLA customer'],
   'docPodp': ['See every AWB in this PODP receipt', 'Lihat semua AWB di resi PODP ini'], 'docSt': ['See every AWB in this STPOD', 'Lihat semua AWB di STPOD ini'],
   'a.summary': ['Summary', 'Ringkasan'], 'a.journey': ['Document journey', 'Perjalanan dokumen'], 'a.related': ['Related data', 'Data terkait'],
-  'a.age': ['Age', 'Umur'], 'a.noReq': ['POD does not need to come back.', 'POD tidak wajib kembali.'],
+  'a.age': ['Age', 'Umur'], 'a.fromPos': ['since POS, not delivered yet', 'sejak POS, belum terkirim'], 'a.ndAge': ['Working days since POS. Not delivered yet, so no age colour.', 'Hari kerja sejak POS. Belum terkirim, jadi tanpa warna umur.'], 'a.pos': ['Position in the flow', 'Posisi di alur'], 'a.noReq': ['POD does not need to come back.', 'POD tidak wajib kembali.'],
   'a.ret': ['Returned in {a} WD (SLA {s} WD) → {r}.', 'POD kembali dalam {a} HK (SLA {s} HK) → {r}.'],
   'a.late': ['late by {n} WD', 'terlambat {n} HK'], 'a.ontime': ['on time', 'tepat waktu'],
   'a.dlv': ['{a} WD since delivery (SLA {s} WD) → {r}.', 'Sudah {a} HK sejak delivered (SLA {s} HK) → {r}.'],
@@ -904,8 +939,7 @@ const T = {
   'a.nd': ['{a} WD since POS; parcel not delivered yet.', 'Sudah {a} HK sejak POS, paket belum diterima.'],
   's.ship': ['Shipped from {x}', 'Dikirim dari {x}'], 's.dlv': ['Delivered to recipient by {x}', 'Diterima penerima, diantar {x}'], 's.notYet': ['Not yet', 'Belum'],
   's.pod': ['POD status: {x}', 'Status POD: {x}'], 's.since': ['since {d}', 'sejak {d}'],
-  's.stpod': ['POD back & handed over (STPOD)', 'POD kembali & diserahterimakan (STPOD)'], 's.podp': ['Sent to customer (PODP)', 'Dikirim ke customer (PODP)'],
-  's.resi': ['Receipt {x}', 'Resi {x}'], 's.arsip': ['Archived', 'Diarsipkan'],
+  's.resi': ['Receipt {x}', 'Resi {x}'],
   'rel.podp': ['All AWB in PODP receipt {x} ({n} · {v})', 'Semua AWB di resi PODP {x} ({n} · {v})'], 'rel.stpod': ['All AWB in STPOD {x} ({n} · {v})', 'Semua AWB di STPOD {x} ({n} · {v})'],
   'rel.status': ['All AWB with status {x} ({n} · {v})', 'Semua AWB berstatus {x} ({n} · {v})'], 'rel.sev': ['All POD not returned in {x} ({n} · {v})', 'Semua belum balik warna {x} ({n} · {v})'],
   'seeCust': ['See all POD not returned for this customer', 'Lihat semua POD belum balik customer ini'], 'seeBr': ['See all POD not returned for this destination branch', 'Lihat semua POD belum balik cabang tujuan ini'],
@@ -951,18 +985,27 @@ const T = {
   'tg.title': ['Return target per shipment month', 'Target pengembalian per bulan kirim'], 'tg.sub': ['by POS date · not affected by the period filter', 'menurut tanggal POS · tidak terpengaruh filter periode'],
   'tg.m1': ['Shipped in {m} · last month', 'Kiriman {m} · 1 bulan lalu'], 'tg.m2': ['Shipped up to {m} · 2+ months ago', 'Kiriman sampai {m} · ≥ 2 bulan lalu'],
   'tg.back': ['returned', 'sudah balik'], 'tg.tgt': ['target ≥ {t}%', 'target ≥ {t}%'], 'tg.t100': ['must be 100%', 'wajib 100%'],
-  'tg.left': ['{n} AWB left', 'Sisa {n} AWB'], 'tg.nd': ['{n} not delivered', '{n} belum terkirim'], 'tg.dlv': ['{n} delivered, POD not back', '{n} terkirim, POD belum balik'],
+  'tg.left': ['{n} AWB left', 'Sisa {n} AWB'], 'tg.nd': ['+ {n} POD to return not delivered yet (outside the target)', '+ {n} POD balik belum terkirim (di luar target)'], 
   'tg.done': ['All returned', 'Semua sudah balik'], 'tg.none': ['No POD to return', 'Tidak ada POD balik'],
   'tg.edit': ['Target for last month’s shipments', 'Target kiriman 1 bulan lalu'], 'tg.edit2': ['2+ months ago is always 100%. In production this is set in config/pod.php.', '≥ 2 bulan lalu selalu 100%. Di produksi diatur di config/pod.php.'],
-  'ru.tg': ['Monthly return target', 'Target pengembalian bulanan'], 'ru.tg.d': ['POD to return grouped by POS month. Last month’s shipments: at least {t}% back (configurable). Shipments 2 or more months old: 100% back. What is left is split into not delivered and delivered with POD not back.', 'POD balik dikelompokkan per bulan POS. Kiriman bulan lalu: minimal {t}% sudah balik (bisa diatur). Kiriman 2 bulan lalu atau lebih lama: 100% sudah balik. Sisanya dipisah: belum terkirim dan sudah terkirim tapi POD belum balik.'],
+  'ru.tg': ['Monthly return target', 'Target pengembalian bulanan'], 'ru.tg.d': ['POD to return that are already delivered, grouped by POS month. Last month’s shipments: at least {t}% back (configurable). Shipments 2 or more months old: 100% back. POD to return not delivered yet are shown separately, outside the target.', 'POD balik yang sudah terkirim, dikelompokkan per bulan POS. Kiriman bulan lalu: minimal {t}% sudah balik (bisa diatur). Kiriman 2 bulan lalu atau lebih lama: 100% sudah balik. POD balik yang belum terkirim ditampilkan terpisah, di luar target.'],
   'v.crit': ['{n} POD purple ({p}, limit {m}%)', '{n} POD ungu ({p}, batas {m}%)'],
   'v.hold': ['{v} not returned', '{v} belum balik'],
-  'kx.balik': ['{p} of {n} shipments', '{p} dari {n} kiriman'],
+  'kx.kirim': ['{p} of {n} shipments · {x} not delivered yet', '{p} dari {n} kiriman · {x} belum terkirim'],
   'kx.crit': ['{n} purple ({p}) · limit {m}%', '{n} ungu ({p}) · batas {m}%'],
-  'lg.k': ['Colour', 'Warna'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['below · late', 'di bawah · terlambat'],
+  'lg.k': ['Colour', 'Warna'], 'lg.when': ['Back in', 'Balik di'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['below · late', 'di bawah · terlambat'],
   'fl.sub': ['bar length = AWB', 'panjang batang = AWB'],
-  'fl.not': ['Not returned · where it is stuck', 'Belum balik · tertahan di mana'],
-  'fl.ret': ['Returned · document status', 'Sudah balik · status dokumen'],
+  'fl.tree': ['Shipment hierarchy', 'Hierarki kiriman'], 'fl.tree.s': ['Code = position in the flow; bar length compared with all shipments.', 'Kode = posisi di alur; panjang batang dibanding semua kiriman.'],
+  'fl.when': ['When the POD came back · per shipment month', 'Kapan POD balik · per bulan kirim'], 'fl.when.s': ['Darker blue = back sooner (M+0 → after M+2); colours at the end = not back yet. Line = target {t}% by M+1; 100% by M+2.', 'Biru makin tua = makin cepat balik (M+0 → > M+2); warna di ujung = belum balik. Garis = target {t}% sampai M+1; 100% sampai M+2.'],
+  'fl.cp': ['Checkpoints passed', 'Checkpoint yang sudah dilewati'], 'fl.cp.s': ['Out of {x} Returned. Order and list are set in one place and can be changed.', 'Dari {x} Sudah Balik. Urutan & daftar diatur di satu tempat dan bisa diubah.'],
+  'wb.run': ['current month', 'bulan berjalan'], 'wb.m1': ['by M+1: {p} (target {t}%)', 'sampai M+1: {p} (target {t}%)'], 'wb.m2': ['by M+2: {p} (must be 100%)', 'sampai M+2: {p} (wajib 100%)'],
+  'wb.part': ['partial', 'sebagian'], 'wb.tick': ['Target {t}% back by M+1', 'Target {t}% balik sampai M+1'], 'cp.stop': ['{n} stopped here', '{n} berhenti di sini'],
+  'sp.cp': ['Passed {x}', 'Sudah melewati {x}'], 'sp.st': ['Last status {x}', 'Status terakhir {x}'], 'sp.mon': ['Shipped {x}', 'Kiriman {x}'],
+  'fl.code': ['Code', 'Kode'], 'xl.when': ['When back', 'Kapan balik'], 'xl.ndOut': ['POD to return not delivered yet (outside the target)', 'POD balik belum terkirim (di luar target)'], 'xl.mon': ['POS month', 'Bulan POS'], 'xl.c1': ['% back by M+1', '% balik sampai M+1'], 'xl.c2': ['% back by M+2', '% balik sampai M+2'], 'xl.back': ['Back in', 'Balik di'], 'xl.podp': ['PODP no.', 'No. PODP'],
+  'ru.h': ['Hierarchy & codes', 'Hierarki & kode'], 'ru.h.d': ['A Delivered (A1 POD to return: A1a Returned, A1b Not returned; A2 No POD return) and B Not delivered yet. Every number shows its code so it can be found in the flow, the detail and Excel.', 'A Terkirim (A1 POD balik: A1a Sudah balik, A1b Belum balik; A2 Bukan POD balik) dan B Belum terkirim. Setiap angka membawa kodenya supaya mudah dicari di alur, detail, dan Excel.'],
+  'ru.mn': ['M+0, M+1, M+2', 'M+0, M+1, M+2'], 'ru.mn.d': ['Month the POD came back compared with the POS month: M+0 same month, M+1 next month, M+2 two months later.', 'Bulan POD kembali dibanding bulan POS: M+0 bulan yang sama, M+1 bulan berikutnya, M+2 dua bulan berikutnya.'],
+  'ru.cp': ['Checkpoint order', 'Urutan checkpoint'], 'ru.cp.d': ['Change the order with the arrows; the counts stay the same, only the order and the last status change. In production: config/pod.php → checkpoints.', 'Ubah urutan dengan tombol panah; jumlah tidak berubah, hanya urutan dan status terakhir. Di produksi: config/pod.php → checkpoints.'],
+  'cp.up': ['Move {x} up', 'Naikkan {x}'], 'cp.down': ['Move {x} down', 'Turunkan {x}'],
   'fl.sc': ['POD to return per route', 'POD balik per rute'],
   'sc.ret': ['{p} returned', '{p} sudah balik'], 'sc.ot': ['{p} on time', '{p} tepat waktu'],
   'rk.ungu': ['{n} purple', '{n} ungu'],
@@ -1082,13 +1125,19 @@ const STATUS = {
     def: { en: 'Redocumentation: the POD must be documented again because it is incomplete or wrong.', id: 'Redocumentation: POD harus didokumentasikan ulang karena tidak lengkap atau salah.' } },
   UPLOAD: { grp: 'D', label: { en: 'Upload', id: 'Upload' }, short: { en: 'POD scan uploaded', id: 'Scan POD sudah di-upload' },
     def: { en: 'A scan of the POD is uploaded; the physical document is not handed over yet.', id: 'Soft copy POD sudah di-upload, dokumen fisik belum diserahterimakan.' } },
-  STPOD: { grp: 'S', label: { en: 'STPOD', id: 'STPOD' }, short: { en: 'POD handed over', id: 'POD sudah diserahterimakan' },
-    def: { en: 'Serah Terima Proof of Delivery: the physical POD has been handed over under an STPOD number.', id: 'Serah Terima Proof of Delivery: POD fisik sudah diserahterimakan dengan nomor STPOD.' } },
-  PODP: { grp: 'S', label: { en: 'PODP', id: 'PODP' }, short: { en: 'POD sent to customer (1 receipt, many POD)', id: 'POD dikirim ke customer (1 resi berisi banyak POD)' },
-    def: { en: 'PODP is the receipt number for sending POD to the customer. One PODP receipt holds many POD (many AWB).', id: 'PODP adalah nomor resi pengiriman POD ke customer. Satu resi PODP berisi banyak POD (banyak AWB).' } },
-  ARSIP: { grp: 'S', label: { en: 'Archived', id: 'Arsip' }, short: { en: 'POD done & archived', id: 'POD selesai & diarsipkan' },
-    def: { en: 'The POD is complete and archived.', id: 'POD sudah selesai diproses dan diarsipkan.' } },
 };
+
+// checkpoint POD yang sudah balik. Daftar & urutan HANYA diatur di sini (produksi: config/pod.php 'checkpoints');
+// "sudah melewati X" dihitung per kode, jadi menukar urutan tidak mengubah angka, hanya urutan tampil & status terakhir.
+const CHECKPOINTS = [
+  { code: 'POD', label: { en: 'POD', id: 'POD' }, short: { en: 'Physical POD received back', id: 'POD fisik diterima kembali' } },
+  { code: 'PODR', label: { en: 'PODR', id: 'PODR' }, short: { en: 'Checkpoint PODR (definition to be confirmed)', id: 'Checkpoint PODR (definisi menyusul)' } },
+  { code: 'PODS', label: { en: 'PODS', id: 'PODS' }, short: { en: 'Checkpoint PODS (definition to be confirmed)', id: 'Checkpoint PODS (definisi menyusul)' } },
+  { code: 'PODP', label: { en: 'PODP', id: 'PODP' }, short: { en: 'POD sent to customer (1 receipt, many POD)', id: 'POD dikirim ke customer (1 resi berisi banyak POD)' } },
+  { code: 'ARSIP', label: { en: 'Archived', id: 'Arsip' }, short: { en: 'POD done & archived', id: 'POD selesai & diarsipkan' } },
+];
+const syncCheckpoints = () => CHECKPOINTS.forEach(c => { STATUS[c.code] = { grp: 'S', label: c.label, short: c.short, def: c.short }; });
+syncCheckpoints();
 
 const SEV = [
   { k: 'hitam', label: { en: 'Black', id: 'Hitam' }, short: { en: 'Safe', id: 'Aman' }, def: { en: 'At least 3 WD before the SLA deadline.', id: 'Umur masih ≥ 3 HK sebelum batas SLA.' }, lo: () => 0, hi: s => s - 3 },
@@ -1105,19 +1154,27 @@ const bucketOf = d => BUCKETS.find(b => d <= b.max).i;
 
 const NODES = [
   { id: 'all', d: 0, t: () => true, label: { en: 'All shipments', id: 'Semua kiriman' }, short: { en: 'All AWB in the period & filters', id: 'Semua AWB pada periode & filter' }, def: { en: 'Every AWB shipped in the period that matches the filters.', id: 'Seluruh AWB yang dikirim dalam periode dan sesuai filter.' } },
-  { id: 'tidak', p: 'all', d: 1, t: r => !r.req, label: { en: 'No return', id: 'Tidak Balik' }, short: { en: 'POD need not come back', id: 'POD tidak wajib dikembalikan' }, def: { en: 'Shipments whose physical POD does not have to come back.', id: 'Kiriman yang POD fisiknya tidak perlu dikembalikan.' } },
-  { id: 'balik', p: 'all', d: 1, t: r => r.req, label: { en: 'POD to return', id: 'POD Balik' }, short: { en: 'Physical POD must come back', id: 'POD fisik wajib kembali' }, def: { en: 'Shipments whose physical POD must come back. The base for every performance percentage.', id: 'Kiriman yang POD fisiknya wajib kembali. Dasar semua persentase kinerja.' } },
-  { id: 'belum', p: 'balik', d: 2, t: r => r.req && r.grp !== 'S', label: { en: 'Not returned', id: 'Belum Balik' }, short: { en: 'POD not back yet', id: 'POD belum kembali' }, def: { en: 'POD that must return but are not back: parcel not delivered yet, or delivered but the document is still in process.', id: 'POD wajib balik yang belum kembali: paket belum terkirim, atau sudah terkirim tapi dokumennya masih di proses.' } },
-  { id: 'ND', p: 'belum', d: 3, t: r => r.st === 'ND' },
-  { id: 'dlv', p: 'belum', d: 3, t: r => r.grp === 'D', label: { en: 'Delivered', id: 'Delivered' }, short: { en: 'Parcel received, POD not back', id: 'Paket diterima, POD belum kembali' }, def: { en: 'The parcel reached the recipient but the physical POD is not back. This part is measured against the SLA.', id: 'Paket sudah diterima, tapi POD fisik belum kembali. Bagian inilah yang diukur terhadap SLA.' } },
-  ...['MDP', 'PODC', 'REDOC', 'UPLOAD'].map(s => ({ id: s, p: 'dlv', d: 4, t: r => r.st === s })),
-  { id: 'sudah', p: 'balik', d: 2, t: r => r.grp === 'S', label: { en: 'Returned', id: 'Sudah Balik' }, short: { en: 'Physical POD is back', id: 'POD fisik sudah kembali' }, def: { en: 'The physical POD is back. Its age = time to return after delivery.', id: 'POD fisik sudah kembali. Umurnya = lama kembali sejak delivered.' } },
-  ...['STPOD', 'PODP', 'ARSIP'].map(s => ({ id: s, p: 'sudah', d: 3, t: r => r.st === s })),
+  { id: 'kirim', p: 'all', d: 1, t: r => r.dlv != null, label: { en: 'Delivered', id: 'Terkirim' }, short: { en: 'Parcel received by the recipient', id: 'Paket sudah diterima penerima' }, def: { en: 'Shipments already received by the recipient. Only these can have a POD.', id: 'Kiriman yang sudah diterima penerima. Hanya kiriman ini yang punya POD.' } },
+  { id: 'balik', p: 'kirim', d: 2, t: r => r.dlv != null && r.req, label: { en: 'POD to return', id: 'POD Balik' }, short: { en: 'Physical POD must come back', id: 'POD fisik wajib kembali' }, def: { en: 'Delivered shipments whose physical POD must come back. The base for every POD performance percentage and target.', id: 'Kiriman terkirim yang POD fisiknya wajib kembali. Dasar semua persentase dan target kinerja POD.' } },
+  { id: 'sudah', p: 'balik', d: 3, t: r => r.grp === 'S', label: { en: 'Returned', id: 'Sudah Balik' }, short: { en: 'Physical POD is back', id: 'POD fisik sudah kembali' }, def: { en: 'The physical POD is back. Split by when it came back, counted from the shipment (POS) month.', id: 'POD fisik sudah kembali. Dirinci menurut kapan kembali, dihitung dari bulan kirim (POS).' } },
+  ...[0, 1, 2, 3].map(k => ({ id: 'r' + k, p: 'sudah', d: 4, t: r => r.rk === k,
+    label: k < 3 ? { en: `Back in M+${k}`, id: `Balik di M+${k}` } : { en: 'Back after M+2', id: 'Balik > M+2' },
+    short: [{ en: 'Back in the shipment month', id: 'Kembali di bulan kirim' }, { en: 'Back the month after shipment', id: 'Kembali 1 bulan setelah bulan kirim' }, { en: 'Back 2 months after shipment', id: 'Kembali 2 bulan setelah bulan kirim' }, { en: 'Back 3 or more months after shipment', id: 'Kembali ≥ 3 bulan setelah bulan kirim' }][k],
+    def: { en: 'M+0 = same month as the POS date, M+1 = the next calendar month, and so on.', id: 'M+0 = bulan yang sama dengan tanggal POS, M+1 = bulan kalender berikutnya, dan seterusnya.' } })),
+  { id: 'belum', p: 'balik', d: 3, t: r => r.grp === 'D', label: { en: 'Not returned', id: 'Belum Balik' }, short: { en: 'POD not back yet', id: 'POD belum kembali' }, def: { en: 'Delivered, but the physical POD is not back yet. Measured against the customer SLA (age colours).', id: 'Sudah terkirim, tetapi POD fisik belum kembali. Diukur terhadap SLA customer (warna umur).' } },
+  ...['MDP', 'PODC', 'REDOC', 'UPLOAD'].map(s2 => ({ id: s2, p: 'belum', d: 4, t: r => r.st === s2 })),
+  { id: 'tidak', p: 'kirim', d: 2, t: r => r.dlv != null && !r.req, label: { en: 'No POD return', id: 'Bukan POD Balik' }, short: { en: 'POD need not come back', id: 'POD tidak wajib kembali' }, def: { en: 'Delivered shipments whose physical POD does not have to come back.', id: 'Kiriman terkirim yang POD fisiknya tidak perlu dikembalikan.' } },
+  { id: 'ND', p: 'all', d: 1, t: r => r.dlv == null, label: { en: 'Not delivered yet', id: 'Belum Terkirim' }, short: { en: 'Parcel not received yet', id: 'Paket belum diterima penerima' }, def: { en: 'Shipments not yet received by the recipient, with or without POD return. Outside POD performance; age counts from POS.', id: 'Kiriman yang belum diterima penerima, wajib POD balik maupun tidak. Di luar kinerja POD; umur dihitung sejak POS.' } },
 ];
-NODES.forEach(n => { if (STATUS[n.id]) Object.assign(n, { label: STATUS[n.id].label, short: STATUS[n.id].short, def: STATUS[n.id].def }); });
+NODES.forEach(n => { if (STATUS[n.id] && !n.label) Object.assign(n, { label: STATUS[n.id].label, short: STATUS[n.id].short, def: STATUS[n.id].def }); });
 const NODE = Object.fromEntries(NODES.map(n => [n.id, n]));
 const pathOf = id => (NODE[id].p ? [...pathOf(NODE[id].p), id] : [id]);
 const nl = id => L(NODE[id].label);
+// kode hierarki: A/B (huruf besar) › 1/2 › a/b › 1/2 … dipakai di pohon, angka, detail, dan Excel
+const CODE = { all: '' };
+(function codeOf(p, pre, depth) { NODES.filter(n => n.p === p).forEach((n, i) => { const c = pre + (depth % 2 ? String.fromCharCode((depth === 1 ? 65 : 97) + i) : String(i + 1)); CODE[n.id] = c; codeOf(n.id, c, depth + 1); }); })('all', '', 1);
+const cd = id => (CODE[id] ? `<span class="cd">${CODE[id]}</span>` : '');
+const nlc = id => (CODE[id] ? CODE[id] + ' ' : '') + nl(id);
 
 /* ================= hari kerja ================= */
 const BASE = TODAY - 800;
@@ -1157,14 +1214,18 @@ for (let i = 1; i <= 12000; i++) {
       if (btype === 'AGENT') lead += ri(0, 4);
       if (lv === 'SITE') lead += ri(2, 6);
       if (R() < 0.1) lead += ri(8, 25);
+      if (R() < 0.05) lead += ri(22, 60);                      // sebagian kecil sangat terlambat (M+2 dan sesudahnya)
       const ret = addHK(dlvDay, lead);
       if (ret <= TODAY) {
         r.ret = ret;
-        const since = TODAY - ret;
-        r.st = since > 21 ? pick(['ARSIP', 'PODP'], [55, 45]) : since > 5 ? pick(['PODP', 'STPOD'], [55, 45]) : pick(['STPOD', 'PODP'], [80, 20]);
         r.stpod = `ST-${dest.code}-${ymd(ret)}`;
-        if (r.st !== 'STPOD') { const wk = ret + 3 - ((dDate(ret + 3).getUTCDay() + 6) % 7); r.podp = `PP-${c.code}-${ymd(wk)}`; }
-        if (r.st === 'ARSIP') r.arsAt = Math.min(TODAY, ret + 21);
+        // tanggal tiap checkpoint (urutan bawaan); sebagian berhenti di tengah jalan
+        const cp = { POD: ret }; let d = ret;
+        for (const [code, lo, hi, p] of [['PODR', 0, 3, 0.96], ['PODS', 1, 5, 0.92], ['PODP', 2, 7, 0.92], ['ARSIP', 10, 25, 0.9]]) { d += ri(lo, hi); if (d > TODAY || R() > p) break; cp[code] = d; }
+        r.cp = cp;
+        if (cp.PODP) { const wk = cp.PODP + 3 - ((dDate(cp.PODP + 3).getUTCDay() + 6) % 7); r.podp = `PP-${c.code}-${ymd(wk)}`; }
+        const mi = x => dDate(x).getUTCFullYear() * 12 + dDate(x).getUTCMonth();
+        r.rk = Math.min(3, mi(ret) - mi(pos));
       } else {
         const aged = TODAY - dlvDay;
         r.st = aged <= 1 ? pick(['MDP', 'UPLOAD'], [70, 30]) : pick(['MDP', 'PODC', 'REDOC', 'UPLOAD'], [30, 30, 12, 28]);
@@ -1177,10 +1238,13 @@ for (let i = 1; i <= 12000; i++) {
   r.kg = Math.max(1, Math.min(300, Math.round(Math.exp(1.1 + 1.1 * (R() + R() + R() - 1.5)))));
   const rate = intracity ? 8000 : (12000 + ri(0, 16) * 1000) * (lv === 'SITE' ? 1.6 : lv === 'SUB' ? 1.15 : 1);
   r.val = Math.max(intracity ? 15000 : 25000, Math.round(r.kg * rate / 500) * 500);
-  r.grp = req ? STATUS[r.st].grp : 'T';
+  r.grp = req ? (r.dlv == null ? 'N' : r.ret != null ? 'S' : 'D') : 'T';
   ROWS.push(r);
 }
 const BY_AWB = Object.fromEntries(ROWS.map(r => [r.awb, r]));
+// status terakhir POD sudah balik = checkpoint terakhir yang dilewati menurut urutan CHECKPOINTS
+function applyCheckpoints() { ROWS.forEach(r => { if (r.grp !== 'S') return; const last = [...CHECKPOINTS].reverse().find(c => r.cp[c.code] != null) || CHECKPOINTS[0]; r.st = last.code; r.stAt = r.cp[last.code]; }); }
+applyCheckpoints();
 
 function computeAges() {
   for (const r of ROWS) {
@@ -1189,7 +1253,7 @@ function computeAges() {
     // umur dari tanggal pilihan (Delivered/POS); belum terkirim selalu dari POS
     const from = r.grp === 'N' || S.basis === 'pos' ? r.pos : r.dlv;
     r.age = r.grp === 'S' ? hk(from, r.ret) : hk(from, TODAY);
-    r.sev = sevOf(r.age, r.sla); r.bk = bucketOf(r.age);
+    r.sev = r.grp === 'D' ? sevOf(r.age, r.sla) : null; r.bk = r.grp === 'N' ? null : bucketOf(r.age);   // warna umur hanya POD belum balik
     r.over = r.grp !== 'N' && r.age > r.sla;
   }
 }
@@ -1210,10 +1274,11 @@ const COH = (() => {
 const monTxt = (k, opt) => dDate(COH[k].mon).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID', { month: 'short', ...(opt || { year: 'numeric' }), timeZone: 'UTC' });
 const cohLabel = k => t(k === 'm1' ? 'tg.m1' : 'tg.m2', { m: monTxt(k) });
 function cohStats(k) {
-  const rows = ROWS.filter(r => inDims(r) && r.req && r.pos >= COH[k].a && r.pos <= COH[k].b);
-  const back = rows.filter(r => r.grp === 'S'), out = rows.filter(r => r.grp !== 'S');
+  const inC = r => inDims(r) && r.req && r.pos >= COH[k].a && r.pos <= COH[k].b;
+  const rows = ROWS.filter(r => inC(r) && r.dlv != null);      // penyebut: POD balik yang sudah terkirim
+  const back = rows.filter(r => r.grp === 'S'), out = rows.filter(r => r.grp === 'D');
   const p = rows.length ? pct(back.length, rows.length) : null;
-  return { rows, back, out, nd: out.filter(NODE.ND.t), dl: out.filter(NODE.dlv.t), p, met: rows.length ? (k === 'm2' ? out.length === 0 : r1(p) >= TARGET.m1) : true };
+  return { rows, back, out, nd: ROWS.filter(r => inC(r) && r.dlv == null), p, met: rows.length ? (k === 'm2' ? out.length === 0 : r1(p) >= TARGET.m1) : true };
 }
 const remember = () => { try { localStorage.setItem('pod-proto-v3', JSON.stringify({ ww: S.ww, basis: S.basis, lang: LANG })); } catch (e) { /* abaikan */ } };
 const range = () => (S.pmode === 'preset' ? [TODAY - S.period + 1, TODAY] : [S.from, S.to]);
@@ -1228,7 +1293,7 @@ function inDims(r) {
 }
 function testOf(sp) {
   const n = NODE[sp.node || 'all'];
-  return r => n.t(r) && (!sp.scope || r.scope === sp.scope) && (sp.bk == null || r.bk === sp.bk) && (!sp.sev || (r.sev === sp.sev && r.grp !== 'S'))
+  return r => n.t(r) && (!sp.scope || r.scope === sp.scope) && (sp.bk == null || r.bk === sp.bk) && (!sp.sev || r.sev === sp.sev) && (!sp.cp || (r.cp && r.cp[sp.cp] != null)) && (!sp.st || r.st === sp.st) && (!sp.rq || r.req) && (sp.p0 == null || (r.pos >= sp.p0 && r.pos <= sp.p1))
     && (!sp.br || r.br === sp.br) && (!sp.cust || r.cust === sp.cust) && (!sp.lv || r.lv === sp.lv) && (!sp.btype || r.btype === sp.btype)
     && (!sp.reg || r.reg === sp.reg) && (!sp.prov || r.prov === sp.prov) && (!sp.over || r.over) && (!sp.ot || (r.grp === 'S' && !r.over)) && (!sp.sla || r.sla === sp.sla) && (!sp.podp || r.podp === sp.podp) && (!sp.stpod || r.stpod === sp.stpod) && (sp.wk == null || weekOf(r.pos) === sp.wk) && (!sp.coh || (r.pos >= COH[sp.coh].a && r.pos <= COH[sp.coh].b));
 }
@@ -1251,13 +1316,13 @@ function rp(v, full) {
   return 'Rp ' + Math.round(v).toLocaleString(LOC());
 }
 function core(rows) {
-  const balik = rows.filter(r => r.req), sudah = balik.filter(r => r.grp === 'S'), belum = balik.filter(r => r.grp !== 'S'), dlv = belum.filter(r => r.grp === 'D');
-  const overRows = dlv.filter(r => r.over);
-  return { vAll: sumV(rows), vBalik: sumV(balik), vSudah: sumV(sudah), vBelum: sumV(belum), vOverD: sumV(overRows), vOntime: sumV(sudah.filter(r => !r.over)),
+  const kirim = rows.filter(r => r.dlv != null), balik = kirim.filter(r => r.req), sudah = balik.filter(r => r.grp === 'S'), belum = balik.filter(r => r.grp === 'D');
+  const overRows = belum.filter(r => r.over);
+  return { vAll: sumV(rows), vKirim: sumV(kirim), vBalik: sumV(balik), vSudah: sumV(sudah), vBelum: sumV(belum), vOverD: sumV(overRows), vOntime: sumV(sudah.filter(r => !r.over)),
     vUngu: sumV(belum.filter(r => r.sev === 'ungu')),
-    all: rows.length, balik: balik.length, sudah: sudah.length, belum: belum.length, nd: belum.length - dlv.length, dlv: dlv.length,
-    ontime: sudah.filter(r => !r.over).length, overD: dlv.filter(r => r.over).length, ungu: belum.filter(r => r.sev === 'ungu').length,
-    avgLead: sudah.length ? sudah.reduce((s, r) => s + r.age, 0) / sudah.length : null, belumRows: belum, sudahRows: sudah };
+    all: rows.length, kirim: kirim.length, nd: rows.length - kirim.length, balik: balik.length, sudah: sudah.length, belum: belum.length, dlv: belum.length,
+    ontime: sudah.filter(r => !r.over).length, overD: overRows.length, ungu: belum.filter(r => r.sev === 'ungu').length,
+    avgLead: sudah.length ? sudah.reduce((s2, r) => s2 + r.age, 0) / sudah.length : null, belumRows: belum, sudahRows: sudah };
 }
 
 /* ================= render ================= */
@@ -1266,6 +1331,7 @@ function applyStatic() {
   document.title = t('title');
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-tt]').forEach(el => { el.dataset.tip = t(el.dataset.tt); });
+  document.querySelectorAll('[data-code]').forEach(el => { el.textContent = CODE[el.dataset.code]; });
   $('#lang-en').setAttribute('aria-pressed', LANG === 'en'); $('#lang-id').setAttribute('aria-pressed', LANG === 'id');
   $('#f-period').innerHTML = [30, 60, 90, 120, 180].map(n => `<option value="${n}">${esc(t('f.lastN', { n }))}</option>`).join('');
   $('#f-cust').innerHTML = `<option value="">${t('all')}</option>` + CUSTOMERS.map(c => `<option value="${c.code}">${esc(c.name)} · SLA ${c.sla} ${U()}</option>`).join('');
@@ -1407,19 +1473,19 @@ function renderNow() {
     go({ node: 'belum' }, esc(t('v.hold', { v: rp(c.vBelum) }))),
   ].filter(Boolean).join('<span class="sep">·</span>');
   const tile = o => `<button type="button" class="kpi" data-k="${o.k}" data-n="${o.n}" data-open="${spec(o.sp)}">
-    <span class="k-l" data-tip="${esc(o.tip)}">${esc(o.lbl)}</span>
+    <span class="k-l" data-tip="${esc(o.tip)}">${o.code ? cd(o.code) : ''}${esc(o.lbl)}</span>
     <span class="k-v">${o.big}<small class="kv" data-tip="${esc(t('v.tip') + ' ' + rp(o.v, true))}">${rp(o.v)}</small></span>
     <span class="k-bar">${o.bar}</span><span class="k-c">${o.ctx}</span></button>`;
   const track = (w, col, tick) => `<span class="trk"><span class="fill${col === 'hollow' ? ' bg-late' : ''}" style="width:${Math.max(0, Math.min(100, w || 0))}%${col === 'hollow' ? '' : `;background:${col}`}"></span>${tick != null ? `<span class="tick" style="left:${tick}%"></span>` : ''}</span>`;
   $('#kpis').innerHTML = [
-    tile({ k: 'balik', n: c.balik, sp: { node: 'balik' }, lbl: nl('balik'), tip: L(NODE.balik.def), big: `<b>${fmt(c.balik)}</b>`, v: c.vBalik,
-      bar: `<span class="trk stack"><span class="c-ret" style="flex:${c.sudah} 0 0"></span><span class="agestack" style="flex:${c.belum} 0 0">${ageSegs(c.belumRows)}</span><span class="c-none" style="flex:${c.all - c.balik} 0 0"></span></span>`,
-      ctx: esc(t('kx.balik', { p: fp(pct(c.balik, c.all)), n: fmt(c.all) })) }),
-    tile({ k: 'ret', n: c.sudah, sp: { node: 'sudah' }, lbl: nl('sudah'), tip: L(NODE.sudah.def), big: `<b>${fp(pct(c.sudah, c.balik))}</b>`, v: c.vSudah,
+    tile({ k: 'kirim', code: 'kirim', n: c.kirim, sp: { node: 'kirim' }, lbl: nl('kirim'), tip: L(NODE.kirim.def), big: `<b>${fmt(c.kirim)}</b>`, v: c.vKirim,
+      bar: `<span class="trk stack"><span class="c-ret" style="flex:${c.sudah} 0 0"></span><span class="agestack" style="flex:${c.belum} 0 0">${ageSegs(c.belumRows)}</span><span class="c-none" style="flex:${c.kirim - c.balik} 0 0"></span><span class="c-nd" style="flex:${c.nd} 0 0"></span></span>`,
+      ctx: esc(t('kx.kirim', { p: fp(pct(c.kirim, c.all)), n: fmt(c.all), x: fmt(c.nd) })) }),
+    tile({ k: 'ret', code: 'sudah', n: c.sudah, sp: { node: 'sudah' }, lbl: nl('sudah'), tip: L(NODE.sudah.def), big: `<b>${fp(pct(c.sudah, c.balik))}</b>`, v: c.vSudah,
       bar: track(pct(c.sudah, c.balik), 'var(--data-ret)'), ctx: esc(t('kx.ret', { n: fmt(c.sudah), b: fmt(c.balik) })) }),
     tile({ k: 'ot', n: c.ontime, sp: { node: 'sudah', ot: true }, lbl: t('kl.ot'), tip: t('k5.tip'), big: `<b class="${okOt ? 't-ok' : ''}">${fp(ot)}</b>`, v: c.vOntime,
       bar: track(ot, okOt ? 'var(--success)' : 'hollow', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${deltaHtml(ot, pct(cp.ontime, cp.sudah), 'p', true)}` }),
-    tile({ k: 'not', n: c.belum, sp: { node: 'belum' }, lbl: nl('belum'), tip: L(NODE.belum.def), big: `<b>${fmt(c.belum)}</b>`, v: c.vBelum,
+    tile({ k: 'not', code: 'belum', n: c.belum, sp: { node: 'belum' }, lbl: nl('belum'), tip: L(NODE.belum.def), big: `<b>${fmt(c.belum)}</b>`, v: c.vBelum,
       bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>` }),
   ].join('');
   // target bertingkat per bulan kirim: 1 bulan lalu >= TARGET.m1 %, >= 2 bulan lalu wajib 100%
@@ -1427,13 +1493,13 @@ function renderNow() {
     <span class="tg-l">${esc(cohLabel(k))}</span>
     <span class="tg-v"><b class="${S2.met && S2.rows.length ? 't-ok' : ''}">${S2.p == null ? '–' : fp(S2.p)}</b> <span>${t('tg.back')} · ${k === 'm2' ? t('tg.t100') : t('tg.tgt', { t: TARGET.m1 })}</span></span>
     <span class="k-bar">${track(S2.p, S2.met ? 'var(--success)' : 'hollow', TARGET[k])}</span>
-    <span class="tg-c">${S2.out.length ? `${go({ node: 'belum', coh: k }, `<b>${esc(t('tg.left', { n: fmt(S2.out.length) }))}</b> <small>${rp(sumV(S2.out))}</small>`, 'tg-left', rp(sumV(S2.out), true))}<span class="sep">=</span>${go({ node: 'ND', coh: k }, esc(t('tg.nd', { n: fmt(S2.nd.length) })), 'tg-nd', `${t('tg.nd', { n: fmt(S2.nd.length) })} · ${rp(sumV(S2.nd), true)}`)}<span class="sep">+</span>${go({ node: 'dlv', coh: k }, esc(t('tg.dlv', { n: fmt(S2.dl.length) })), 'tg-dl', `${t('tg.dlv', { n: fmt(S2.dl.length) })} · ${rp(sumV(S2.dl), true)}`)}` : `<span class="t-ok">${esc(t(S2.rows.length ? 'tg.done' : 'tg.none'))}</span>`}</span></div>`;
-  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k">${t('tg.title')}</span><span class="sec-m">${t('tg.sub')}</span></div>${tg('m1', T1)}${tg('m2', T2)}`;
+    <span class="tg-c">${S2.out.length ? `${go({ node: 'belum', coh: k }, `<b>${esc(t('tg.left', { n: fmt(S2.out.length) }))}</b> <small>${rp(sumV(S2.out))}</small>`, 'tg-left', rp(sumV(S2.out), true))}` : `<span class="t-ok">${esc(t(S2.rows.length ? 'tg.done' : 'tg.none'))}</span>`}${S2.nd.length ? `<br>${go({ node: 'ND', coh: k, rq: 1 }, esc(t('tg.nd', { n: fmt(S2.nd.length) })), 'tg-nd', `${t('tg.nd', { n: fmt(S2.nd.length) })} · ${rp(sumV(S2.nd), true)}`)}` : ''}</span></div>`;
+  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k"><span class="no">2.1</span>${t('tg.title')}</span><span class="sec-m">${t('tg.sub')}</span></div>${tg('m1', T1)}${tg('m2', T2)}`;
 }
 
 function renderLegend() {
   const sw = (cls, txt, tip) => `<span class="lg" data-tip="${esc(tip || '')}"><i class="${cls}"></i>${esc(txt)}</span>`;
-  $('#legend').innerHTML = `<span class="lg-k">${t('lg.k')}</span>${sw('c-none', nl('tidak'))}${sw('c-ret', nl('sudah'))}<span class="lg-gap"></span><span class="lg-k">${t('lg.age')}</span>`
+  $('#legend').innerHTML = `<span class="lg-k">${t('lg.k')}</span>${sw('c-ret', nlc('sudah'))}${sw('c-none', nlc('tidak'))}${sw('c-nd', nlc('ND'))}<span class="lg-gap"></span><span class="lg-k">${t('lg.when')}</span>${[0, 1, 2, 3].map(k => sw('c-ret c-r' + k, k < 3 ? `M+${k}` : '>M+2', nl('r' + k))).join('')}<span class="lg-gap"></span><span class="lg-k">${t('lg.age')}</span>`
     + SEV.map(x => sw('bg-' + x.k, `${L(x.label)} ${rangeTxt(x, 6)}`, `${L(x.short)}. ${sevRanges(x)}`)).join('') + `<span class="lg-n">${t('lg.sla')}</span>`
     + `<span class="lg-gap"></span><span class="lg-k">${t('lg.tgt')}</span>${sw('bg-ok', t('lg.met'))}${sw('bg-late', t('lg.below'))}`;
 }
@@ -1499,41 +1565,69 @@ function renderTree() {
 }
 
 function renderFlow(cnt) {
-  // Urutan & pembagian sama dengan sketsa: POD → Tidak balik | Balik (Sudah + Belum) → status → Intracity / Domestik.
+  // Urutan acuan: kiriman → terkirim / belum terkirim → POD balik / bukan → sudah / belum balik → kapan balik & checkpoint.
   const N = id => cnt[id].length, V = id => sumV(cnt[id]);
-  const tip = (id, par) => `${nl(id)} — ${L(NODE[id].short)}: ${fmt(N(id))} AWB · ${rp(V(id), true)}${par ? ` (${fp(pct(N(id), N(par)))} ${t('flow.of', { x: nl(par) })})` : ''}`;
+  const tip = (id, par) => `${nlc(id)} — ${L(NODE[id].short)}: ${fmt(N(id))} AWB · ${rp(V(id), true)}${par ? ` (${fp(pct(N(id), N(par)))} ${t('flow.of', { x: nlc(par) })})` : ''}`;
   const at = (id, par) => `data-node="${id}" data-n="${N(id)}" data-v="${V(id)}" data-open="${spec({ node: id })}" data-tip="${esc(tip(id, par))}"`;
   const pc = (id, par) => `<span class="pc">${fp(pct(N(id), N(par)))}</span>`;
   const all = N('all') || 1;
-  // 1) satu batang untuk semua kiriman
+  const seg = (id, cls, par) => (N(id) ? `<span class="${cls}" style="flex:${N(id)} 0 0" data-open="${spec({ node: id })}" data-tip="${esc(tip(id, par))}"></span>` : '');
+  // 1) satu batang semua kiriman; kurung = Terkirim dan POD balik
   const big = `<div class="fb">
     <button type="button" class="fb-all" ${at('all')}><span>${esc(nl('all'))}</span>${amt(N('all'), V('all'))}</button>
-    <div class="fb-brace" style="margin-left:${pct(N('tidak'), all)}%"><button type="button" class="fb-bl" ${at('balik', 'all')}><span>${esc(nl('balik'))}</span>${amt(N('balik'), V('balik'))}${pc('balik', 'all')}</button></div>
-    <div class="fb-bar">${N('tidak') ? `<span class="c-none" style="flex:${N('tidak')} 0 0" data-open="${spec({ node: 'tidak' })}" data-tip="${esc(tip('tidak', 'all'))}"></span>` : ''}${N('sudah') ? `<span class="c-ret" style="flex:${N('sudah')} 0 0" data-open="${spec({ node: 'sudah' })}" data-tip="${esc(tip('sudah', 'balik'))}"></span>` : ''}${N('belum') ? `<span class="agestack" style="flex:${N('belum')} 0 0">${ageSegs(cnt.belum, { node: 'belum' })}</span>` : ''}</div>
+    <div class="fb-brace" style="width:${pct(N('kirim'), all)}%"><button type="button" class="fb-bl" ${at('kirim', 'all')}>${cd('kirim')}<span>${esc(nl('kirim'))}</span>${amt(N('kirim'), V('kirim'))}${pc('kirim', 'all')}</button></div>
+    <div class="fb-brace" style="width:${pct(N('balik'), all)}%"><button type="button" class="fb-bl" ${at('balik', 'kirim')}>${cd('balik')}<span>${esc(nl('balik'))}</span>${amt(N('balik'), V('balik'))}${pc('balik', 'kirim')}</button></div>
+    <div class="fb-bar">${seg('sudah', 'c-ret', 'balik')}${N('belum') ? `<span class="agestack" style="flex:${N('belum')} 0 0">${ageSegs(cnt.belum, { node: 'belum' })}</span>` : ''}${seg('tidak', 'c-none', 'kirim')}${seg('ND', 'c-nd', 'all')}</div>
     <div class="fb-legs">
-      <button type="button" class="fb-leg" ${at('tidak', 'all')}><i class="c-none"></i><span>${esc(nl('tidak'))}</span>${amt(N('tidak'), V('tidak'))}${pc('tidak', 'all')}</button>
-      <button type="button" class="fb-leg" ${at('sudah', 'balik')}><i class="c-ret"></i><span>${esc(nl('sudah'))}</span>${amt(N('sudah'), V('sudah'))}${pc('sudah', 'balik')}</button>
-      <button type="button" class="fb-leg" ${at('belum', 'balik')}><i class="age-sw"></i><span>${esc(nl('belum'))}</span>${amt(N('belum'), V('belum'))}${pc('belum', 'balik')}</button>
+      <button type="button" class="fb-leg" ${at('sudah', 'balik')}><i class="c-ret"></i>${cd('sudah')}<span>${esc(nl('sudah'))}</span>${amt(N('sudah'), V('sudah'))}${pc('sudah', 'balik')}</button>
+      <button type="button" class="fb-leg" ${at('belum', 'balik')}><i class="age-sw"></i>${cd('belum')}<span>${esc(nl('belum'))}</span>${amt(N('belum'), V('belum'))}${pc('belum', 'balik')}</button>
+      <button type="button" class="fb-leg" ${at('tidak', 'kirim')}><i class="c-none"></i>${cd('tidak')}<span>${esc(nl('tidak'))}</span>${amt(N('tidak'), V('tidak'))}${pc('tidak', 'kirim')}</button>
+      <button type="button" class="fb-leg" ${at('ND', 'all')}><i class="c-nd"></i>${cd('ND')}<span>${esc(nl('ND'))}</span>${amt(N('ND'), V('ND'))}${pc('ND', 'all')}</button>
     </div></div>`;
-  // 2) rincian status: batang horizontal, panjang = jumlah AWB
-  const row = (id, par, scale, child) => {
-    const rr = cnt[id], w = (rr.length / (scale || 1)) * 100;
-    const fill = pathOf(id).includes('belum') ? `<span class="hb-fill agestack" style="width:${w}%">${ageSegs(rr)}</span>` : `<span class="hb-fill c-ret" style="width:${w}%"></span>`;
-    return `<button type="button" class="hb${child ? ' child' : ''}${rr.length ? '' : ' zero'}" ${at(id, par)}><span class="hb-l">${esc(nl(id))}</span><span class="hb-t">${fill}</span>${amt(rr.length, sumV(rr))}${pc(id, par)}</button>`;
+  // 2) pohon berkode (panjang batang dibanding semua kiriman)
+  const fillOf = id => {
+    const rr = cnt[id], w = (rr.length / all) * 100, path = pathOf(id);
+    if (id === 'kirim' || id === 'balik') return `<span class="hb-fill" style="width:${w}%">${N('sudah') ? `<span class="c-ret" style="flex:${N('sudah')} 0 0"></span>` : ''}${N('belum') ? `<span class="agestack" style="flex:${N('belum')} 0 0">${ageSegs(cnt.belum)}</span>` : ''}${id === 'kirim' && N('tidak') ? `<span class="c-none" style="flex:${N('tidak')} 0 0"></span>` : ''}</span>`;
+    if (path.includes('belum')) return `<span class="hb-fill agestack" style="width:${w}%">${ageSegs(rr)}</span>`;
+    if (path.includes('sudah')) return `<span class="hb-fill c-ret${/^r\d$/.test(id) ? ' c-' + id : ''}" style="width:${w}%"></span>`;
+    return `<span class="hb-fill ${id === 'tidak' ? 'c-none' : 'c-nd'}" style="width:${w}%"></span>`;
   };
-  const sN = Math.max(N('ND'), N('dlv'), 1), rN = Math.max(N('STPOD'), N('PODP'), N('ARSIP'), 1);
-  const detail = `<div class="fd">
-    <div class="fd-col"><h3>${t('fl.not')}</h3>${row('ND', 'belum', sN)}${row('dlv', 'belum', sN)}${['MDP', 'PODC', 'REDOC', 'UPLOAD'].map(id => row(id, 'dlv', sN, true)).join('')}</div>
-    <div class="fd-col"><h3>${t('fl.ret')}</h3>${['STPOD', 'PODP', 'ARSIP'].map(id => row(id, 'sudah', rN)).join('')}</div></div>`;
-  // 3) Intracity / Domestik (sketsa: Balik dipecah per rute)
+  const tree = NODES.filter(n => n.id !== 'all').map(n => { const rr = cnt[n.id];
+    return `<button type="button" class="hb lv${n.d}${rr.length ? '' : ' zero'}" ${at(n.id, n.p)}><span class="hb-l">${cd(n.id)}${esc(nl(n.id))}</span><span class="hb-t">${fillOf(n.id)}</span>${amt(rr.length, sumV(rr))}${pc(n.id, n.p)}</button>`; }).join('');
+  // 3) kapan POD balik, per bulan kirim (POS): M+0 … >M+2 + sisa belum balik; garis = target bulan lalu
+  const mi = x => dDate(x).getUTCFullYear() * 12 + dDate(x).getUTCMonth(), now = mi(TODAY), [ra] = range();
+  const byM = new Map(); cnt.balik.forEach(r => { const k = mi(r.pos); if (!byM.has(k)) byM.set(k, []); byM.get(k).push(r); });
+  const when = [...byM.entries()].sort((x, y) => y[0] - x[0]).map(([m, rr]) => {
+    const d0 = Date.UTC(Math.floor(m / 12), m % 12, 1) / DAY, d1 = Date.UTC(Math.floor(m / 12), m % 12 + 1, 0) / DAY, ago = now - m, n = rr.length;
+    const part = [0, 1, 2, 3].map(k => rr.filter(r => r.rk === k)), open = rr.filter(r => r.grp === 'D');
+    const c1 = pct(part[0].length + part[1].length, n), c2 = pct(part[0].length + part[1].length + part[2].length, n);
+    const mon = dDate(d0).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const ev = ago === 0 ? `<span class="muted">${t('wb.run')}</span>`
+      : ago === 1 ? `<span class="${r1(c1) >= TARGET.m1 ? 't-ok' : ''}">${t('wb.m1', { p: fp(c1), t: TARGET.m1 })}</span>`
+      : `<span class="${open.length ? '' : 't-ok'}">${t('wb.m2', { p: fp(c2) })}</span>`;
+    const sp0 = { p0: Math.max(d0, ra), p1: d1 };
+    return `<div class="wb" data-m="${m}" data-n="${n}">
+      <span class="wb-l">${esc(mon)}${d0 < ra ? ` <small>${t('wb.part')}</small>` : ''}<small>${go({ node: 'balik', ...sp0 }, `${fmt(n)} AWB`, '', rp(sumV(rr), true))}</small></span>
+      <span class="wb-bar">${part.map((x, k) => (x.length ? `<span class="c-ret c-r${k}" style="flex:${x.length} 0 0" data-open="${spec({ node: 'r' + k, ...sp0 })}" data-tip="${esc(`${mon} · ${nl('r' + k)}: ${fmt(x.length)} AWB · ${rp(sumV(x), true)} (${fp(pct(x.length, n))})`)}"></span>` : '')).join('')}${open.length ? `<span class="agestack" style="flex:${open.length} 0 0">${ageSegs(open, { node: 'belum', ...sp0 })}</span>` : ''}<span class="tick" style="left:${TARGET.m1}%" data-tip="${esc(t('wb.tick', { t: TARGET.m1 }))}"></span></span>
+      <span class="wb-v">${ev}</span></div>`;
+  }).join('');
+  // 4) checkpoint yang sudah dilewati (dinamis: urutan dari CHECKPOINTS)
+  const sud = cnt.sudah, tot = sud.length || 1;
+  const cps = CHECKPOINTS.map((c, i) => { const rr = sud.filter(r => r.cp[c.code] != null), stop = sud.filter(r => r.st === c.code);
+    return `<button type="button" class="hb cpr" data-cp="${c.code}" data-n="${rr.length}" data-open="${spec({ node: 'sudah', cp: c.code })}" data-tip="${esc(`${L(c.label)} — ${L(c.short)}: ${fmt(rr.length)} AWB · ${rp(sumV(rr), true)} (${fp(pct(rr.length, tot))} ${t('flow.of', { x: nlc('sudah') })}) · ${t('cp.stop', { n: fmt(stop.length) })}`)}"><span class="hb-l"><span class="cd">${i + 1}</span>${esc(L(c.label))}</span><span class="hb-t"><span class="hb-fill c-ret" style="width:${pct(rr.length, tot)}%"></span></span>${amt(rr.length, sumV(rr))}<span class="pc">${fp(pct(rr.length, tot))}</span></button>`; }).join('');
+  // 5) Intracity / Domestik (POD balik terkirim per rute)
   const sc = scope => {
-    const b = cnt.balik.filter(r => r.scope === scope), sd = b.filter(r => r.grp === 'S'), bl = b.filter(r => r.grp !== 'S'), otn = sd.filter(r => !r.over);
+    const b = cnt.balik.filter(r => r.scope === scope), sd = b.filter(r => r.grp === 'S'), bl = b.filter(r => r.grp === 'D'), otn = sd.filter(r => !r.over);
     return `<div class="sc" data-sc="${scope}">
       <span class="sc-l">${go({ node: 'balik', scope }, `<span>${t('sc.' + scope)}</span>${amt(b.length, sumV(b))}`)}</span>
       <span class="sc-bar">${sd.length ? `<span class="c-ret" style="flex:${sd.length} 0 0" data-open="${spec({ node: 'sudah', scope })}" data-tip="${esc(`${t('sc.' + scope)} · ${nl('sudah')}: ${fmt(sd.length)} AWB · ${rp(sumV(sd), true)}`)}"></span>` : ''}${bl.length ? `<span class="agestack" style="flex:${bl.length} 0 0">${ageSegs(bl, { node: 'belum', scope })}</span>` : ''}</span>
       <span class="sc-v">${go({ node: 'sudah', scope }, esc(t('sc.ret', { p: fp(pct(sd.length, b.length)) })))}<span class="sep">·</span>${go({ node: 'sudah', ot: true, scope }, esc(t('sc.ot', { p: fp(pct(otn.length, sd.length)) })))}</span></div>`;
   };
-  $('#flow').innerHTML = big + detail + `<div class="scs"><h3>${t('fl.sc')}</h3>${sc('INTRACITY')}${sc('DOMESTIK')}</div>`;
+  $('#flow').innerHTML = big + `<div class="fd">
+    <div class="fd-col tree"><h3><span class="no">3.1</span>${t('fl.tree')}</h3><p class="fd-sub">${t('fl.tree.s')}</p>${tree}</div>
+    <div class="fd-col"><h3><span class="no">3.2</span>${t('fl.when')}</h3><p class="fd-sub">${t('fl.when.s', { t: TARGET.m1 })}</p><div class="wbs">${when}</div>
+      <h3 class="fd-h2"><span class="no">3.3</span>${t('fl.cp')}</h3><p class="fd-sub">${t('fl.cp.s', { x: CODE.sudah })}</p>${cps}</div></div>
+    <div class="scs"><h3><span class="no">3.4</span>${t('fl.sc')}</h3>${sc('INTRACITY')}${sc('DOMESTIK')}</div>`;
 }
 
 function agingChart() {
@@ -1568,7 +1662,7 @@ function renderRank() {
 
 function renderRules() {
   const items = [
-    ...NODES.filter(n => n.id !== 'all').map(n => [L(n.label), L(n.def)]),
+    [t('ru.h'), t('ru.h.d')], ...NODES.filter(n => n.id !== 'all' && !/^r[1-3]$/.test(n.id)).map(n => [n.id === 'r0' ? `${CODE.r0}–${CODE.r3} ${t('ru.mn')}` : nlc(n.id), n.id === 'r0' ? t('ru.mn.d') : L(n.def)]),
     [t('ru.wd'), t('ru.wd.d')], [t('ru.sla'), t('ru.sla.d')], [t('ru.past'), t('ru.past.d')],
     ...SEV.map(s => [t('colourW', { x: L(s.label) }), `${L(s.short)}. ${L(s.def)} ${sevRanges(s)}.`]),
     [t('ru.aging'), t('ru.aging.d')], [t('f.type'), t('ru.type.d')], [t('f.level'), t('ru.lv.d')], [t('ru.dest'), t('ru.dest.d')],
@@ -1576,6 +1670,8 @@ function renderRules() {
     [t('ru.tg'), t('ru.tg.d', { t: TARGET.m1 })], [t('ru.stno'), t('ru.stno.d')], [t('ru.ppno'), t('ru.ppno.d')], [t('ru.val'), t('ru.val.d')],
   ];
   $('#rules').innerHTML = items.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+  $('#cp-ord').innerHTML = CHECKPOINTS.map((c, i) => `<li><span class="cd">${i + 1}</span><b>${esc(L(c.label))}</b> <span class="muted">${esc(L(c.short))}</span>
+    <button type="button" class="btn sm" data-cpmove="${c.code}" data-dir="-1" aria-label="${esc(t('cp.up', { x: L(c.label) }))}" ${i ? '' : 'disabled'}>↑</button><button type="button" class="btn sm" data-cpmove="${c.code}" data-dir="1" aria-label="${esc(t('cp.down', { x: L(c.label) }))}" ${i < CHECKPOINTS.length - 1 ? '' : 'disabled'}>↓</button></li>`).join('');
 }
 
 /* ================= date range picker ================= */
@@ -1618,8 +1714,8 @@ function pickDay(d) {
 const M = { sp: null, q: '', sort: 'age', dir: -1, page: 0, last: null, awb: null };
 const COLS = [['awb', 'col.awbc', 'col.awb.tip'], ['br', 'col.dest', 'col.dest.tip'], ['st', 'c.status', ''], ['pos', 'col.pos', 'col.pos.tip', 'c-dt'],
   ['dlv', 'col.dlv', '', 'c-dt'], ['ret', 'col.ret', 'col.ret.tip', 'c-dt'], ['age', 'col.age', 'col.age.tip'], ['val', 'col.val', 'col.val.tip']];
-const isOpen = r => r.req && r.grp !== 'S';               // POD belum balik: satu-satunya pemilik warna umur
-const inRet = id => id === 'sudah' || (NODE[id] && NODE[id].p === 'sudah');
+const isOpen = r => r.grp === 'D';               // POD belum balik: satu-satunya pemilik warna umur
+const inRet = id => !!NODE[id] && pathOf(id).includes('sudah');
 const term = (label, tip) => `<span class="term" tabindex="0" data-tip="${esc(tip)}">${label}</span>`;
 function specLabel(sp) {
   const parts = [];
@@ -1627,6 +1723,10 @@ function specLabel(sp) {
   if (sp.bk != null) parts.push(['bk', t('sp.age', { x: BUCKETS[sp.bk].label })]);
   if (sp.sev) parts.push(['sev', t('sp.col', { x: L(SEVK[sp.sev].label) })]);
   if (sp.over) parts.push(['over', t(inRet(sp.node) ? 'm.late' : 'sp.past')]);
+  if (sp.cp) parts.push(['cp', t('sp.cp', { x: L(STATUS[sp.cp].label) })]);
+  if (sp.st) parts.push(['st', t('sp.st', { x: L(STATUS[sp.st].label) })]);
+  if (sp.p0 != null) parts.push(['p0', t('sp.mon', { x: dDate(sp.p1).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID', { month: 'short', year: 'numeric', timeZone: 'UTC' }) })]);
+  if (sp.rq) parts.push(['rq', nl('balik')]);
   if (sp.ot) parts.push(['ot', t('bl.ot')]);
   if (sp.br) parts.push(['br', t('sp.dest', { x: brLabel(sp.br) })]);
   if (sp.reg) parts.push(['reg', sp.reg]);
@@ -1655,17 +1755,17 @@ function renderModal(focus) {
   const ctxRows = id => pool({ ...ctx, node: id });
   const nv = rr => ({ n: fmt(rr.length), v: rp(sumV(rr)) });
   const isRet = inRet(node.id), mixed = ['all', 'balik'].includes(node.id);
-  const crumbs = pathOf(sp.node).map((id, i, a) => { if (i === a.length - 1) return `<b>${esc(nl(id))}</b>`; const x = nv(ctxRows(id));
-    return `<button type="button" data-mup="${id}" data-tip="${esc(L(NODE[id].short))}">${esc(nl(id))} (${x.n} · ${x.v})</button>`; }).join(' › ');
+  const crumbs = pathOf(sp.node).map((id, i, a) => { if (i === a.length - 1) return `<b>${esc(nlc(id))}</b>`; const x = nv(ctxRows(id));
+    return `<button type="button" data-mup="${id}" data-tip="${esc(L(NODE[id].short))}">${esc(nlc(id))} (${x.n} · ${x.v})</button>`; }).join(' › ');
   const kids = NODES.filter(n => n.p === sp.node).map(n => { const x = nv(pool({ ...sp, node: n.id }));
-    return `<button type="button" class="chip" data-mnode="${n.id}" data-tip="${esc(L(n.short))}">${esc(t('drill', { x: L(n.label), n: x.n, v: x.v }))}</button>`; }).join('');
+    return `<button type="button" class="chip" data-mnode="${n.id}" data-tip="${esc(L(n.short))}">${esc(t('drill', { x: nlc(n.id), n: x.n, v: x.v }))}</button>`; }).join('');
   const contrib = (key, title) => `<div><h3>${title}</h3>${groupCount(rows, key).slice(0, 4).map(([id, n]) => `
     <button type="button" data-mrefine='${esc(JSON.stringify({ [key]: id }))}' data-tip="${esc(t('m.refine', { x: nameOf(key, id) }))}"><span>${esc(nameOf(key, id))}<span class="rpm"> · ${rp(sumV(rows.filter(r => r[key] === id)))}</span></span><b>${fmt(n)}</b><span class="p">${fp(pct(n, rows.length))}</span></button>`).join('')}</div>`;
   const why = [];
   if (!sp.br) why.push(contrib('br', t('m.topBr')));
   if (!sp.cust) why.push(contrib('cust', t('m.topCu')));
-  if (!STATUS[sp.node] && sp.node !== 'tidak') why.push(`<div><h3>${t('m.topSt')}</h3>${groupCount(rows, 'st').slice(0, 4).map(([id, n]) => `
-    <button type="button" data-mnode="${id}" data-tip="${esc(L(STATUS[id].short))}"><span>${esc(L(STATUS[id].label))}<span class="rpm"> · ${rp(sumV(rows.filter(r => r.st === id)))}</span></span><b>${fmt(n)}</b><span class="p">${fp(pct(n, rows.length))}</span></button>`).join('')}</div>`);
+  if (!STATUS[sp.node] && !['tidak', 'ND'].includes(sp.node)) why.push(`<div><h3>${t('m.topSt')}</h3>${groupCount(rows, 'st').slice(0, 4).map(([id, n]) => `
+    <button type="button" ${NODE[id] ? `data-mnode="${id}"` : `data-mrefine='${esc(JSON.stringify({ st: id }))}'`} data-tip="${esc(L(STATUS[id].short))}"><span>${esc(L(STATUS[id].label))}<span class="rpm"> · ${rp(sumV(rows.filter(r => r.st === id)))}</span></span><b>${fmt(n)}</b><span class="p">${fp(pct(n, rows.length))}</span></button>`).join('')}</div>`);
 
   // angka ringkas (datar, tanpa kartu)
   const par = node.p ? ctxRows(node.p) : null, bal = node.p && node.p !== 'balik' && pathOf(node.id).includes('balik') ? ctxRows('balik') : null;
@@ -1702,15 +1802,16 @@ function renderModal(focus) {
   const per = 20, pages = Math.max(1, Math.ceil(list.length / per));
   M.page = Math.min(M.page, pages - 1);
   const pageRows = list.slice(M.page * per, M.page * per + per);
-  const title = sp.podp ? t('sp.podp', { x: sp.podp }) : sp.stpod ? t('sp.stpod', { x: sp.stpod }) : nl(node.id);
+  const title = sp.podp ? t('sp.podp', { x: sp.podp }) : sp.stpod ? t('sp.stpod', { x: sp.stpod }) : nlc(node.id);
   const desc = sp.podp ? L(STATUS.PODP.def) : sp.stpod ? L(STATUS.STPOD.def) : L(node.def);
   const ageCell = r => {
     if (!r.req) return '<span class="muted">–</span>';
+    if (r.grp === 'N') return `<span data-tip="${esc(t('a.ndAge'))}">${r.age}</span><span class="desc">${esc(t('a.fromPos'))}</span>`;
     if (r.grp === 'S') return `<span data-tip="${esc(t('a.ret', { a: r.age, s: r.sla, r: r.over ? t('a.late', { n: r.age - r.sla }) : t('a.ontime') }))}">${r.age}</span><span class="desc">${r.over ? esc(t('a.late', { n: r.age - r.sla })) : esc(t('a.ontime'))}</span>`;
     return `<span class="age bg-${r.sev}" data-tip="${esc(`${L(SEVK[r.sev].label)}: ${L(SEVK[r.sev].short)} (SLA ${r.sla} ${U()})`)}">${r.age}</span><span class="desc">SLA ${r.sla}${r.over ? ` · <b class="t-merah">${esc(t('sp.past'))}</b>` : ''}</span>`;
   };
   const refCell = r => [r.podp ? `<button type="button" class="go" data-mdoc='${esc(JSON.stringify({ podp: r.podp }))}' data-tip="${esc(t('docPodp'))}">PODP ${r.podp}</button>` : '',
-    r.st === 'STPOD' ? `<button type="button" class="go" data-mdoc='${esc(JSON.stringify({ stpod: r.stpod }))}' data-tip="${esc(t('docSt'))}">STPOD ${r.stpod}</button>` : '',
+    !r.podp && r.stpod ? `<button type="button" class="go" data-mdoc='${esc(JSON.stringify({ stpod: r.stpod }))}' data-tip="${esc(t('docSt'))}">STPOD ${r.stpod}</button>` : '',
     r.note != null ? esc(L(REDOC_REASON[r.note])) : ''].filter(Boolean).join(' · ');
 
   $('#dialog').innerHTML = `
@@ -1731,7 +1832,7 @@ function renderModal(focus) {
       <tbody>${pageRows.map(r => `<tr>
         <td class="l"><button type="button" class="go" data-awb="${r.awb}">${r.awb}</button><span class="desc">${esc(CUST[r.cust].name)}</span></td>
         <td class="l">${esc(brLabel(r.br))}<span class="desc">${esc(t('m.from', { x: BR[r.org].name }))} · ${t('sc.' + r.scope)}</span></td>
-        <td class="l">${r.st ? `<span data-tip="${esc(L(STATUS[r.st].short))}">${esc(L(STATUS[r.st].label))}</span>` : esc(nl('tidak'))}${refCell(r) ? `<span class="desc">${refCell(r)}</span>` : ''}</td>
+        <td class="l">${r.dlv == null ? esc(nl('ND')) : r.st ? `<span data-tip="${esc(L(STATUS[r.st].short))}">${esc(L(STATUS[r.st].label))}</span>` : esc(nl('tidak'))}${r.grp === 'S' ? ` <span class="muted" data-tip="${esc(L(NODE['r' + r.rk].short))}">· M+${r.rk > 2 ? '3+' : r.rk}</span>` : ''}${refCell(r) ? `<span class="desc">${refCell(r)}</span>` : ''}</td>
         <td class="c-dt">${fd(r.pos)}</td><td class="c-dt">${fd(r.dlv)}</td><td class="c-dt">${fd(r.ret)}</td>
         <td>${ageCell(r)}</td>
         <td class="rp">${rp(r.val, true)}</td></tr>`).join('')
@@ -1769,18 +1870,15 @@ function otTrend(sp) {
 }
 
 function renderAwb(focus) {
-  const r = BY_AWB[M.awb], st = r.st ? STATUS[r.st] : null, node = r.req ? NODE[r.st] : NODE.tidak, sx = r.sev ? SEVK[r.sev] : null;
+  const r = BY_AWB[M.awb], st = r.st ? STATUS[r.st] : null, node = NODE[r.dlv == null ? 'ND' : !r.req ? 'tidak' : r.grp === 'S' ? 'r' + r.rk : r.st], sx = r.sev ? SEVK[r.sev] : null;
   const ageTxt = !r.req ? t('a.noReq')
     : r.grp === 'S' ? t(S.basis === 'pos' ? 'a.retpos' : 'a.ret', { a: r.age, s: r.sla, r: r.over ? t('a.late', { n: r.age - r.sla }) : t('a.ontime') })
     : r.grp === 'D' ? t(S.basis === 'pos' ? 'a.pos' : 'a.dlv', { a: r.age, s: r.sla, r: r.over ? t('a.over', { n: r.age - r.sla }) : t('a.left', { n: r.sla - r.age }) })
     : t('a.nd', { a: r.age });
   const steps = [[t('s.pos'), fd(r.pos), true, ''], [t('s.ship', { x: BR[r.org].name }), fd(r.ship), true, ''], [t('s.dlv', { x: BR[r.br].name }), r.dlv != null ? fd(r.dlv) : t('s.notYet'), r.dlv != null, r.dlv == null ? 'now' : '']];
   if (r.req && r.grp === 'D') steps.push([t('s.pod', { x: L(st.label) }), `${L(st.short)} · ${t('s.since', { d: fd(r.stAt) })}${r.note != null ? ' · ' + L(REDOC_REASON[r.note]) : ''}`, false, 'now']);
-  if (r.req && r.grp === 'S') {
-    steps.push([t('s.stpod'), `${fd(r.ret)} · ${r.stpod}`, true, r.st === 'STPOD' ? 'now' : '']);
-    if (r.podp) steps.push([t('s.podp'), t('s.resi', { x: r.podp }), true, r.st === 'PODP' ? 'now' : '']);
-    if (r.st === 'ARSIP') steps.push([t('s.arsip'), fd(r.arsAt), true, 'now']);
-  }
+  if (r.req && r.grp === 'S') CHECKPOINTS.forEach(c => { const d = r.cp[c.code];
+    steps.push([`${L(c.label)} · ${L(c.short)}`, d == null ? t('s.notYet') : fd(d) + (c.code === 'PODP' && r.podp ? ' · ' + t('s.resi', { x: r.podp }) : c.code === 'POD' && r.stpod ? ' · ' + r.stpod : ''), d != null, r.st === c.code ? 'now' : '']); });
   const nPodp = r.podp ? ROWS.filter(x => x.podp === r.podp).length : 0, nSt = r.stpod ? ROWS.filter(x => x.stpod === r.stpod).length : 0;
   const out = x => x.req && x.grp !== 'S';
   const oBr = F.filter(x => x.br === r.br && out(x)), oCu = F.filter(x => x.cust === r.cust && out(x));
@@ -1788,13 +1886,14 @@ function renderAwb(focus) {
   $('#dialog').innerHTML = `
     <div class="dlg-head"><div><button type="button" class="btn sm" id="m-back">${t('back')}</button>
       <h2 class="dlg-title" id="dlg-title" style="margin-top:10px">AWB ${r.awb}</h2>
-      <div class="crumbs">${pathOf(node.id).map(id => `<button type="button" data-mjump="${id}" data-tip="${esc(L(NODE[id].short))}">${esc(nl(id))}</button>`).join(' › ')}</div></div>
+      <div class="crumbs">${pathOf(node.id).map(id => `<button type="button" data-mjump="${id}" data-tip="${esc(L(NODE[id].short))}">${esc(nlc(id))}</button>`).join(' › ')}</div></div>
       <button type="button" class="x-btn" id="dlg-close" aria-label="${t('close')}">×</button></div>
     <div class="awb-grid">
       <div class="awb-col"><h3>${t('a.summary')}</h3>
         <dl class="facts">
-          <dt>${t('c.status')}</dt><dd><b>${st ? esc(L(st.label)) : esc(nl('tidak'))}</b>${st ? `<span class="desc">${esc(L(st.short))}</span>` : ''}</dd>
-          <dt>${t('a.age')}</dt><dd>${!r.req ? '–' : r.grp === 'S' ? `<b>${r.age} ${U()}</b> · <b class="${r.over ? '' : 't-ok'}">${esc(r.over ? t('a.late', { n: r.age - r.sla }) : t('a.ontime'))}</b>` : `<span class="age bg-${r.sev}">${r.age} ${U()}</span> ${mention(r.sev, esc(L(sx.label) + ' · ' + L(sx.short)))}`}<span class="desc">${esc(ageTxt)}</span></dd>
+          <dt>${t('a.pos')}</dt><dd>${cd(node.id)}<b>${esc(nl(node.id))}</b><span class="desc">${esc(L(node.short))}</span></dd>
+          <dt>${t('c.status')}</dt><dd><b>${r.dlv == null ? esc(nl('ND')) : st ? esc(L(st.label)) : esc(nl('tidak'))}</b>${st && r.dlv != null ? `<span class="desc">${esc(L(st.short))}</span>` : ''}</dd>
+          <dt>${t('a.age')}</dt><dd>${!r.req ? '–' : r.grp === 'N' ? `<b>${r.age} ${U()}</b> · ${esc(t('a.fromPos'))}` : r.grp === 'S' ? `<b>${r.age} ${U()}</b> · <b class="${r.over ? '' : 't-ok'}">${esc(r.over ? t('a.late', { n: r.age - r.sla }) : t('a.ontime'))}</b>` : `<span class="age bg-${r.sev}">${r.age} ${U()}</span> ${mention(r.sev, esc(L(sx.label) + ' · ' + L(sx.short)))}`}<span class="desc">${esc(ageTxt)}</span></dd>
           <dt>${t('f.cust')}</dt><dd>${go({ node: 'belum', cust: r.cust }, esc(CUST[r.cust].name), '', t('seeCust'))}<span class="desc">SLA ${r.sla} ${U()} · ${t('nOut', { n: fmt(oCu.length), v: rp(sumV(oCu)) })}</span></dd>
           <dt>${t('col.origin')}</dt><dd>${esc(BR[r.org].name)}</dd>
           <dt>${t('col.dest')}</dt><dd>${go({ node: 'belum', br: r.br }, esc(brLabel(r.br)), '', t('seeBr'))}<span class="desc">${esc(r.reg)} · ${t('lv.' + r.lv)} · ${t('nOut', { n: fmt(oBr.length), v: rp(sumV(oBr)) })}</span></dd>
@@ -1833,8 +1932,8 @@ function applyToDashboard() {
 function rowOut(r) {
   return { [t('col.awb')]: r.awb, [t('f.cust')]: CUST[r.cust].name, 'SLA': r.req ? r.sla : '', [t('col.origin')]: BR[r.org].name, [t('col.dest')]: brLabel(r.br), [t('col.reg')]: r.reg, [t('col.prov')]: r.prov === '?' ? '' : r.prov, 'Office_Type': r.otype,
     [t('f.type')]: t('ty.' + r.btype), [t('f.level')]: t('lv.' + r.lv), [t('f.scope')]: t('sc.' + r.scope),
-    [t('c.status')]: r.st ? L(STATUS[r.st].label) : nl('tidak'), [t('col.pos')]: dDate(r.pos), [t('col.ship')]: dDate(r.ship), [t('col.dlv')]: r.dlv != null ? dDate(r.dlv) : '', [t('col.ret')]: r.ret != null ? dDate(r.ret) : '',
-    [t('col.age')]: r.age ?? '', [t('c.colour')]: r.sev && r.grp !== 'S' ? L(SEVK[r.sev].label) : '', [t('c.val')]: r.val, 'kg': r.kg, [t('p.past')]: r.over ? '!' : '', STPOD: r.stpod || '', PODP: r.podp || '', Note: r.note != null ? L(REDOC_REASON[r.note]) : '' };
+    [t('fl.code')]: CODE[r.dlv == null ? 'ND' : !r.req ? 'tidak' : r.grp === 'S' ? 'r' + r.rk : r.st] || '', [t('c.status')]: r.dlv == null ? nl('ND') : r.st ? L(STATUS[r.st].label) : nl('tidak'), [t('xl.back')]: r.grp === 'S' ? nl('r' + r.rk) : '', [t('col.pos')]: dDate(r.pos), [t('col.ship')]: dDate(r.ship), [t('col.dlv')]: r.dlv != null ? dDate(r.dlv) : '', [t('col.ret')]: r.ret != null ? dDate(r.ret) : '',
+    [t('col.age')]: r.age ?? '', [t('c.colour')]: r.sev ? L(SEVK[r.sev].label) : '', [t('c.val')]: r.val, 'kg': r.kg, [t('p.past')]: r.over ? '!' : '', ...Object.fromEntries(CHECKPOINTS.map(c => [c.code, r.cp && r.cp[c.code] != null ? dDate(r.cp[c.code]) : ''])), STPOD: r.stpod || '', [t('xl.podp')]: r.podp || '', Note: r.note != null ? L(REDOC_REASON[r.note]) : '' };
 }
 function filterLines() {
   const [a, b] = range();
@@ -1842,7 +1941,7 @@ function filterLines() {
     ...[[t('f.cust'), S.cust && CUST[S.cust].name], [t('f.scope'), S.scope && t('sc.' + S.scope)], [t('f.type'), S.btype && t('ty.' + S.btype)], [t('f.reg'), S.reg], [t('f.level'), S.lv && t('lv.' + S.lv)], [t('f.branch'), S.branch && brLabel(S.branch)]].filter(x => x[1]), []];
 }
 function sheet(aoa) { const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{ wch: 36 }, ...Array(12).fill({ wch: 14 })]; return ws; }
-function detailSheet(rows) { const ws = XLSX.utils.json_to_sheet(rows.map(rowOut), { cellDates: true, dateNF: 'dd/mm/yyyy' }); ws['!cols'] = Array(18).fill({ wch: 16 }); return ws; }
+function detailSheet(rows) { const ws = XLSX.utils.json_to_sheet(rows.map(rowOut), { cellDates: true, dateNF: 'dd/mm/yyyy' }); ws['!cols'] = Array(30).fill({ wch: 16 }); return ws; }
 function breakdownAoa(key) {
   const out = [[key === 'br' ? t('rank.br') : t('f.cust'), nl('balik'), nl('belum'), t('r.val') + ' (Rp)', t('r.share'), ...SEV.map(s => L(s.label)), t('p.past'), nl('sudah'), t('r.rr'), t('p.ot')]];
   const tot = core(F).belum;
@@ -1867,16 +1966,25 @@ function perfMatrix() {
   return [head, ...NODES.map(n => {
     const rr = F.filter(n.t), pr = n.p ? F.filter(NODE[n.p].t).length : null, I = rr.filter(r => r.scope === 'INTRACITY'), D = rr.filter(r => r.scope !== 'INTRACITY');
     const ag = pathOf(n.id).includes('belum');
-    return ['  '.repeat(n.d) + L(n.label), rr.length, sumV(rr), pr == null ? '' : r1(pct(rr.length, pr)), I.length, sumV(I), D.length, sumV(D),
+    return ['  '.repeat(n.d) + nlc(n.id), rr.length, sumV(rr), pr == null ? '' : r1(pct(rr.length, pr)), I.length, sumV(I), D.length, sumV(D),
       ...BUCKETS.map(b => (ag ? rr.filter(r => r.bk === b.i).length : '')), ...SEV.map(x => (ag ? rr.filter(r => r.sev === x.k).length : ''))];
-  })];
+  }), [], [t('fl.cp'), 'AWB', 'Rp', '% ' + nlc('sudah')],
+  ...CHECKPOINTS.map(c => { const sd = F.filter(NODE.sudah.t), rr = sd.filter(r => r.cp[c.code] != null); return ['  ' + L(c.label) + ' · ' + L(c.short), rr.length, sumV(rr), r1(pct(rr.length, sd.length))]; })];
+}
+// kapan POD balik per bulan POS (M+0 … >M+2) untuk Excel
+function whenAoa() {
+  const mi = x => dDate(x).getUTCFullYear() * 12 + dDate(x).getUTCMonth(), by = new Map();
+  F.filter(NODE.balik.t).forEach(r => { const k = mi(r.pos); if (!by.has(k)) by.set(k, []); by.get(k).push(r); });
+  return [[t('xl.mon'), nlc('balik'), ...[0, 1, 2, 3].map(k => nlc('r' + k)), nlc('belum'), t('xl.c1'), t('xl.c2')],
+    ...[...by.entries()].sort((a, b) => b[0] - a[0]).map(([m, rr]) => { const p = [0, 1, 2, 3].map(k => rr.filter(r => r.rk === k).length), n = rr.length;
+      return [`${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`, n, ...p, rr.filter(r => r.grp === 'D').length, r1(pct(p[0] + p[1], n)), r1(pct(p[0] + p[1] + p[2], n))]; })];
 }
 const byAge = rows => rows.slice().sort((a, b) => (b.age ?? -1) - (a.age ?? -1));
 function exportAll() {
   if (typeof XLSX === 'undefined') return toast(t('t.lib'));
   const wb = XLSX.utils.book_new(), c = core(F), sc = sevCounts(c.belumRows);
   const tree = NODES.map(n => { const rows = F.filter(n.t), pr = n.p ? F.filter(NODE[n.p].t).length : null, I = rows.filter(r => r.scope === 'INTRACITY').length;
-    return ['  '.repeat(n.d) + L(n.label), L(n.short), rows.length, pr == null ? '' : r1(pct(rows.length, pr)), I, rows.length - I]; });
+    return ['  '.repeat(n.d) + nlc(n.id), L(n.short), rows.length, pr == null ? '' : r1(pct(rows.length, pr)), I, rows.length - I]; });
   XLSX.utils.book_append_sheet(wb, sheet([...filterLines(), ...perfMatrix()]), 'Performance POD');
   XLSX.utils.book_append_sheet(wb, sheet([...filterLines(),
     ['', t('c.count'), '%', t('c.val')],
@@ -1886,10 +1994,10 @@ function exportAll() {
     [t('sev.title'), t('c.count'), '%'], ...SEV.map(s => [`${L(s.label)} – ${L(s.short)} (${sevRanges(s)})`, sc[s.k], r1(pct(sc[s.k], c.belum))]), [],
     [t('tree.title'), '', t('c.count'), t('c.parent'), t('sc.INTRACITY'), t('sc.DOMESTIK')], ...tree]), 'Summary');
   const aoa = [[t('c.status'), ...BUCKETS.map(b => `${b.label} ${U()}`), t('total')]];
-  ['ND', 'MDP', 'PODC', 'REDOC', 'UPLOAD', 'belum', 'STPOD', 'PODP', 'ARSIP', 'sudah'].forEach(id => { const rows = F.filter(NODE[id].t); aoa.push([nl(id), ...BUCKETS.map(b => rows.filter(r => r.bk === b.i).length), rows.length]); });
+  ['MDP', 'PODC', 'REDOC', 'UPLOAD', 'belum', 'r0', 'r1', 'r2', 'r3', 'sudah'].forEach(id => { const rows = F.filter(NODE[id].t); aoa.push([nlc(id), ...BUCKETS.map(b => rows.filter(r => r.bk === b.i).length), rows.length]); });
   XLSX.utils.book_append_sheet(wb, sheet(aoa), 'Aging');
   const aov = [[t('c.status'), ...BUCKETS.map(b => `${b.label} ${U()}`), t('total')]];
-  ['ND', 'MDP', 'PODC', 'REDOC', 'UPLOAD', 'belum', 'STPOD', 'PODP', 'ARSIP', 'sudah'].forEach(id => { const rows = F.filter(NODE[id].t); aov.push([nl(id), ...BUCKETS.map(b => sumV(rows.filter(r => r.bk === b.i))), sumV(rows)]); });
+  ['MDP', 'PODC', 'REDOC', 'UPLOAD', 'belum', 'r0', 'r1', 'r2', 'r3', 'sudah'].forEach(id => { const rows = F.filter(NODE[id].t); aov.push([nlc(id), ...BUCKETS.map(b => sumV(rows.filter(r => r.bk === b.i))), sumV(rows)]); });
   XLSX.utils.book_append_sheet(wb, sheet(aov), 'Aging (Rp)');
   XLSX.utils.book_append_sheet(wb, sheet(breakdownAoa('br')), 'Branch');
   XLSX.utils.book_append_sheet(wb, sheet(breakdownAoa('cust')), 'Customer');
@@ -1908,7 +2016,7 @@ function exportGroup(key) {
       [t('k5'), c.ontime, c.vOntime, r1(pct(c.ontime, c.sudah))], [t('bl.crit'), c.ungu, c.vUngu, r1(pct(c.ungu, c.belum))], [t('p.avg'), Math.round(c.avgLead || 0)], [],
       [t('tg.title'), t('c.count'), t('c.val'), '%', 'Target %'],
       ...['m1', 'm2'].flatMap(k => { const q = cohStats(k); return [[cohLabel(k), q.rows.length, sumV(q.rows), q.p == null ? '' : r1(q.p), TARGET[k]],
-        ['  ' + t('tg.left', { n: '' }).trim(), q.out.length, sumV(q.out)], ['    ' + t('tg.nd', { n: '' }).trim(), q.nd.length, sumV(q.nd)], ['    ' + t('tg.dlv', { n: '' }).trim(), q.dl.length, sumV(q.dl)]]; }), [],
+        ['  ' + nlc('belum'), q.out.length, sumV(q.out)], ['  ' + t('xl.ndOut'), q.nd.length, sumV(q.nd)]]; }), [],
       [t('fo.title'), t('c.count'), t('c.val'), '%'],
       ...[['br', 'fo.br'], ['cust', 'fo.cu'], ['st', 'fo.st']].map(([k, lk]) => { const top = groupCount(c.belumRows, k)[0]; if (!top) return [t(lk)]; const rr = c.belumRows.filter(r => r[k] === top[0]); return [`${t(lk)}: ${nameOf(k, top[0])}`, rr.length, sumV(rr), r1(pct(rr.length, c.belum))]; })], 'Overview');
   } else if (key === 'map') {
@@ -1917,8 +2025,9 @@ function exportGroup(key) {
       ...[...by.values()].sort((a, b) => b.rows.length - a.rows.length).map(o => { const sc = sevCounts(o.rows); return [o.p === '?' ? t('map.unk') : o.p, o.rows.length, sumV(o.rows), r1(pct(o.rows.length, tot)), sc.hitam, sc.oranye, sc.merah, sc.ungu]; })], 'Province');
   } else if (key === 'flow') {
     add(perfMatrix(), 'Performance POD');
+    add(whenAoa(), t('xl.when'));
   } else if (key === 'aging') {
-    const ids = ['ND', 'dlv', 'MDP', 'PODC', 'REDOC', 'UPLOAD', 'belum'];
+    const ids = ['MDP', 'PODC', 'REDOC', 'UPLOAD', 'belum'];
     const head = [t('c.status'), ...BUCKETS.map(b => `${b.label} ${U()}`), t('total')];
     add([head, ...ids.map(id => { const rr = F.filter(NODE[id].t); return [nl(id), ...BUCKETS.map(b => rr.filter(r => r.bk === b.i).length), rr.length]; })], 'Aging (AWB)');
     add([head, ...ids.map(id => { const rr = F.filter(NODE[id].t); return [nl(id), ...BUCKETS.map(b => sumV(rr.filter(r => r.bk === b.i))), sumV(rr)]; })], 'Aging (Rp)');
@@ -1989,7 +2098,7 @@ document.addEventListener('click', e => {
     const mup = tg.closest('[data-mup]'); if (mup) { const sp = { ...M.sp, node: mup.dataset.mup }; ['sev', 'bk', 'over', 'ot', 'wk'].forEach(k => delete sp[k]); M.sp = sp; M.page = 0; return renderModal(); }
     const mo = tg.closest('[data-mset]'); if (mo) { const k = mo.dataset.mset, sp = { ...M.sp }, was = sp[k]; delete sp.ot; delete sp.over; delete sp.wk; if (!was) sp[k] = true; M.sp = sp; M.page = 0; return renderModal(); }
     const mn = tg.closest('[data-mnode]'); if (mn) { M.sp = { ...M.sp, node: mn.dataset.mnode }; M.page = 0; return renderModal(); }
-    const mu = tg.closest('[data-munset]'); if (mu) { const sp = { ...M.sp }; delete sp[mu.dataset.munset]; M.sp = sp; M.page = 0; return renderModal(); }
+    const mu = tg.closest('[data-munset]'); if (mu) { const sp = { ...M.sp }; delete sp[mu.dataset.munset]; if (mu.dataset.munset === 'p0') delete sp.p1; M.sp = sp; M.page = 0; return renderModal(); }
     const ms = tg.closest('[data-msev]'); if (ms) { const sp = { ...M.sp }; delete sp.bk; if (sp.sev === ms.dataset.msev) delete sp.sev; else sp.sev = ms.dataset.msev; M.sp = sp; M.page = 0; return renderModal(); }
     if (open) { const o = JSON.parse(open.dataset.open); if (M.awb) return reset(o); const sp = { ...M.sp }; delete sp.bk; sp.sev = o.sev; M.sp = sp; M.page = 0; return renderModal(); }
     const mr = tg.closest('[data-mrefine]'); if (mr) { M.sp = { ...M.sp, ...JSON.parse(mr.dataset.mrefine) }; M.page = 0; return renderModal(); }
@@ -2008,6 +2117,7 @@ document.addEventListener('click', e => {
   if (tg.closest('#totop')) { window.scrollTo({ top: 0, behavior: REDUCED.matches ? 'auto' : 'smooth' }); return; }
   const nav = tg.closest('[data-nav]'); if (nav) { e.preventDefault(); const el = document.getElementById(nav.dataset.nav); if (el) el.scrollIntoView({ behavior: REDUCED.matches ? 'auto' : 'smooth', block: 'start' }); return; }
   const bs = tg.closest('[data-basis]'); if (bs) { S.basis = bs.dataset.basis; remember(); computeAges(); return render(); }
+  const cpm = tg.closest('[data-cpmove]'); if (cpm) { const i = CHECKPOINTS.findIndex(c => c.code === cpm.dataset.cpmove), j = i + +cpm.dataset.dir; if (j >= 0 && j < CHECKPOINTS.length) { [CHECKPOINTS[i], CHECKPOINTS[j]] = [CHECKPOINTS[j], CHECKPOINTS[i]]; syncCheckpoints(); applyCheckpoints(); render(); renderRules(); const b = document.querySelector(`[data-cpmove="${cpm.dataset.cpmove}"][data-dir="${cpm.dataset.dir}"]`); if (b && !b.disabled) b.focus(); } return; }
   if (tg.closest('#export-all')) return exportAll();
   if (tg.closest('#present')) return enterPresent();
   if (tg.closest('#p-prev')) return moveSlide(-1);

@@ -105,6 +105,15 @@ Masukan pengguna: masih terlalu rumit, terlalu banyak yang harus diklik; AWB dan
 
 *Verifikasi:* E2E v21 **83/83** (+3 cek target: sisa = detail, belum terkirim + terkirim = sisa, tidak terpengaruh filter periode, target bisa diatur); sebelumnya 80/80 dan **78/78** (57 cek v20 + 21 cek baru, a.l. tepat waktu + terlambat = jumlah, klik legenda = angkanya, tabel ≤ 8 kolom tanpa geser samping di 1440 px & HP, AWB sudah balik tanpa "Critical", tren tanpa oranye, tooltip Present, rentang "1 day" satu baris, Excel warna kosong untuk sudah balik). axe-core WCAG 2.1 AA: 0 pelanggaran (6 kondisi). ESLint: 0 peringatan. Token: 52 nilai cocok.
 
+**v22 — hierarki angka sesuai acuan + penomoran (30 Nov 2026).**
+- Urutan angka: Semua kiriman → **A Terkirim** / **B Belum terkirim** → (A) **A1 POD balik** / **A2 Bukan POD balik** → (A1) **A1a Sudah balik** (A1a1–A1a4 = M+0, M+1, M+2, > M+2 dari bulan POS) / **A1b Belum balik** (A1b1–A1b4 = Masih di pelanggan, PODC, Redoc, Upload). Penyebut target & persentase = A1 (POD balik terkirim).
+- Alur POD: batang semua kiriman dengan dua kurung (A Terkirim, A1 POD balik); **3.1** pohon berkode (batang dibanding semua kiriman); **3.2** kapan POD balik per bulan kirim (biru makin tua = makin cepat, ujung = belum balik berwarna umur, garis = target M+1); **3.3** checkpoint yang sudah dilewati (dinamis; urutan bisa diubah di "Aturan", jumlah tetap); **3.4** rute.
+- Angka utama: A Terkirim · A1a Sudah balik · Tepat waktu · A1b Belum balik. Belum terkirim = pola arsir (bukan warna).
+- **Penomoran:** judul bagian 1–6, subjudul 1.1, 2.1, 3.1–3.4, 5.1–5.2; kode pohon tampil di angka utama, legenda, jejak detail, judul detail, dan Excel (kolom Kode, baris Performance POD).
+- Excel: Performance POD = 15 titik berkode + checkpoint; sheet "Kapan balik" per bulan POS; Detail AWB menambah Kode, Balik di, tanggal per checkpoint.
+
+*Verifikasi:* E2E v22 **92/92** (+9 cek: urutan kode pohon, kode di angka utama, judul bernomor, kapan balik = POD balik & segmen = detail, checkpoint menurun & = detail, tukar urutan checkpoint jumlah tetap, kode di judul/jejak detail, belum terkirim tanpa warna umur). axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi).
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

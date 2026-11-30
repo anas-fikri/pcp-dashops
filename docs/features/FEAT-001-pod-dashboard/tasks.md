@@ -7,6 +7,7 @@ Urutan: skema → domain → kontrak → wiring → UI → tes hijau. Setiap tas
 - [ ] **T3 Eskalasi master** `coverage_areas` & SLA customer → keputusan arsitektur. *Done:* keputusan tercatat; importer dari `build_branch_master.py` diporting ke artisan command bila disetujui.
 - [ ] **T4 `PodFilter`/`PodFilterRequest`** param baru + validasi (§3). *Done:* test 422 untuk nilai di luar whitelist & rentang > 366 hari.
 - [ ] **T5 `AgingSql`** umur HK dari basis, warna relatif SLA. *Done:* test batas warna SLA 6 & 7, basis POS vs Delivered.
+- [ ] **T5b Hierarki & checkpoint:** node A/A1/A1a/A1a1…/A2/B (§2 spesifikasi), M+n dari bulan POS, checkpoint dinamis dari config. *Done:* test induk = jumlah anak untuk semua node; tukar urutan checkpoint tidak mengubah jumlah.
 - [ ] **T6 Service:** `totals`, `trend`, `targets` (kohort bulan POS: bulan lalu ≥ config, ≥ 2 bulan = 100%, sisa dipecah belum terkirim/terkirim), Rp di semua agregat. *Done:* test invarian n & v (summary = awb list) di semua node/bucket/warna/minggu.
 - [ ] **T7 `Api\PodController`** + resource JSON + route `/api/pod/*` (auth placeholder). *Done:* feature test tiap endpoint, bentuk respons sesuai §3.
 - [ ] **T8 Export** kolom & sheet baru. *Done:* test baca XLSX: sheet, kolom, total Rp = summary.

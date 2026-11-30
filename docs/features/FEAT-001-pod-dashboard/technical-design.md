@@ -34,6 +34,8 @@ Schema::table('pod_shipments', function (Blueprint $t) {
 ```
 Rollback: `dropColumn` untuk semua kolom di atas (data lama tidak tersentuh).
 
+**Eskalasi tambahan (30 Nov 2026):** tanggal per checkpoint (POD, PODR, PODS, PODP, Arsip, dinamis dari `config/pod.php` → `checkpoints`) membutuhkan entitas baru, mis. `pod_checkpoints(awb, code, at)` dengan indeks `(code, at)`. Dicatat sebagai amandemen arsitektur.
+
 **Eskalasi (perlu keputusan arsitektur, tidak dirancang lokal):**
 - Master **coverage area** (90 ribu area, sumber tier/office/region) dan master **customer SLA** adalah entitas baru. Usulan: tabel `coverage_areas` & `customers.pod_sla_days`, disinkron dari sistem sumber. Dicatat sebagai amandemen arsitektur yang harus disetujui.
 
@@ -60,7 +62,7 @@ Error validasi: `422 {"message": "...", "errors": {field: [..]}}` (default Larav
 |---|---|---|
 | `GET /api/pod/summary` | SCR-DSH-001 | `totals{all{n,v}, balik{n,v}, tidak{n,v}}`, `kpi{sudah, belum, past_sla, on_time, avg_wd}` (masing-masing `{n,v,pct}`), `targets{last_month{month, n, v, returned{n,v}, pct, target_pct, met, left{n,v}, not_delivered{n,v}, delivered{n,v}}, older{…same, target_pct: 100}}`, `health{level, reasons[]}`, `focus{branch, customer, status}` |
 | `GET /api/pod/trend` | SCR-DSH-001 | `weeks[{week_start, n, returned{n,v}, not_returned{n,v}, on_time_pct|null}]` (`on_time_pct` null bila returned < 10) |
-| `GET /api/pod/status-tree` | SCR-DSH-001 | `nodes[{id, parent, n, v, pct_parent, pct_return, scope{INTRACITY{n,v},DOMESTIK{n,v}}, colours{hitam{n,v},…}}]` |
+| `GET /api/pod/status-tree` | SCR-DSH-001 | hierarki §2 spesifikasi (kode A…B) + `when[{month, n, m0, m1, m2, m3, open, pct_by_m1, pct_by_m2}]` + `checkpoints[{code, label, order, passed{n,v}, stopped{n,v}}]`; `nodes[{id, code, parent, n, v, pct_parent, pct_return, scope{INTRACITY{n,v},DOMESTIK{n,v}}, colours{hitam{n,v},…}}]` |
 | `GET /api/pod/aging?metric=n\|v&mode=bucket\|colour` | SCR-DSH-001 | `rows[{node, cells[{key, n, v, dominant_colour}], total{n,v}}]` |
 | `GET /api/pod/performance` | SCR-DSH-001 | `groups[{key, returned{n,v}, avg_wd, on_time_pct, past_sla{n,v}}]` |
 | `GET /api/pod/ranking?dim=branch\|customer\|level\|region&sort=n\|v&limit=10` | SCR-DSH-001 | `rows[{id, name, sub, belum{n,v}, share_pct, colours{…}, past_sla{n,v}, return_pct, on_time_pct}]` |

@@ -210,3 +210,13 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 **Tooltip peta (kartu visual).** Lingkaran, wilayah provinsi, dan baris "Provinsi dengan belum balik terbanyak" memakai `data-tipp` → `.tip.rich` (latar `--card`, bukan tooltip gelap, agar warna umur tampil sama seperti di halaman): nama + peringkat `#n / total`, angka AWB besar + Rp, batang warna umur yang panjangnya relatif ke provinsi terbanyak (sisa = trek `--soft`), jumlah per 4 warna (posisi tetap; 0 dibuat pudar), 3 cabang tujuan teratas dengan batang mini. Kartu provinsi didahulukan atas tooltip segmen di dalamnya.
 
 **Target bertingkat (`#targets .tg`).** Dua kolom datar di bawah `.kpis` (HP: bertumpuk). Isi: label kohort (bulan POS), persen besar (hijau bila tercapai), `.trk` dengan `.tick` di target (isi hijau / `.bg-late` berongga), lalu baris sisa `Sisa n AWB Rp … = n belum terkirim + n terkirim, POD belum balik` (setiap bagian `.go` membuka detail dengan `coh`). Target berasal dari `TARGET` (prototype) / `config/pod.php` → `targets`; legenda "Target: tercapai / di bawah" berlaku untuk semua target.
+
+## v22 — hierarki berkode & penomoran (30 Nov 2026)
+| Elemen | Kelas | Aturan |
+|---|---|---|
+| Nomor judul | `.no` | Bagian: blok tinta penuh (1–6). Subjudul (`h3 .no`, `.tg-k .no`, `summary .no`): garis tinta (1.1, 2.1, 3.1…) |
+| Kode pohon | `.cd` | Monospace kecil bergaris `--line`; A/B → 1/2 → a/b → 1–4; dipakai di semua tempat angka dari pohon muncul |
+| Belum terkirim | `.c-nd` | Arsir 135° `--muted` di atas `--soft` (bukan warna baru) |
+| Balik M+0…>M+2 | `.c-ret.c-r0…c-r3` | Biru `--data-ret` dengan opasitas 1 / .72 / .5 / .32 (tetap satu warna = sudah balik) |
+| Kapan balik per bulan | `.wb` (`.wb-l`, `.wb-bar`, `.wb-v`) | Batang 100% per bulan POS; `.tick` = target M+1; teks kanan hijau bila tercapai |
+| Checkpoint | `.hb.cpr` | Corong dari `CHECKPOINTS` (urutan dinamis), % dari A1a |

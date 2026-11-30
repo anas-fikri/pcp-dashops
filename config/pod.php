@@ -51,6 +51,17 @@ return [
         'cohort_date' => 'pos_date',
     ],
 
+    // Checkpoint POD yang sudah balik, BERURUTAN. "Sudah melewati X" dihitung per kode (ada tanggalnya),
+    // jadi menukar urutan di sini tidak mengubah jumlah, hanya urutan tampil & status terakhir.
+    // [ASUMSI] definisi PODR & PODS menunggu tim POD.
+    'checkpoints' => [
+        ['code' => 'POD', 'label' => 'POD fisik diterima kembali'],
+        ['code' => 'PODR', 'label' => 'PODR (definisi menyusul)'],
+        ['code' => 'PODS', 'label' => 'PODS (definisi menyusul)'],
+        ['code' => 'PODP', 'label' => 'POD dikirim ke customer (1 resi berisi banyak POD)'],
+        ['code' => 'ARSIP', 'label' => 'POD selesai & diarsipkan'],
+    ],
+
     // Periode default (berdasarkan tanggal kirim) bila filter tanggal kosong.
     'default_period_days' => (int) env('POD_DEFAULT_PERIOD_DAYS', 90),
 
