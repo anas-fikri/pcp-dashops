@@ -39,15 +39,17 @@
         "monthly_cohort_targets": true,
         "hierarchy_codes": true,
         "numbered_headings": true,
-        "dynamic_checkpoints": true
+        "dynamic_checkpoints": true,
+        "family_colour_markers": true,
+        "neutral_section_bands": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-11-30",
-        "reason": "v22: hierarki angka sesuai acuan (terkirim → POD balik → sudah/belum → M+n & checkpoint), kode A…B, judul bernomor, checkpoint dinamis",
+        "reason": "v23: penanda struktur netral (pita judul, garis subjudul) + warna keluarga hierarki (rail + tint dari warna data kelompok); token color.family.*",
         "conformance": "pass",
-        "e2e": "92/92 (suite v22)",
+        "e2e": "97/97 (suite v23)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

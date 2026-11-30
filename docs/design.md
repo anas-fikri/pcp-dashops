@@ -220,3 +220,22 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 | Balik M+0…>M+2 | `.c-ret.c-r0…c-r3` | Biru `--data-ret` dengan opasitas 1 / .72 / .5 / .32 (tetap satu warna = sudah balik) |
 | Kapan balik per bulan | `.wb` (`.wb-l`, `.wb-bar`, `.wb-v`) | Batang 100% per bulan POS; `.tick` = target M+1; teks kanan hijau bila tercapai |
 | Checkpoint | `.hb.cpr` | Corong dari `CHECKPOINTS` (urutan dinamis), % dari A1a |
+
+## v23 — penanda struktur & warna keluarga (30 Nov 2026)
+**Masalah:** nomor saja (1, 2.1, A1a) harus dibaca; pengguna ingin mengenali bagian & kelompok hierarki dari warna/latar. Batas: aturan *satu warna = satu fungsi* tidak boleh rusak.
+
+**Keputusan:** dua lapis penanda yang tidak menambah arti warna baru.
+1. **Struktur (netral)** — judul bagian `.sec > .sec-h` = pita `--soft` + nomor blok tinta; subjudul `.sub-h` = garis kiri 3 px `--ink` + nomor bergaris. Struktur tidak pernah memakai warna data.
+2. **Warna keluarga** — kelompok hierarki meminjam simbol legendanya sendiri: rail 3 px (warna data kelompok) + latar tint tipis.
+
+| Keluarga | Kelas | Rail | Latar (token) | Dipakai untuk |
+|---|---|---|---|---|
+| A Terkirim, A1 POD balik (campuran) | `.f-ink` | `--ink` | — (chip: `--soft`) | baris induk |
+| A1a Sudah balik + A1a1–A1a4, checkpoint | `.f-ret` | `--data-ret` | `color.family.ret` `--fam-ret` | biru = sudah balik |
+| A1b Belum balik + A1b1–A1b4 | `.f-open` | 4 warna umur (border-image) | `color.family.open` `--fam-open` (netral hangat) | warna umur = belum balik |
+| A2 Bukan POD balik | `.f-none` | `--data-none` | `color.family.none` `--fam-none` | abu = tidak balik |
+| B Belum terkirim | `.f-nd` | `--muted` putus-putus | `--card` | arsir/putus = belum terjadi |
+
+- Penerapan: baris pohon 3.1 & checkpoint 3.3 (rail + latar per baris; jarak 6 px antar keluarga), chip kode `.cd.f-*` di angka utama, judul detail, posisi AWB. Di baris/legenda yang sudah berwarna, chip dibuat polos (hindari tanda ganda).
+- Tint: terang ≈ 6–10% warna data di atas putih; gelap ≈ 12–14% di atas `--bg`. Kontras teks tetap AA (axe 0 pelanggaran). Hover baris = `--hi`.
+- **Jangan:** memberi tiap bagian (1–6) warna sendiri — semua warna kromatik sudah punya fungsi; jangan memakai tint keluarga untuk hal lain (mis. status target).

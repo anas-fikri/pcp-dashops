@@ -114,6 +114,8 @@ Masukan pengguna: masih terlalu rumit, terlalu banyak yang harus diklik; AWB dan
 
 *Verifikasi:* E2E v22 **92/92** (+9 cek: urutan kode pohon, kode di angka utama, judul bernomor, kapan balik = POD balik & segmen = detail, checkpoint menurun & = detail, tukar urutan checkpoint jumlah tetap, kode di judul/jejak detail, belum terkirim tanpa warna umur). axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi).
 
+**v23 — penanda struktur & warna keluarga (30 Nov 2026).** Selain nomor: judul bagian berpita netral, subjudul bergaris kiri tinta; kelompok hierarki ditandai warna keluarganya sendiri (A1a biru, A1b warna umur, A2 abu, B putus-putus, A/A1 tinta) sebagai rail + latar tipis di pohon, checkpoint, dan chip kode. Tidak ada warna baru untuk fungsi baru (lihat design.md v23). *Verifikasi:* E2E v23 **97/97** (+5 cek: keluarga per baris pohon, latar keluarga berbeda, pita judul & garis subjudul, chip kode di angka utama, latar keluarga gelap berbeda). axe 0 pelanggaran.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

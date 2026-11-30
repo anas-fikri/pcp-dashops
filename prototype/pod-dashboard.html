@@ -18,6 +18,8 @@
   --spot: rgba(37, 99, 235, .08); --lift: 0 12px 28px rgba(15, 23, 42, .10);
   /* palet DATA (bukan UI, bukan status, bukan umur) */
   --data-req: #0e7490; --data-ret: #2563eb; --data-pending: #94a3b8; --data-none: #cbd5e1;
+  /* latar keluarga hierarki: tint tipis dari warna data kelompoknya (bukan warna fungsi baru) */
+  --fam-ret: #e9effd; --fam-open: #f8f4ec; --fam-none: #f1f3f6;
   /* band header: energi tanpa menambah warna fungsi */
   --hero-a: #172554; --hero-b: #1e3a8a; --hero-c: #2563eb; --on-hero: #ffffff; --glow: transparent;
   /* pita kualitatif bullet graph (Few): gelap = buruk → terang = baik */
@@ -26,6 +28,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --spot: rgba(143, 179, 227, .14); --lift: 0 12px 28px rgba(0, 0, 0, .45);
   --data-req: #2dd4bf; --data-ret: #60a5fa; --data-pending: #64748b; --data-none: #4b5563;
+  --fam-ret: #1c2838; --fam-open: #221f19; --fam-none: #23272d;
   --hero-a: #0b1430; --hero-b: #172554; --hero-c: #1e3a8a; --glow: transparent;
   --band-1: #3b4452; --band-2: #2c3440; --band-3: #222933;
   --bg: #111418; --card: #111418; --soft: #1e232c; --hi: #1b2027;
@@ -42,6 +45,7 @@
 :root[data-theme="dark"] {
   --spot: rgba(143, 179, 227, .14); --lift: 0 12px 28px rgba(0, 0, 0, .45);
   --data-req: #2dd4bf; --data-ret: #60a5fa; --data-pending: #64748b; --data-none: #4b5563;
+  --fam-ret: #1c2838; --fam-open: #221f19; --fam-none: #23272d;
   --hero-a: #0b1430; --hero-b: #172554; --hero-c: #1e3a8a; --glow: transparent;
   --band-1: #3b4452; --band-2: #2c3440; --band-3: #222933;
   --bg: #111418; --card: #111418; --soft: #1e232c; --hi: #1b2027;
@@ -733,6 +737,30 @@ h2 .cd { font-size: 12px; margin-left: 8px; vertical-align: 3px; }
   .tree .hb { grid-template-columns: minmax(150px, 1fr) minmax(40px, 70px) auto; } .tree .hb .pc { display: none; }
   .wb { grid-template-columns: 92px minmax(0, 1fr); } .wb-v { grid-column: 1 / -1; text-align: left; }
 }
+
+/* ---------- v23: penanda struktur (netral) & warna keluarga hierarki ---------- */
+/* Struktur: judul bagian = pita --soft; subjudul = garis kiri tinta. Netral, tidak memakai warna data. */
+.sec > .sec-h, .rules-box > .sec-sum { background: var(--soft); border-radius: 6px; padding: 8px 12px; }
+.sec > .sec-h .xbtn { background: var(--card); }
+.sub-h { border-left: 3px solid var(--ink); padding-left: 8px; }
+/* Keluarga: rail = simbol kelompok di legenda, latar = tint tipisnya. A/A1 (campuran) = tinta tanpa tint. */
+.f-ret { --rail: var(--data-ret); --tint: var(--fam-ret); }
+.f-open { --rail: var(--sev-hitam); --tint: var(--fam-open); }
+.f-none { --rail: var(--data-none); --tint: var(--fam-none); }
+.f-nd { --rail: var(--muted); --tint: var(--card); }
+.f-ink { --rail: var(--ink); --tint: transparent; }
+.cd[class*="f-"] { border-width: 0 0 0 3px; border-style: solid; border-color: var(--rail); background: var(--tint); color: var(--ink); padding: 0 5px; border-radius: 2px; }
+.cd.f-ink { background: var(--soft); }
+.cd.f-nd { border-left-style: dashed; }
+.cd.f-open, .hb.f-open { border-image: linear-gradient(to bottom, var(--sev-hitam) 0 25%, var(--sev-oranye) 25% 50%, var(--sev-merah) 50% 75%, var(--sev-ungu) 75%) 1; }
+.tree .hb, .hb.cpr { margin: 0; width: 100%; border-radius: 0; border-width: 0 0 0 3px; border-style: solid; border-color: var(--rail, transparent); background-color: var(--tint, transparent); padding-left: 8px; }
+.tree .hb.f-ink { border-color: transparent; }
+.tree .hb.f-nd { border-left-style: dashed; }
+.tree .hb:hover, .hb.cpr:hover { background-color: var(--hi); }
+.tree .hb + .hb.f-ink, .tree .hb.f-ink + .hb:not(.f-ink), .tree .hb.f-ret + .hb.f-open, .tree .hb.f-open + .hb.f-none, .tree .hb.f-none + .hb.f-nd { margin-top: 6px; }
+.dlg-title .cd { font-size: 13px; vertical-align: 3px; }
+/* chip polos bila baris/legenda sudah membawa warna keluarga (hindari tanda ganda) */
+.tree .hb .cd, .hb.cpr .cd, .fb-leg .cd { border-left-width: 0; background: transparent; padding: 0 4px 0 0; color: var(--muted); }
 </style>
 
 <div class="wrap">
@@ -776,7 +804,7 @@ h2 .cd { font-size: 12px; margin-left: 8px; vertical-align: 3px; }
   <section class="sec slide" id="s-map" aria-labelledby="map-title">
     <div class="sec-h"><h2 id="map-title"><span class="no">1</span><span class="term" data-t="map.title" data-tt="map.tip"></span><span class="cd" data-code="belum"></span></h2><span class="sec-m" data-t="map.sub"></span><button type="button" class="xbtn" data-xport="map" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <div class="map-wrap"><div class="map-box" id="map"></div>
-      <div class="map-side"><h3><span class="no">1.1</span><span data-t="map.top"></span></h3><ol class="rk-list" id="map-list"></ol><p class="map-note" id="map-note"></p></div></div>
+      <div class="map-side"><h3 class="sub-h"><span class="no">1.1</span><span data-t="map.top"></span></h3><ol class="rk-list" id="map-list"></ol><p class="map-note" id="map-note"></p></div></div>
   </section>
 
   <section class="sec slide" id="s-now" aria-labelledby="now-title">
@@ -799,11 +827,11 @@ h2 .cd { font-size: 12px; margin-left: 8px; vertical-align: 3px; }
 
   <section class="sec slide" id="s-rank" aria-labelledby="rank-title">
     <div class="sec-h"><h2 id="rank-title"><span class="no">5</span><span class="term" data-t="rank.title" data-tt="rank.tip"></span><span class="cd" data-code="belum"></span></h2><span class="sec-m" data-t="rank.sub"></span><button type="button" class="xbtn" data-xport="rank" data-tt="xp.tip"><span data-t="xp"></span></button></div>
-    <div class="rank2"><div><h3><span class="no">5.1</span><span data-t="rank.br"></span></h3><ol class="rk-list" id="rk-br"></ol></div><div><h3><span class="no">5.2</span><span data-t="f.cust"></span></h3><ol class="rk-list" id="rk-cust"></ol></div></div>
+    <div class="rank2"><div><h3 class="sub-h"><span class="no">5.1</span><span data-t="rank.br"></span></h3><ol class="rk-list" id="rk-br"></ol></div><div><h3 class="sub-h"><span class="no">5.2</span><span data-t="f.cust"></span></h3><ol class="rk-list" id="rk-cust"></ol></div></div>
   </section>
 
   <details class="sec rules-box">
-    <summary><span class="no">6</span><span data-t="rules.title"></span></summary>
+    <summary class="sec-sum"><span class="no">6</span><span data-t="rules.title"></span></summary>
     <div class="rules" id="rules"></div>
     <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
       <span class="muted" style="font-size:13px" data-t="rules.ww"></span>
@@ -1173,7 +1201,9 @@ const nl = id => L(NODE[id].label);
 // kode hierarki: A/B (huruf besar) › 1/2 › a/b › 1/2 … dipakai di pohon, angka, detail, dan Excel
 const CODE = { all: '' };
 (function codeOf(p, pre, depth) { NODES.filter(n => n.p === p).forEach((n, i) => { const c = pre + (depth % 2 ? String.fromCharCode((depth === 1 ? 65 : 97) + i) : String(i + 1)); CODE[n.id] = c; codeOf(n.id, c, depth + 1); }); })('all', '', 1);
-const cd = id => (CODE[id] ? `<span class="cd">${CODE[id]}</span>` : '');
+// keluarga = kelompok data tempat titik berada; warnanya dipinjam dari legenda (biru, warna umur, abu, arsir, tinta)
+const famOf = id => { const p = pathOf(id); return p.includes('sudah') ? 'ret' : p.includes('belum') ? 'open' : id === 'tidak' ? 'none' : id === 'ND' ? 'nd' : 'ink'; };
+const cd = id => (CODE[id] ? `<span class="cd f-${famOf(id)}">${CODE[id]}</span>` : '');
 const nlc = id => (CODE[id] ? CODE[id] + ' ' : '') + nl(id);
 
 /* ================= hari kerja ================= */
@@ -1494,7 +1524,7 @@ function renderNow() {
     <span class="tg-v"><b class="${S2.met && S2.rows.length ? 't-ok' : ''}">${S2.p == null ? '–' : fp(S2.p)}</b> <span>${t('tg.back')} · ${k === 'm2' ? t('tg.t100') : t('tg.tgt', { t: TARGET.m1 })}</span></span>
     <span class="k-bar">${track(S2.p, S2.met ? 'var(--success)' : 'hollow', TARGET[k])}</span>
     <span class="tg-c">${S2.out.length ? `${go({ node: 'belum', coh: k }, `<b>${esc(t('tg.left', { n: fmt(S2.out.length) }))}</b> <small>${rp(sumV(S2.out))}</small>`, 'tg-left', rp(sumV(S2.out), true))}` : `<span class="t-ok">${esc(t(S2.rows.length ? 'tg.done' : 'tg.none'))}</span>`}${S2.nd.length ? `<br>${go({ node: 'ND', coh: k, rq: 1 }, esc(t('tg.nd', { n: fmt(S2.nd.length) })), 'tg-nd', `${t('tg.nd', { n: fmt(S2.nd.length) })} · ${rp(sumV(S2.nd), true)}`)}` : ''}</span></div>`;
-  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k"><span class="no">2.1</span>${t('tg.title')}</span><span class="sec-m">${t('tg.sub')}</span></div>${tg('m1', T1)}${tg('m2', T2)}`;
+  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k sub-h"><span class="no">2.1</span>${t('tg.title')}</span><span class="sec-m">${t('tg.sub')}</span></div>${tg('m1', T1)}${tg('m2', T2)}`;
 }
 
 function renderLegend() {
@@ -1593,7 +1623,7 @@ function renderFlow(cnt) {
     return `<span class="hb-fill ${id === 'tidak' ? 'c-none' : 'c-nd'}" style="width:${w}%"></span>`;
   };
   const tree = NODES.filter(n => n.id !== 'all').map(n => { const rr = cnt[n.id];
-    return `<button type="button" class="hb lv${n.d}${rr.length ? '' : ' zero'}" ${at(n.id, n.p)}><span class="hb-l">${cd(n.id)}${esc(nl(n.id))}</span><span class="hb-t">${fillOf(n.id)}</span>${amt(rr.length, sumV(rr))}${pc(n.id, n.p)}</button>`; }).join('');
+    return `<button type="button" class="hb lv${n.d} f-${famOf(n.id)}${rr.length ? '' : ' zero'}" ${at(n.id, n.p)}><span class="hb-l">${cd(n.id)}${esc(nl(n.id))}</span><span class="hb-t">${fillOf(n.id)}</span>${amt(rr.length, sumV(rr))}${pc(n.id, n.p)}</button>`; }).join('');
   // 3) kapan POD balik, per bulan kirim (POS): M+0 … >M+2 + sisa belum balik; garis = target bulan lalu
   const mi = x => dDate(x).getUTCFullYear() * 12 + dDate(x).getUTCMonth(), now = mi(TODAY), [ra] = range();
   const byM = new Map(); cnt.balik.forEach(r => { const k = mi(r.pos); if (!byM.has(k)) byM.set(k, []); byM.get(k).push(r); });
@@ -1614,7 +1644,7 @@ function renderFlow(cnt) {
   // 4) checkpoint yang sudah dilewati (dinamis: urutan dari CHECKPOINTS)
   const sud = cnt.sudah, tot = sud.length || 1;
   const cps = CHECKPOINTS.map((c, i) => { const rr = sud.filter(r => r.cp[c.code] != null), stop = sud.filter(r => r.st === c.code);
-    return `<button type="button" class="hb cpr" data-cp="${c.code}" data-n="${rr.length}" data-open="${spec({ node: 'sudah', cp: c.code })}" data-tip="${esc(`${L(c.label)} — ${L(c.short)}: ${fmt(rr.length)} AWB · ${rp(sumV(rr), true)} (${fp(pct(rr.length, tot))} ${t('flow.of', { x: nlc('sudah') })}) · ${t('cp.stop', { n: fmt(stop.length) })}`)}"><span class="hb-l"><span class="cd">${i + 1}</span>${esc(L(c.label))}</span><span class="hb-t"><span class="hb-fill c-ret" style="width:${pct(rr.length, tot)}%"></span></span>${amt(rr.length, sumV(rr))}<span class="pc">${fp(pct(rr.length, tot))}</span></button>`; }).join('');
+    return `<button type="button" class="hb cpr f-ret" data-cp="${c.code}" data-n="${rr.length}" data-open="${spec({ node: 'sudah', cp: c.code })}" data-tip="${esc(`${L(c.label)} — ${L(c.short)}: ${fmt(rr.length)} AWB · ${rp(sumV(rr), true)} (${fp(pct(rr.length, tot))} ${t('flow.of', { x: nlc('sudah') })}) · ${t('cp.stop', { n: fmt(stop.length) })}`)}"><span class="hb-l"><span class="cd">${i + 1}</span>${esc(L(c.label))}</span><span class="hb-t"><span class="hb-fill c-ret" style="width:${pct(rr.length, tot)}%"></span></span>${amt(rr.length, sumV(rr))}<span class="pc">${fp(pct(rr.length, tot))}</span></button>`; }).join('');
   // 5) Intracity / Domestik (POD balik terkirim per rute)
   const sc = scope => {
     const b = cnt.balik.filter(r => r.scope === scope), sd = b.filter(r => r.grp === 'S'), bl = b.filter(r => r.grp === 'D'), otn = sd.filter(r => !r.over);
@@ -1624,10 +1654,10 @@ function renderFlow(cnt) {
       <span class="sc-v">${go({ node: 'sudah', scope }, esc(t('sc.ret', { p: fp(pct(sd.length, b.length)) })))}<span class="sep">·</span>${go({ node: 'sudah', ot: true, scope }, esc(t('sc.ot', { p: fp(pct(otn.length, sd.length)) })))}</span></div>`;
   };
   $('#flow').innerHTML = big + `<div class="fd">
-    <div class="fd-col tree"><h3><span class="no">3.1</span>${t('fl.tree')}</h3><p class="fd-sub">${t('fl.tree.s')}</p>${tree}</div>
-    <div class="fd-col"><h3><span class="no">3.2</span>${t('fl.when')}</h3><p class="fd-sub">${t('fl.when.s', { t: TARGET.m1 })}</p><div class="wbs">${when}</div>
-      <h3 class="fd-h2"><span class="no">3.3</span>${t('fl.cp')}</h3><p class="fd-sub">${t('fl.cp.s', { x: CODE.sudah })}</p>${cps}</div></div>
-    <div class="scs"><h3><span class="no">3.4</span>${t('fl.sc')}</h3>${sc('INTRACITY')}${sc('DOMESTIK')}</div>`;
+    <div class="fd-col tree"><h3 class="sub-h"><span class="no">3.1</span>${t('fl.tree')}</h3><p class="fd-sub">${t('fl.tree.s')}</p>${tree}</div>
+    <div class="fd-col"><h3 class="sub-h"><span class="no">3.2</span>${t('fl.when')}</h3><p class="fd-sub">${t('fl.when.s', { t: TARGET.m1 })}</p><div class="wbs">${when}</div>
+      <h3 class="fd-h2 sub-h"><span class="no">3.3</span>${t('fl.cp')}</h3><p class="fd-sub">${t('fl.cp.s', { x: CODE.sudah })}</p>${cps}</div></div>
+    <div class="scs"><h3 class="sub-h"><span class="no">3.4</span>${t('fl.sc')}</h3>${sc('INTRACITY')}${sc('DOMESTIK')}</div>`;
 }
 
 function agingChart() {
@@ -1815,7 +1845,7 @@ function renderModal(focus) {
     r.note != null ? esc(L(REDOC_REASON[r.note])) : ''].filter(Boolean).join(' · ');
 
   $('#dialog').innerHTML = `
-    <div class="dlg-head"><div><div class="crumbs">${crumbs}</div><h2 class="dlg-title" id="dlg-title">${fmt(rows.length)} AWB · ${rp(vRows)} · ${esc(title)}</h2>
+    <div class="dlg-head"><div><div class="crumbs">${crumbs}</div><h2 class="dlg-title" id="dlg-title">${fmt(rows.length)} AWB · ${rp(vRows)} · ${sp.podp || sp.stpod ? '' : cd(node.id)}${esc(sp.podp || sp.stpod ? title : nl(node.id))}</h2>
       <div class="dlg-desc">${esc(desc)}</div></div>
       <button type="button" class="x-btn" id="dlg-close" aria-label="${t('close')}">×</button></div>
     <div class="mbar-row">${specLabel(sp).map(([k, v]) => `<button type="button" class="chip on" data-munset="${k}" data-tip="${esc(t('rm'))}">${esc(v)} <span class="x" aria-hidden="true">×</span></button>`).join('')}
