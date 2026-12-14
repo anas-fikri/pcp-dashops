@@ -193,6 +193,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v40 **156/156**. Cek baru: tanpa nama warna di teks (ID & EN), legenda Aman/Mendekati SLA/Lewat SLA/Kritis, tiap bagian kartu dengan jarak, 2.1–2.3 dengan garis pemisah, "Aman" ≠ teks abu & tinta, batang target = warna sudah balik (tanpa berongga), Terkirim = garis + titik.
 - axe 0 pelanggaran (6 kondisi); target sentuh HP < 24 px: 1 (ikon info, seperti sebelumnya). Bawah peta 758 px di 1366×768. Presentasi peta penuh tetap lulus.
 
+**v41 — 3.1 rapi & terhubung, tinjauan modal (14 Des 2026).** Masukan user (tangkapan layar kolom akhir 3.1): "bisa lebih rapi dan terhubung? … lanjut review halaman/modal detilnya". Lihat `design.md` v41. *Verifikasi:*
+- E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
+- axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

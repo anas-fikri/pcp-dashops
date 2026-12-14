@@ -29,7 +29,7 @@ return [
     'aging_colors' => [
         'hitam' => ['min' => 0,  'max' => 3,    'label' => '0–3 hari',  'name' => 'Aman',  'hex' => '1F2328'],
         'oranye' => ['min' => 4,  'max' => 5,    'label' => '4–5 hari',  'name' => 'Mendekati SLA',  'hex' => 'D9730D'],
-        'merah' => ['min' => 6,  'max' => 9,    'label' => '6–9 hari',  'name' => 'Lewat SLA',  'hex' => 'C62828'],
+        'merah' => ['min' => 6,  'max' => 9,    'label' => '6–9 hari',  'name' => 'Jatuh tempo',  'hex' => 'C62828'],
         'ungu' => ['min' => 10, 'max' => null, 'label' => '≥10 hari',  'name' => 'Kritis',  'hex' => '7B1FA2'],
     ],
 
