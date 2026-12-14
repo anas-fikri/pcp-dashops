@@ -434,6 +434,12 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v55 — audit keterhubungan angka (14 Des 2026)
+- **Audit**: setiap angka yang bisa diklik (192 di kondisi default) dibandingkan dengan jumlah AWB & Rp di daftarnya, pada 12 kondisi filter (customer, cabang utama, scope, tier, region, internal/agen, basis POS, periode 30/180 hari, hari kerja Sen–Jum, kombinasi). Hasil: **0 selisih**. Invarian antarlevel juga cocok di semua kondisi: Total = Terkirim + Belum Terkirim; Terkirim = POD Balik + Bukan POD Balik; POD Balik = Sudah + Belum; Sudah = M+0..>M+2; Belum = 4 status umur = 7 rentang umur = 4 status POD = jumlah per customer = jumlah per cabang utama (peta + belum di peta); KPI Belum Balik = semuanya.
+- **Diperjelas**: "Belum di peta: 36" dulu tidak tersambung ke "Cabang utama belum ditentukan: 34" di daftar teratas. Tooltip kini merinci: 34 cabang utama belum ditentukan · 2 tanpa koordinat (DRI).
+- **Sengaja terpisah** (sudah berlabel "tidak terpengaruh filter periode"): blok 2.3 target M+0/M+1/M+2 memakai seluruh riwayat per bulan kirim, sehingga M+2 (7.057 AWB) bisa lebih besar dari total kiriman periode (5.985).
+- E2E kini mengambil sampel 36 angka yang bisa diklik di 3 kondisi filter dan mencocokkannya dengan judul daftar AWB.
+
 ## v54 — tinjauan mode presentasi (14 Des 2026)
 - **Judul vs keterangan** dibedakan tiga lapis tanpa warna baru: ukuran (judul bagian 26px / sub-judul 19px vs keterangan 14,5px), tebal (750 vs 400), warna (`--ink` vs `--muted`, kontras AA). Keterangan bagian dipisah dari judul dengan garis tipis.
 - Tombol **Excel** disembunyikan saat presentasi (bukan untuk layar proyektor); tetap ada di dasbor.

@@ -72,15 +72,16 @@
         "section_cards": true,
         "kpi_delta_same_age": true,
         "export_reconciled": true,
-        "present_title_vs_desc": true
+        "present_title_vs_desc": true,
+        "numbers_linked_across_levels": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v54: mode presentasi — judul vs keterangan dibedakan ukuran/tebal/warna, Excel disembunyikan, panel peta dilebarkan",
+        "reason": "v55: audit keterhubungan angka — 192 angka × 12 kondisi filter = daftar AWB-nya, 0 selisih; rincian 'belum di peta'",
         "conformance": "pass",
-        "e2e": "174/174 (suite v54)",
+        "e2e": "175/175 (suite v55)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [

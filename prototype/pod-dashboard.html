@@ -1400,7 +1400,7 @@ const T = {
   'isl.map': ['Maluku–Papua', 'Maluku–Papua'],
   'isl.tip': ['Zoom the map to one island group. Only the view changes; numbers outside it still count.', 'Perbesar peta ke satu pulau. Hanya tampilan; angka di luar pulau tetap dihitung.'],
   'map.top': ['Top main branches', 'Cabang utama terbanyak'],
-  'map.none': ['Not on the map: {n} AWB · {v}', 'Belum di peta: {n} AWB · {v}'], 'map.off': ['Not on the map', 'Belum di peta'],
+  'map.none': ['Not on the map: {n} AWB · {v}', 'Belum di peta: {n} AWB · {v}'], 'map.off': ['Not on the map', 'Belum di peta'], 'map.offUnk': ['{n} main branch not set', '{n} cabang utama belum ditentukan'], 'map.offLl': ['{n} no coordinates ({x})', '{n} tanpa koordinat ({x})'],
   'tp.tier': ['By tier of destination area', 'Per tier area tujuan'], 
   'xl.code': ['Branch code', 'Kode cabang'], 'xl.byBr': ['Per main branch', 'Per cabang utama'], 'xl.master': ['Branch to main branch', 'Cabang ke cabang utama'], 'xl.onmap': ['On the map', 'Di peta'], 'xl.areas': ['Areas', 'Area'], 'xl.yes': ['yes', 'ya'], 'xl.no': ['no (no location)', 'tidak (tanpa lokasi)'],
   'ru.br': ['Main branch & sub-branch', 'Cabang utama & sub-cabang'], 'ru.br.d': ['Branch code = first 3 letters of the CityCode. Every sub-branch rolls up into its main branch; all widgets (map, top lists, filter, Excel) count per main branch. Provisional until the official list arrives: main branch = code whose areas are mostly Office_Type "Cabang" (49); a sub-branch goes to the nearest main branch in the same region. Codes without a location are "not set".', 'Kode cabang = 3 huruf pertama CityCode. Setiap sub-cabang ikut ke cabang utamanya; semua widget (peta, daftar teratas, filter, Excel) dihitung per cabang utama. Sementara sampai daftar resmi diterima: cabang utama = kode yang mayoritas areanya ber-Office_Type "Cabang" (49); sub-cabang ikut cabang utama terdekat di region yang sama. Kode tanpa lokasi = "belum ditentukan".'],
@@ -1962,7 +1962,11 @@ function renderMap() {
   $('#map-list').innerHTML = top.map(o => `<li><button type="button" class="rk-row mp-row" data-mb="${esc(o.m)}" data-n="${o.rows.length}" data-open="${spec({ node: 'belum', [code ? 'dst' : 'br']: o.m })}" data-tip="${esc(tipOf(o))}" data-tipp="${esc(o.m)}">
       <span class="rk-l"><b>${esc(BR[o.m].name)} <span class="mp-c">${esc(o.m)}</span></b></span><span class="rk-t"><span class="hb-fill agestack" style="width:${(o.rows.length / tmax) * 100}%">${ageSegs(o.rows)}</span></span>${amt(o.rows.length, sumV(o.rows))}</button></li>`).join('') || `<li class="muted">${t('focus.none')}</li>`;
   const offRows = off.flatMap(o => o.rows);
-  $('#map-note').innerHTML = (offRows.length ? go(code ? { node: 'belum', nomapc: 1 } : { node: 'belum', nomap: 1 }, esc(t('map.none', { n: fmt(offRows.length), v: rp(sumV(offRows)) }))) : '')
+  // rincian "belum di peta" supaya tersambung ke daftar teratas: cabang utama belum ditentukan + kode tanpa koordinat
+  const offWhy = list => { const u = list.filter(o => o.m === '?').reduce((a, o) => a + o.rows.length, 0), nc = list.filter(o => o.m !== '?');
+    const parts = [u ? t('map.offUnk', { n: fmt(u) }) : '', nc.length ? t('map.offLl', { n: fmt(nc.reduce((a, o) => a + o.rows.length, 0)), x: nc.map(o => o.m).join(', ') }) : ''].filter(Boolean);
+    return parts.join(' · '); };
+  $('#map-note').innerHTML = (offRows.length ? go(code ? { node: 'belum', nomapc: 1 } : { node: 'belum', nomap: 1 }, esc(t('map.none', { n: fmt(offRows.length), v: rp(sumV(offRows)) })), '', offWhy(off)) : '')
     + `<span class="map-sug" data-tip="${esc(t('ru.br.d'))}">${esc(code ? t('map.code', { x: t('lv.' + S.lv), n: fmt(BRANCHES.filter(b => b.areas[LEVELS.indexOf(S.lv)] > 0).length) }) : t('map.sug', { n: MAINS.length }))}</span>`;
   $('#map-top').textContent = `${t(code ? 'map.topc' : 'map.top')}${MAPZ ? ' · ' + t('isl.' + MAPZ) : ''}`;
   const islN = k => (k ? F.filter(NODE.belum.t).filter(r => ISL_PROV[k].includes(r.prov)) : F.filter(NODE.belum.t)).length;
