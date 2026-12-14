@@ -434,6 +434,12 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v44 — tinjauan modal "Belum Balik" (14 Des 2026)
+- **Angka Kritis di modal**: statistik ke-4 (Intracity · Domestik) diganti **Kritis 31,7%** (warna `--sev-ungu`) + "186 AWB · Rp 10 jt dari 587 belum balik" + tanda ! "16,7 poin di atas batas 15%" / ✓. Sama dengan angka di kotak KPI Belum Balik — dulu modal tidak menyebut batasnya sama sekali. Berlaku untuk Belum Balik dan rinciannya (Masih di Pelanggan, PODC, Redoc, Upload); penyebut tanpa saringan status umur.
+- **"Lewat SLA: 247"** diberi tooltip: = Kritis + Jatuh tempo, kecuali AWB yang tepat di hari SLA (data contoh 29) — sebelumnya pembaca bingung kenapa 247 ≠ 90 + 186.
+- **Tabel**: kolom "Kembali" disembunyikan bila tidak ada satu pun baris yang sudah kembali (selalu "–" di modal ini). Kolom Status menulis **sejak kapan** status itu (mis. "PODC · sejak 02 Okt 26") — siapa yang perlu ditagih & sudah berapa lama tertahan terbaca tanpa membuka detail AWB.
+- Intracity · Domestik tetap tersedia lewat saringan Scope dan di modal lain.
+
 ## v43 — selisih KPI Tepat waktu dibanding periode lalu pada umur yang sama (14 Des 2026)
 - **Masalah**: "▲ 4,5 pts" membandingkan periode berjalan (masih ada 340 POD belum balik dalam SLA + 247 sudah lewat SLA; keterlambatannya belum tercatat) dengan periode lalu yang sudah tuntas (51,9%). Akibatnya angka selalu tampak membaik, padahal tidak.
 - **Sekarang**: periode lalu dilihat **per tanggal yang sama mundur satu panjang periode** (hari ini − 90 hari): hanya POD yang sudah balik pada tanggal itu yang dihitung. Data contoh 90 hari: 56,4% vs 56,5% → **stabil**, bukan ▲ 4,5. Periode 30/60/120 hari: ▼ 1,4 / ▲ 1,0 / ▼ 4,2 poin.

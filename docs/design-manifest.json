@@ -76,9 +76,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v43: selisih KPI Tepat waktu dibanding periode lalu pada umur yang sama (bukan periode tuntas); satuan ikut bahasa; keterangan & tooltip pembanding",
+        "reason": "v44: modal Belum Balik — statistik Kritis vs batas 15% (= KPI), tooltip Lewat SLA, kolom Kembali disembunyikan bila kosong, status + sejak kapan",
         "conformance": "pass",
-        "e2e": "164/164 (suite v43)",
+        "e2e": "165/165 (suite v44)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -125,15 +125,17 @@
         "weekly_trend_on_time": true,
         "on_time_rate_headline": true,
         "provisional_weeks": true,
-        "lowest_rate_contributors": true
+        "lowest_rate_contributors": true,
+        "critical_vs_limit_headline": true,
+        "status_since": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v43: selisih KPI Tepat waktu dibanding periode lalu pada umur yang sama (bukan periode tuntas); satuan ikut bahasa; keterangan & tooltip pembanding",
+        "reason": "v44: modal Belum Balik — statistik Kritis vs batas 15% (= KPI), tooltip Lewat SLA, kolom Kembali disembunyikan bila kosong, status + sejak kapan",
         "conformance": "pass",
-        "e2e": "164/164 (suite v43)",
+        "e2e": "165/165 (suite v44)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
@@ -156,9 +158,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v43: selisih KPI Tepat waktu dibanding periode lalu pada umur yang sama (bukan periode tuntas); satuan ikut bahasa; keterangan & tooltip pembanding",
+        "reason": "v44: modal Belum Balik — statistik Kritis vs batas 15% (= KPI), tooltip Lewat SLA, kolom Kembali disembunyikan bila kosong, status + sejak kapan",
         "conformance": "pass",
-        "e2e": "164/164 (suite v43)",
+        "e2e": "165/165 (suite v44)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

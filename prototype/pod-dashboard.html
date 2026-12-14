@@ -646,6 +646,7 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
 .th-b .arr { margin-left: 4px; }
 .mtable td { vertical-align: top; }
 .mtable td.l { white-space: normal; }
+.mtable.no-ret .c-rt { display: none; }
 .mtable .desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
 .mtable td .age { min-width: 30px; }
 .awb-col h3 { font-size: 14px; margin-bottom: 10px; }
@@ -1461,7 +1462,11 @@ const T = {
   'ks.kirim': ['Week of {d}: {n} delivered · {v}', 'Minggu {d}: {n} terkirim · {v}'], 'ks.not': ['Week of {d}: {n} not returned yet · {v}', 'Minggu {d}: {n} belum balik · {v}'],
   'ks.ret': ['Returned in {m}: {n} ({p}) · {v}', 'Balik di {m}: {n} ({p}) · {v}'], 
   'kx.ret': ['{n} of {b} POD to return', '{n} dari {b} POD balik'],
-  'd.pts': ['pts', 'poin'], 'd.vs': ['vs prev. period', 'vs periode lalu'], 'd.flat': ['steady', 'stabil'],
+  'd.pts': ['pts', 'poin'],
+  'm.past.tip': ['Age above the SLA. Equals Critical + Due, except {n} AWB that are exactly on their SLA day (not past yet).', 'Umur di atas SLA. Sama dengan Kritis + Jatuh tempo, kecuali {n} AWB yang tepat di hari SLA (belum lewat).'],
+  'm.crit.tip': ['Share of not-returned POD; limit ≤ {m}% (same number as the "Not returned" tile).', 'Porsi dari POD belum balik; batas ≤ {m}% (sama dengan angka di kotak "Belum Balik").'],
+  'm.critOf': ['{n} AWB · {v} of {s} not returned', '{n} AWB · {v} dari {s} belum balik'],
+  'm.critOk': ['within the {m}% limit', 'di bawah batas {m}%'], 'm.critOver': ['{p} pts above the {m}% limit', '{p} poin di atas batas {m}%'], 'd.vs': ['vs prev. period', 'vs periode lalu'], 'd.flat': ['steady', 'stabil'],
   'd.ot.tip': ['vs the previous period ({a}–{b}) seen at the same age, i.e. as of {c}: {p} ({n} of {s} returned). Recent POD that are not back yet are still missing their late returns, so comparing with the finished previous period ({x} today) would always look like an improvement.', 'Dibanding periode sebelumnya ({a}–{b}) pada umur yang sama, yaitu posisi per {c}: {p} ({n} dari {s} sudah balik). POD terbaru yang belum balik belum menyumbang keterlambatannya, jadi membandingkan dengan periode lama yang sudah tuntas ({x} hari ini) akan selalu tampak membaik.'],
   'kx.ot': ['{n} of {s} returned · target ≥ {t}%', '{n} dari {s} yang sudah balik · target ≥ {t}%'],
   'lg.age': ['Age of POD not returned', 'Umur POD belum balik'], 'lg.sla': ['days for SLA 6 WD; SLA 7 WD +1', 'hari untuk SLA 6 HK; SLA 7 HK +1'],
@@ -2349,7 +2354,7 @@ function pickDay(d) {
 /* ================= modal ================= */
 const M = { sp: null, q: '', sort: 'age', dir: -1, page: 0, last: null, awb: null };
 const COLS = [['awb', 'col.awbc', 'col.awb.tip'], ['br', 'col.dest', 'col.dest.tip'], ['st', 'c.status', ''], ['pos', 'col.pos', 'col.pos.tip', 'c-dt'],
-  ['dlv', 'col.dlv', '', 'c-dt'], ['ret', 'col.ret', 'col.ret.tip', 'c-dt'], ['age', 'col.age', 'col.age.tip'], ['val', 'col.val', 'col.val.tip']];
+  ['dlv', 'col.dlv', '', 'c-dt'], ['ret', 'col.ret', 'col.ret.tip', 'c-dt c-rt'], ['age', 'col.age', 'col.age.tip'], ['val', 'col.val', 'col.val.tip']];
 const isOpen = r => r.grp === 'D';               // POD belum balik: satu-satunya pemilik warna umur
 const inRet = id => !!NODE[id] && pathOf(id).includes('sudah');
 const term = (label, tip) => `<span class="term" tabindex="0" data-tip="${esc(tip)}">${label}</span>`;
@@ -2416,6 +2421,8 @@ function renderModal(focus) {
   const avg = ageRows.length ? ageRows.reduce((s2, r) => s2 + r.age, 0) / ageRows.length : null, over = ageRows.filter(r => r.over).length;
   const I = rows.filter(r => r.scope === 'INTRACITY'), D = rows.filter(r => r.scope !== 'INTRACITY');
   const stat = (k, lbl, tip, val, hint, valTip) => `<div class="mstat" data-k="${k}"><div class="lbl">${tip ? term(lbl, tip) : lbl}</div><div class="val"${valTip ? ` data-tip="${esc(valTip)}"` : ''}>${val}</div><div class="hint">${hint || '&nbsp;'}</div></div>`;
+  const openMode = !isRet && !mixed && pathOf(node.id).includes('belum'), openAll = openMode ? pool({ ...rowBase, node: sp.node }).filter(isOpen) : [];
+  const critRows = openAll.filter(r => r.sev === 'ungu'), critP = openAll.length ? pct(critRows.length, openAll.length) : null;
   const rateP = retAll.length ? pct(rows.length, retAll.length) : null, otP = rateP == null ? null : sp.ot ? rateP : 100 - rateP, otMet = otP != null && r1(otP) >= TARGET.ot;
   const stats = [
     rateMode ? stat('share', t(sp.ot ? 'm.rate' : 'm.rateLate'), t('m.rate.tip'), rateP == null ? '–' : `<span class="${sp.ot && otMet ? 't-ok' : ''}">${fp(rateP)}</span>`,
@@ -2424,7 +2431,9 @@ function renderModal(focus) {
       par ? esc(t('m.ofParent', { x: nl(node.p), n: fmt(par.length), v: rp(sumV(par)) })) + (bal ? `<br>${esc(t('m.ofBalik', { p: fp(pct(rows.length, bal.length)) }))}` : '') : esc(t('m.ofAll'))),
     stat('val', t('m.val'), t('m.val.tip'), rp(vRows), rateMode ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(retAll))), x: nl(sp.node) })) : par ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(par))), x: nl(node.p) })) : '', rp(vRows, true)),
     stat('age', t(isRet ? 'm.avgRet' : mixed ? 'm.avgOpen' : 'm.avgAge'), t(isRet ? 'm.avgRet.tip' : 'm.avgAge.tip'), `${fday(avg)} <small>${U()}</small>`,
-      ageRows.length && !(isRet && (sp.ot || sp.over)) ? `${t(isRet ? 'm.late' : 'm.past')}: <b>${fmt(over)}</b> (${fp(pct(over, ageRows.length))})` : ''),
+      ageRows.length && !(isRet && (sp.ot || sp.over)) ? `<span${isRet ? '' : ` data-tip="${esc(t('m.past.tip', { n: fmt(ageRows.filter(r => !r.over && r.sev === 'merah').length) }))}"`}>${t(isRet ? 'm.late' : 'm.past')}: <b>${fmt(over)}</b> (${fp(pct(over, ageRows.length))})</span>` : ''),
+    openMode ? stat('crit', L(SEVK.ungu.label), `${L(SEVK.ungu.def)} ${t('m.crit.tip', { m: TARGET.purpleMax })}`, `<span class="t-ungu">${critP == null ? '–' : fp(critP)}</span>`,
+      `${esc(t('m.critOf', { n: fmt(critRows.length), v: rp(sumV(critRows)), s: fmt(openAll.length) }))}<br>${critP != null && r1(critP) <= TARGET.purpleMax ? `<b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('m.critOk', { m: TARGET.purpleMax }))}` : `<b class="lg-m" aria-hidden="true">!</b>${esc(t('m.critOver', { p: fp(critP - TARGET.purpleMax).replace('%', ''), m: TARGET.purpleMax }))}`}`) :
     stat('scope', `${t('sc.INTRACITY')} · ${t('sc.DOMESTIK')}`, '', `${fmt(I.length)} · ${fmt(D.length)}`, `${rp(sumV(I))} · ${rp(sumV(D))}`),
   ].join('');
 
@@ -2458,7 +2467,7 @@ function renderModal(focus) {
   };
   const refCell = r => [r.podp ? `<button type="button" class="go" data-mdoc='${esc(JSON.stringify({ podp: r.podp }))}' data-tip="${esc(t('docPodp'))}">PODP ${r.podp}</button>` : '',
     !r.podp && r.stpod ? `<button type="button" class="go" data-mdoc='${esc(JSON.stringify({ stpod: r.stpod }))}' data-tip="${esc(t('docSt'))}">STPOD ${r.stpod}</button>` : '',
-    r.note != null ? esc(L(REDOC_REASON[r.note])) : ''].filter(Boolean).join(' · ');
+    r.note != null ? esc(L(REDOC_REASON[r.note])) : '', r.grp === 'D' && r.stAt != null ? esc(t('s.since', { d: fd(r.stAt) })) : ''].filter(Boolean).join(' · ');
 
   $('#dialog').innerHTML = `
     <div class="dlg-head"><div><div class="crumbs">${crumbs}</div><h2 class="dlg-title" id="dlg-title"><span class="nw">${fmt(rows.length)} AWB</span> · <span class="nw">${rp(vRows)}</span> · ${sp.podp || sp.stpod ? '' : fm(node.id)}${esc(sp.podp || sp.stpod ? title : nl(node.id))}${rateMode ? ` · <span class="nw">${esc(t(sp.ot ? 'm.ontime' : 'm.late'))}</span>` : ''}</h2>
@@ -2473,13 +2482,13 @@ function renderModal(focus) {
     ${rows.length && why.length ? `<details class="mwhy"${M.why ? ' open' : ''}><summary>${t('m.contrib')}</summary><div class="why">${why.join('')}</div></details>` : ''}
     <div class="tools"><input type="search" id="m-q" placeholder="${esc(t('m.search'))}" value="${esc(M.q)}" aria-label="${esc(t('m.search'))}">
       <button type="button" class="btn primary" id="m-export">${t('m.export', { n: fmt(list.length) })}</button></div>
-    <div class="tw"><table class="mtable">
+    <div class="tw"><table class="mtable${rows.every(r => r.ret == null) ? ' no-ret' : ''}">
       <thead><tr>${COLS.map(([k, lk, tk, cls]) => `<th class="${['awb', 'br', 'st'].includes(k) ? 'l' : ''} ${cls || ''}" aria-sort="${M.sort === k ? (M.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="th-b" data-msort="${k}"${tk ? ` data-tip="${esc(t(tk))}"` : ''}>${t(lk)}<span class="arr" aria-hidden="true">${M.sort === k ? (M.dir > 0 ? '▲' : '▼') : ''}</span></button></th>`).join('')}</tr></thead>
       <tbody>${pageRows.map(r => `<tr>
         <td class="l"><button type="button" class="go" data-awb="${r.awb}">${r.awb}</button><span class="desc">${esc(CUST[r.cust].name)}</span></td>
         <td class="l">${esc(brLabel(r.dst))}<span class="desc">${r.dst !== r.br ? esc(t('m.under', { x: r.br })) + ' · ' : ''}${esc(t('m.from', { x: BR[r.org].name }))} · ${t('sc.' + r.scope)}</span></td>
         <td class="l">${r.dlv == null ? esc(nl('ND')) : r.st ? `<span data-tip="${esc(L(STATUS[r.st].short))}">${esc(L(STATUS[r.st].label))}</span>` : esc(nl('tidak'))}${r.grp === 'S' ? ` <span class="muted" data-tip="${esc(`${L(NODE['r' + r.rk].short)} (${t('m.short')})`)}">· ${r.rk > 2 ? '&gt;M+2' : 'M+' + r.rk}</span>` : ''}${refCell(r) ? `<span class="desc">${refCell(r)}</span>` : ''}</td>
-        <td class="c-dt">${fd(r.pos)}</td><td class="c-dt">${fd(r.dlv)}</td><td class="c-dt">${fd(r.ret)}</td>
+        <td class="c-dt">${fd(r.pos)}</td><td class="c-dt">${fd(r.dlv)}</td><td class="c-dt c-rt">${fd(r.ret)}</td>
         <td>${ageCell(r)}</td>
         <td class="rp">${rp(r.val, true)}</td></tr>`).join('')
         || `<tr><td colspan="${COLS.length}" class="l muted">${t('m.empty')}</td></tr>`}</tbody></table></div>
