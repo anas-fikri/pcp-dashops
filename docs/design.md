@@ -434,6 +434,12 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v54 — tinjauan mode presentasi (14 Des 2026)
+- **Judul vs keterangan** dibedakan tiga lapis tanpa warna baru: ukuran (judul bagian 26px / sub-judul 19px vs keterangan 14,5px), tebal (750 vs 400), warna (`--ink` vs `--muted`, kontras AA). Keterangan bagian dipisah dari judul dengan garis tipis.
+- Tombol **Excel** disembunyikan saat presentasi (bukan untuk layar proyektor); tetap ada di dasbor.
+- Peta: panel cabang utama dilebarkan 270 → 320px agar nama cabang tidak terpotong.
+- Catatan: slide 2 (Kondisi POD) dan 3 (Alur POD) lebih tinggi dari layar 1440×900 — bagian bawah perlu di-scroll.
+
 ## v53 — KPI 4 = "Melewati SLA (total)" (14 Des 2026)
 - Angka umur > SLA (KPI 4, statistik modal, aturan) bernama **Melewati SLA (total)**; penanda tabel & filter = "Melewati SLA". "Lewat SLA" kini hanya status umur 6–9 HK (SLA 6). Satu nama = satu arti lagi.
 

@@ -446,6 +446,14 @@ li:first-child > .rk-row { border-top: 0; }
 .totop svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .totop:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); transform: translateY(-2px); }
 body.present .totop { display: none; }
+/* presentasi: judul vs keterangan dibedakan oleh ukuran, tebal & warna (judul = --ink tebal, keterangan = --muted biasa, setelah garis tipis) */
+body.present { --t-title: 26px; --t-sub: 19px; --t-desc: 14.5px; }
+body.present .sec > .sec-h { padding: 12px 18px; }
+body.present .sec-h h2, body.present .sub-h { color: var(--ink); font-weight: 750; letter-spacing: -0.01em; }
+body.present .sec-h .sec-m, body.present .sub-d { color: var(--muted); font-weight: 400; }
+body.present .sec-h .sec-m { margin-top: 6px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent); width: fit-content; }
+body.present .sub-h + .sub-d { margin-top: 2px; }
+body.present .xbtn { display: none; }
 /* aging: grafik kolom */
 .ag-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
 .ag-col { display: grid; gap: 8px; min-width: 0; }
@@ -1092,7 +1100,7 @@ body.present #s-map .map-box { height: calc(100vh - 225px); min-height: 380px; }
 body.present #s-map .map-box svg { width: 100%; height: 100%; display: block; }
 body.present #s-map .map-side { position: absolute; left: 0; bottom: 0; z-index: 2; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--card) 92%, transparent); }
 body.present #s-map .map-side .map-note, body.present #s-map .map-side .map-tf { display: none; }
-body.present #s-map .map-side { width: 270px; padding: 8px 10px; } body.present #s-map .map-side .rk-row { padding-block: 2px; }
+body.present #s-map .map-side { width: 320px; padding: 8px 10px; } body.present #s-map .map-side .rk-row { padding-block: 2px; }
 @media (max-height: 800px) { body.present #s-map .map-side { width: 230px; } body.present #s-map .map-side #map-list li:nth-child(n+5) { display: none; } body.present #s-map .map-side .rk-row { padding-block: 0; } }
 @media (max-height: 740px) { body.present #s-map .map-side #map-list li:nth-child(n+4) { display: none; } }
 body.present #s-map .map-lg { bottom: auto; right: auto; top: 2px; left: 12%; }
