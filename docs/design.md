@@ -355,3 +355,11 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - Zoom mengubah `viewBox` ke kotak pulau yang diperlebar ke rasio peta (tinggi kotak peta tetap 337 px). Radius titik, huruf label, dan area klik dibagi faktor zoom supaya ukurannya di layar tetap; garis memakai `vector-effect: non-scaling-stroke`.
 - 1.1 saat zoom: judul + " · <pulau>", isinya hanya cabang di pulau itu.
 
+## v31 — Alur POD sebagai satu diagram alir (14 Des 2026)
+- Masukan user: UI harus lebih visual supaya langsung dipahami. Tiga langkah bertanya (3.1–3.3 lama) diganti **satu diagram alir (Sankey) kiri → kanan**: Semua kiriman → Terkirim / Belum terkirim → POD balik / Bukan POD balik → Sudah balik / Belum balik → M+0…>M+2 dan Hitam/Oranye/Merah/Ungu. Lebar pita = jumlah AWB.
+- Warna tetap satu fungsi: induk = tinta, sudah balik = `--data-ret` (M+1…>M+2 makin pudar), bukan POD balik = `--data-none`, belum terkirim = arsir, belum balik = tumpukan warna umur. Pita = warna anaknya dengan opasitas 0,2 (netral 0,1). Tidak ada warna baru.
+- Label: kolom 1–4 dua baris (nama + % dari langkah sebelumnya; AWB · Rp), kolom 5 satu baris (nama, AWB, Rp, %). Label yang bertabrakan digeser ke bawah. Label, simpul, dan pita bisa diklik/difokus → daftar AWB.
+- Nomor ulang bagian 3: 3.1 diagram, 3.2 sudah balik sampai tahap mana, 3.3 belum balik tertahan di mana, 3.4 per rute.
+- HP (≤ 700 px): diagram 5 kolom tidak muat, jadi diganti langkah bertumpuk (tanpa nomor) dengan angka yang sama; tanpa geser samping.
+- **Animasi tidak ditambahkan.** Sistem desain melarang ornamen/animasi (e2e "Tanpa ornamen") dan user meminta tampilan yang tidak terlihat buatan AI; komponen animasi AnimatedWebs juga tidak bisa dihubungi dari sesi ini. Bila tetap diinginkan, perlu amandemen sistem desain lebih dulu.
+

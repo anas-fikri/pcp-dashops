@@ -152,6 +152,11 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v30 **127/127**. Cek baru: untuk Tier 1/Tier 2/Remote Area, setiap titik = kode yang punya area tier itu di master, titik + belum di peta = Belum balik, 1.1 = 5.1; Tier 2 menampilkan > 49 titik; klik titik kode = angkanya; Excel "Per branch (code)"; zoom Jawa–Bali mengubah viewBox, daftar 1.1 hanya provinsi Jawa–Bali, angka halaman tetap; Semua mengembalikan peta penuh.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768.
 
+**v31 — Alur POD sebagai satu diagram alir (14 Des 2026).** Masukan user: lebih visual supaya langsung paham. Mode re-verifikasi SCR-DSH-001: bagian paling padat teks (3 langkah bertanya) diganti satu diagram alir kiri → kanan; komponen lain sudah visual (peta, batang, kolom umur). Lihat `design.md` v31. *Verifikasi:*
+- E2E v31 **130/130**. Cek baru: diagram 5 kolom, setiap cabang menjumlah ke induknya, setiap label ber-Rp, muat tanpa geser; setiap label & pita = daftar AWB-nya; HP 390 memakai langkah bertumpuk tanpa geser samping.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768.
+- Eskalasi: animasi (permintaan komponen AnimatedWebs) tidak diterapkan karena bertentangan dengan aturan "tanpa ornamen/animasi" di design.md; dicatat, menunggu keputusan user.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.
