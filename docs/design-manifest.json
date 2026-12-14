@@ -57,15 +57,16 @@
         "verdict_target_cards": true,
         "cohort_stacked_bar": true,
         "checkpoint_funnel": true,
-        "stuck_status_columns": true
+        "stuck_status_columns": true,
+        "route_cards": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v34: 3.3 jadi kolom per status dengan batang tegak bertumpuk umur + AWB ungu per status",
+        "reason": "v35: 3.4 jadi dua kartu rute (Intracity | Domestik) dengan 3 metrik visual",
         "conformance": "pass",
-        "e2e": "135/135 (suite v34)",
+        "e2e": "136/136 (suite v35)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [

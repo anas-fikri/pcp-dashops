@@ -384,3 +384,11 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - Keterangan baca: "Batang terpanjang = paling banyak tertahan · warna = umur…". HP: kolom jadi baris (batang mendatar).
 - Warna hanya warna umur yang sudah ada; tidak ada token baru, tanpa animasi.
 
+## v35 — 3.4 kartu per rute (14 Des 2026)
+- **3.4 POD balik per rute** jadi **dua kartu berdampingan** (Intracity | Domestik) supaya langsung bisa dibandingkan. Tiap kartu: nama rute + AWB + Rp (= 100% POD balik terkirim), batang bertumpuk sudah balik + belum balik per umur, lalu **3 metrik**:
+  - **Sudah balik** — %, batang `--data-ret`, AWB + Rp.
+  - **Tepat waktu** — %, tanda ✓/! dan batang tercapai (`--success`) / berongga dengan garis target 80% (dari config), AWB + Rp yang terlambat. Klik = daftar yang terlambat.
+  - **Belum balik** — %, batang warna umur, AWB + Rp, jumlah ungu.
+- Setiap metrik bisa diklik → daftar AWB-nya. HP/≤ 900 px: kartu bertumpuk.
+- Tanpa token baru, tanpa animasi.
+

@@ -169,6 +169,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v34 **135/135**. Cek baru: 4 kolom, tumpukan umur = jumlah AWB (urut hitam → ungu), tinggi sebanding jumlah, AWB ungu per status = daftar AWB, setiap kolom ber-Rp.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
 
+**v35 — 3.4 kartu per rute (14 Des 2026).** Masukan user: "lanjut bikin 3.4 lebih visual". 3.4 jadi dua kartu rute berdampingan, masing-masing dengan batang bertumpuk dan 3 metrik (sudah balik, tepat waktu + garis target, belum balik + ungu). Lihat `design.md` v35. *Verifikasi:*
+- E2E v35 **136/136**. Cek baru: 2 rute × 3 metrik, AWB + Rp tiap metrik = daftar AWB, sudah + belum = total rute, tepat waktu bertanda target 80%.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

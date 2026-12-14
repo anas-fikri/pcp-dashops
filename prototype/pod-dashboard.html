@@ -930,6 +930,23 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
   .stb .cp-h { grid-area: h; min-height: 0; align-items: baseline; } .stb .cp-t { grid-area: t; height: 14px; border-bottom: 0; } .stb .cp-p { grid-area: p; font-size: 15px; text-align: right; } .stb .amt { grid-area: a; }
   .st-fill { top: 0; right: auto; height: 100%; width: var(--p); flex-direction: row; }
 }
+
+/* v35: 3.4 kartu per rute */
+.sc-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sc-g .sc { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); align-items: stretch; }
+.sc-g .sc-l .go { flex-wrap: wrap; font-size: var(--t-body); } .sc-g .sc-l .go > span:first-child { font-weight: 700; font-size: 15px; }
+.sc-k { color: var(--muted); font-size: var(--t-meta); font-weight: 400; } .sc-k.t-ungu { color: var(--sev-ungu); }
+.sc-g .sc-bar { height: 18px; }
+.sc-m { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sc-m .go.sc-mt { display: grid; gap: 4px; align-content: start; min-width: 0; min-height: 24px; padding: 8px; border-radius: 6px; text-align: left; font-weight: 400; color: var(--ink); text-decoration: none; background: var(--soft); }
+.sc-m .go.sc-mt:hover { background: var(--hi); }
+.sc-ml { display: flex; gap: 6px; align-items: center; font-weight: 600; font-size: var(--t-meta); }
+.sc-mv { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; } .sc-mv b { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; } .sc-mv small { color: var(--muted); font-size: var(--t-meta); }
+.sc-mt.is-ok .sc-mv b { color: var(--success); }
+.sc-tr { height: 8px; background: var(--card); } .sc-fl { display: flex; height: 100%; } .sc-fl.agestack > span { min-width: 1px; }
+.sc-mf { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; } .sc-mf .amt { flex-wrap: wrap; }
+@media (max-width: 900px) { .sc-g { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .sc-m { gap: 6px; } .sc-m .go.sc-mt { padding: 6px; } .sc-mv b { font-size: 16px; } .sc-g .sc { padding: 10px; } }
 </style>
 
 <div class="wrap">
@@ -1245,8 +1262,8 @@ const T = {
   'cp.up': ['Move {x} up', 'Naikkan {x}'], 'cp.down': ['Move {x} down', 'Turunkan {x}'],
   'sk.title': ['From shipment to POD returned', 'Dari kiriman sampai POD balik'],
   'sk.sub': ['Read left to right · band width = AWB · % of the step before · click any part for its AWB list', 'Baca kiri → kanan · lebar pita = jumlah AWB · % dari langkah sebelumnya · klik bagian mana pun untuk daftar AWB-nya'],
-  'fl.sc': ['POD to return per route', 'POD balik per rute'],
-  'sc.ret': ['{p} returned', '{p} sudah balik'], 'sc.ot': ['{p} on time', '{p} tepat waktu'],
+  'fl.sc': ['POD to return per route', 'POD balik per rute'], 'sc.sub': ['POD to return, delivered = 100%', 'POD balik terkirim = 100%'],
+  'sc.ret': ['{p} returned', '{p} sudah balik'], 'sc.late': ['late', 'terlambat'], 'sc.ottip': ['On time = share of returned POD that came back within SLA. Click for the late ones.', 'Tepat waktu = porsi POD sudah balik yang kembali dalam SLA. Klik untuk yang terlambat.'], 'sc.ungu': ['· {n} purple', '· {n} ungu'], 'sc.ot': ['{p} on time', '{p} tepat waktu'],
   'rk.ungu': ['{n} purple', '{n} ungu'],
   'f.title': ['Filters', 'Filter'],
   'wt.title': ['On-time return per week', 'Tepat waktu per minggu'],
@@ -1906,16 +1923,21 @@ function renderFlow(cnt) {
       ${u.length ? go({ node: id, sev: 'ungu' }, `<i class="sw-i bg-ungu" aria-hidden="true"></i><span>${esc(t('st.ungu', { n: fmt(u.length) }))} <small>${rp(sumV(u))}</small></span>`, 'cp-stop st-ung', rp(sumV(u), true)) : `<span class="cp-stop is-zero">${esc(t('st.ungu0'))}</span>`}</div>`; }).join('')}</div>`;
   const panel = (no, q, from, body) => `<div class="fd-col tree"><h3 class="sub-h"><span class="no">${no}</span>${esc(t(q))}</h3><p class="fd-sub sub-d">${t('st.from')} ${fm(from)}${esc(nl(from))} · ${fmt(N(from))} AWB · ${rp(V(from))} = 100%</p>${body}</div>`;
   // 3.6 Intracity / Domestik (POD balik terkirim per rute)
+  // kartu metrik per rute: label (+ tanda target), %, batang kecil, AWB + Rp; klik = daftar AWB
+  const scMet = (sp, lbl, p, fill, st, foot, tg) => `<button type="button" class="go sc-mt${st ? ' ' + st : ''}" data-open="${spec(sp)}"${tg ? ` data-tip="${esc(t('sc.ottip'))}"` : ''}><span class="sc-ml">${st ? `<span class="vc-m" aria-hidden="true">${st === 'is-ok' ? '✓' : '!'}</span>` : ''}${esc(lbl)}</span><span class="sc-mv"><b>${p == null ? '–' : fp(p)}</b>${tg ? `<small>${esc(tg)}</small>` : ''}</span><span class="trk sc-tr" aria-hidden="true">${fill}</span><span class="sc-mf">${foot}</span></button>`;
   const sc = scope => {
     const b2 = cnt.balik.filter(r => r.scope === scope), sd = b2.filter(r => r.grp === 'S'), blr = b2.filter(r => r.grp === 'D'), otn = sd.filter(r => !r.over);
     return `<div class="sc" data-sc="${scope}">
-      <span class="sc-l">${go({ node: 'balik', scope }, `<span>${t('sc.' + scope)}</span>${amt(b2.length, sumV(b2))}`)}</span>
+      <span class="sc-l">${go({ node: 'balik', scope }, `<span>${t('sc.' + scope)}</span>${amt(b2.length, sumV(b2))}<small class="sc-k">${esc(t('sc.sub'))}</small>`)}</span>
       <span class="sc-bar">${sd.length ? `<span class="c-ret" style="flex:${sd.length} 0 0" data-open="${spec({ node: 'sudah', scope })}" data-tip="${esc(`${t('sc.' + scope)} · ${nl('sudah')}: ${fmt(sd.length)} AWB · ${rp(sumV(sd), true)}`)}"></span>` : ''}${blr.length ? `<span class="agestack" style="flex:${blr.length} 0 0">${ageSegs(blr, { node: 'belum', scope })}</span>` : ''}</span>
-      <span class="sc-v">${go({ node: 'sudah', scope }, esc(t('sc.ret', { p: fp(pct(sd.length, b2.length)) })))}<span class="sep">·</span>${go({ node: 'sudah', ot: true, scope }, esc(t('sc.ot', { p: fp(pct(otn.length, sd.length)) })))}</span></div>`;
+      <span class="sc-m">${scMet({ node: 'sudah', scope }, nl('sudah'), pct(sd.length, b2.length), `<span class="sc-fl c-ret" style="width:${pct(sd.length, b2.length)}%"></span>`, '', amt(sd.length, sumV(sd)))}${scMet({ node: 'sudah', over: true, scope }, t('kl.ot'), pct(otn.length, sd.length),
+        `<span class="sc-fl${r1(pct(otn.length, sd.length) ?? 0) >= TARGET.ot ? '' : ' bg-late'}" style="width:${pct(otn.length, sd.length) ?? 0}%${r1(pct(otn.length, sd.length) ?? 0) >= TARGET.ot ? ';background:var(--success)' : ''}"></span><span class="tick" style="left:${TARGET.ot}%"></span>`,
+        r1(pct(otn.length, sd.length) ?? 0) >= TARGET.ot ? 'is-ok' : 'is-miss', `${amt(sd.length - otn.length, sumV(sd.filter(r => r.over)))} <span class="sc-k">${esc(t('sc.late'))}</span>`, t('tg.tgt', { t: TARGET.ot }))}${scMet({ node: 'belum', scope }, nl('belum'), pct(blr.length, b2.length),
+        `<span class="sc-fl agestack" style="width:${pct(blr.length, b2.length)}%">${ageSegs(blr)}</span>`, '', `${amt(blr.length, sumV(blr))} <span class="sc-k t-ungu">${esc(t('sc.ungu', { n: fmt(blr.filter(r => r.sev === 'ungu').length) }))}</span>`)}</span></div>`;
   };
   $('#flow').innerHTML = `${steps}
     <div class="fd">${panel('3.2', 'st.q4', 'sudah', cps + `<p class="cp-leg"><i class="sw-i c-ret"></i>${esc(t('cp.leg'))}</p>`)}${panel('3.3', 'st.q5', 'belum', sts + `<p class="cp-leg"><i class="sw-i age-sw"></i>${esc(t('st.leg'))}</p>`)}</div>
-    <div class="scs"><h3 class="sub-h"><span class="no">3.4</span>${t('fl.sc')}</h3>${sc('INTRACITY')}${sc('DOMESTIK')}</div>`;
+    <div class="scs"><h3 class="sub-h"><span class="no">3.4</span>${t('fl.sc')}</h3><div class="sc-g">${sc('INTRACITY')}${sc('DOMESTIK')}</div></div>`;
 }
 
 // Diagram alir (Sankey) kiri → kanan: lebar pita = jumlah AWB; warna = fungsi (tinta induk, biru sudah balik, warna umur belum balik, abu bukan POD balik, arsir belum terkirim)
