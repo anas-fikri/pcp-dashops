@@ -76,9 +76,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v44: modal Belum Balik — statistik Kritis vs batas 15% (= KPI), tooltip Lewat SLA, kolom Kembali disembunyikan bila kosong, status + sejak kapan",
+        "reason": "v45: penyumbang modal Belum Balik diurut menurut jumlah Kritis; klik = AWB kritis",
         "conformance": "pass",
-        "e2e": "165/165 (suite v44)",
+        "e2e": "166/166 (suite v45)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -127,15 +127,16 @@
         "provisional_weeks": true,
         "lowest_rate_contributors": true,
         "critical_vs_limit_headline": true,
-        "status_since": true
+        "status_since": true,
+        "critical_contributors": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v44: modal Belum Balik — statistik Kritis vs batas 15% (= KPI), tooltip Lewat SLA, kolom Kembali disembunyikan bila kosong, status + sejak kapan",
+        "reason": "v45: penyumbang modal Belum Balik diurut menurut jumlah Kritis; klik = AWB kritis",
         "conformance": "pass",
-        "e2e": "165/165 (suite v44)",
+        "e2e": "166/166 (suite v45)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
@@ -158,9 +159,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v44: modal Belum Balik — statistik Kritis vs batas 15% (= KPI), tooltip Lewat SLA, kolom Kembali disembunyikan bila kosong, status + sejak kapan",
+        "reason": "v45: penyumbang modal Belum Balik diurut menurut jumlah Kritis; klik = AWB kritis",
         "conformance": "pass",
-        "e2e": "165/165 (suite v44)",
+        "e2e": "166/166 (suite v45)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

@@ -197,6 +197,8 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v45 — penyumbang Belum Balik menurut Kritis (14 Des 2026).** Permintaan user: "ubah penyumbang belum balik urut menurut kritis". Lihat `design.md` v45. *Verifikasi:* E2E v45 **166/166**; cek baru (judul kritis, urut turun, klik = AWB kritis dengan jumlah sama, ada catatan arti) **gagal di v44**, lulus di v45. axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
+
 **v44 — tinjauan modal Belum Balik (14 Des 2026).** Permintaan user: "lanjut review modal belum balik juga". Lihat `design.md` v44. *Verifikasi:* E2E v44 **165/165**; cek baru (Kritis = KPI, kolom Kembali tersembunyi, status + sejak, tooltip Lewat SLA) **gagal di v43**, lulus di v44. axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
 
 **v43 — selisih KPI Tepat waktu (14 Des 2026).** Permintaan user: "lanjut cek angka ▲ 4,5 poin di KPI tepat waktu". Temuan: bias pembanding (periode berjalan belum matang vs periode lalu yang tuntas). Lihat `design.md` v43. *Verifikasi:* E2E v43 **164/164**; cek baru (pembanding pada umur yang sama, angka cocok dengan tooltip, keterangan "vs periode lalu") **gagal di v42**, lulus di v43. axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.

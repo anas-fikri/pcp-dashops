@@ -434,6 +434,11 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v45 — penyumbang Belum Balik diurut menurut Kritis (14 Des 2026)
+- Di modal Belum Balik (dan rinciannya), "Penyumbang terbesar" = **Cabang utama · kritis terbanyak**, **Customer · kritis terbanyak**, **Status · kritis terbanyak**. Angka (warna `--sev-ungu`) = jumlah AWB Kritis; % = porsi Kritis dari POD belum balik di baris itu; Rp = nilai yang Kritis. Urut: jumlah Kritis turun, lalu porsi. Baris tanpa Kritis tidak tampil.
+- Klik baris = daftar AWB **Kritis** baris itu (saringan cabang/customer/status + status umur Kritis) — langsung daftar yang perlu dieskalasi.
+- Satu catatan kecil di bawah daftar menjelaskan arti angka & %. Bila saringan status umur sudah aktif, daftar kembali ke urutan jumlah biasa.
+
 ## v44 — tinjauan modal "Belum Balik" (14 Des 2026)
 - **Angka Kritis di modal**: statistik ke-4 (Intracity · Domestik) diganti **Kritis 31,7%** (warna `--sev-ungu`) + "186 AWB · Rp 10 jt dari 587 belum balik" + tanda ! "16,7 poin di atas batas 15%" / ✓. Sama dengan angka di kotak KPI Belum Balik — dulu modal tidak menyebut batasnya sama sekali. Berlaku untuk Belum Balik dan rinciannya (Masih di Pelanggan, PODC, Redoc, Upload); penyebut tanpa saringan status umur.
 - **"Lewat SLA: 247"** diberi tooltip: = Kritis + Jatuh tempo, kecuali AWB yang tepat di hari SLA (data contoh 29) — sebelumnya pembaca bingung kenapa 247 ≠ 90 + 186.
