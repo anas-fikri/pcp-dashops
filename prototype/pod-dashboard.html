@@ -844,8 +844,32 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: var(--t-body); }
 .verdict > b { margin-right: 0; }
 .verdict .sep { display: none; }
-.verdict .go { position: relative; display: inline-block; min-height: 24px; padding: 2px 0 2px 13px; box-sizing: border-box; }
-.verdict .go::before { content: ""; position: absolute; left: 0; top: calc(2px + .55em); width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.verdict { display: block; padding: 12px 14px 14px; }
+.vc-top { margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; } .vc-top span { color: var(--muted); }
+.vc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.verdict .go.vc { min-width: 0; overflow-wrap: anywhere; display: grid; gap: 6px; align-content: start; text-align: left; min-height: 24px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 400; text-decoration: none; cursor: pointer; }
+.verdict .go.vc.is-miss { border-color: var(--ink); }
+.verdict .go.vc:hover { background: var(--soft); }
+.vc-h { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.vc-m { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 12px; font-weight: 800; line-height: 1; }
+.is-miss .vc-m { border: 1.5px solid var(--ink); color: var(--ink); box-sizing: border-box; }
+.is-ok .vc-m { background: var(--success); color: var(--card); }
+.vc-v { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; } .vc-v b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.vc-v small, .vc-g { font-size: var(--t-meta); color: var(--muted); } .vc-g b { color: var(--ink); font-weight: 600; }
+.is-ok .vc-v b { color: var(--success); } .vc.t-ungu .vc-v b { color: var(--sev-ungu); } .vc.t-ungu.is-ok .vc-v b { color: var(--success); }
+.vc-bar { padding: 3px 0; }
+.tg-st { justify-self: start; display: inline-flex; gap: 5px; align-items: center; padding: 1px 9px; border-radius: 999px; font-size: var(--t-meta); font-weight: 600; }
+.vc-g .nw { white-space: nowrap; }
+.tg-st.is-ok { border: 1.5px solid var(--success); color: var(--success); }
+.tg-st.is-miss { border: 1.5px solid var(--ink); color: var(--ink); }
+.tg-st.is-run { background: var(--soft); color: var(--muted); font-weight: 400; }
+.tg-trk { height: 14px; } .tg-trk .tick { top: -4px; bottom: -4px; }
+.tg-trk .agestack > span { cursor: pointer; }
+.tg-c { display: grid; gap: 2px; }
+.tg-r { display: flex; gap: 6px; align-items: center; min-height: 24px; } .tg-r .go { min-height: 24px; text-align: left; } .tg-r small { white-space: nowrap; }
+.tg-r .sw-i { flex: none; width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+@media (max-width: 900px) { .vc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .vc-grid { gap: 8px; } .verdict .go.vc { padding: 8px 10px; gap: 4px; } .vc-v b { font-size: 18px; } .vc-h { align-items: flex-start; } .vc-g .nw { white-space: normal; } }
 /* kaki bagian: legenda & catatan — garis putus di atas, kecil, muted, grup utuh */
 .legend { margin-top: 18px; padding-top: 10px; border-top: 1px dashed var(--line); gap: 6px 26px; font-size: var(--t-foot); color: var(--muted); }
 .legend .lg-gap { display: none; }
@@ -917,7 +941,7 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 
   <section class="sec slide" id="s-now" aria-labelledby="now-title">
     <div class="sec-h"><h2 id="now-title"><span class="no">2</span><span class="term" data-t="now.title" data-tt="now.tip"></span></h2><span class="sec-m" id="now-meta"></span><button type="button" class="xbtn" data-xport="now" data-tt="xp.tip"><span data-t="xp"></span></button></div>
-    <p class="verdict" id="status" aria-live="polite"></p>
+    <div class="verdict" id="status" aria-live="polite"></div>
     <div class="kpis" id="kpis"></div>
     <div class="tgts" id="targets"></div>
     <div class="legend" id="legend"></div>
@@ -1156,6 +1180,14 @@ const T = {
   'ru.tg': ['Monthly return target', 'Target pengembalian bulanan'], 'ru.tg.d': ['POD to return that are already delivered, grouped by POS month. Last month’s shipments: at least {t}% back (configurable). Shipments 2 or more months old: 100% back. POD to return not delivered yet are shown separately, outside the target.', 'POD balik yang sudah terkirim, dikelompokkan per bulan POS. Kiriman bulan lalu: minimal {t}% sudah balik (bisa diatur). Kiriman 2 bulan lalu atau lebih lama: 100% sudah balik. POD balik yang belum terkirim ditampilkan terpisah, di luar target.'],
   'v.crit': ['{n} POD purple ({p}, limit {m}%)', '{n} POD ungu ({p}, batas {m}%)'],
   'v.hold': ['{v} not returned', '{v} belum balik'],
+  'vc.sum': ['{n} of {m} targets met', '{n} dari {m} target tercapai'], 'vc.short': ['{d} pts short', 'kurang {d} poin'], 'vc.over': ['{d} pts over the limit', 'lebih {d} poin dari batas'],
+  'vc.max': ['limit ≤ {m}%', 'batas ≤ {m}%'], 'vc.left': ['{n} AWB not back', '{n} AWB belum balik'], 'vc.late': ['{n} AWB late', '{n} AWB terlambat'], 'vc.n': ['{n} AWB', '{n} AWB'],
+  'vc.m2': ['Shipments 2+ months old (M+2)', 'Kiriman ≥ 2 bulan lalu (M+2)'], 'vc.m1': ['{m} shipments returned (M+1)', 'Kiriman {m} sudah balik (M+1)'], 'vc.ungu': ['Purple POD (oldest)', 'POD ungu (paling lama)'],
+  'vc.m2.tip': ['Every POD from 2+ months ago must be back. Click for the AWBs still out.', 'Semua POD kiriman ≥ 2 bulan lalu wajib balik. Klik untuk AWB yang belum.'],
+  'vc.m1.tip': ['Share of last month’s POD already returned vs the target. Click for the AWBs still out.', 'Porsi POD kiriman bulan lalu yang sudah balik dibanding target. Klik untuk AWB yang belum.'],
+  'vc.ot.tip': ['Returned within SLA vs the target. Click for the late ones.', 'Balik dalam SLA dibanding target. Klik untuk yang terlambat.'],
+  'vc.ungu.tip': ['Share of not-returned POD in the oldest (purple) age vs the limit. Click for the list.', 'Porsi POD belum balik di umur paling lama (ungu) dibanding batas. Klik untuk daftarnya.'],
+  'tg.run': ['month still running', 'bulan berjalan'], 'tg.met': ['met', 'tercapai'], 'tg.backn': ['{n} AWB returned', '{n} AWB sudah balik'],
   'kx.kirim': ['{p} of {n} shipments · {x} not delivered yet', '{p} dari {n} kiriman · {x} belum terkirim'],
   'kx.crit': ['{n} purple ({p}) · limit {m}%', '{n} ungu ({p}) · batas {m}%'],
   'lg.k': ['Colour', 'Warna'], 'lg.when': ['Back in', 'Balik di'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['below · late', 'di bawah · terlambat'],
@@ -1667,18 +1699,33 @@ function renderNow() {
   const okOt = r1(ot ?? 0) >= TARGET.ot, okCrit = r1(crit ?? 0) < TARGET.purpleMax, T1 = cohStats('m1'), T2 = cohStats('m2');
   const allOk = okOt && okCrit && T1.met && T2.met;
   $('#status').className = 'verdict ' + (allOk ? 'ok' : 'act');
-  $('#status').innerHTML = `<b>${t(allOk ? 'v.ok' : 'v.act')}</b> ` + [
-    T2.out.length ? go({ node: 'belum', coh: 'm2' }, esc(t('v.m2', { n: fmt(T2.out.length), v: rp(sumV(T2.out)) }))) : '',
-    T1.met ? '' : go({ node: 'belum', coh: 'm1' }, esc(t('v.m1', { m: monTxt('m1', {}), p: fp(T1.p), t: TARGET.m1 }))),
-    go({ node: 'sudah', ot: true }, esc(t('v.ot', { p: fp(ot), t: TARGET.ot })), okOt ? 't-ok' : ''),
-    go({ node: 'belum', sev: 'ungu' }, esc(t('v.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax })), 't-ungu'),
-    go({ node: 'belum' }, esc(t('v.hold', { v: rp(c.vBelum) }))),
-  ].filter(Boolean).join('<span class="sep">·</span>');
+  const track = (w, col, tick) => `<span class="trk"><span class="fill${col === 'hollow' ? ' bg-late' : ''}" style="width:${Math.max(0, Math.min(100, w || 0))}%${col === 'hollow' ? '' : `;background:${col}`}"></span>${tick != null ? `<span class="tick" style="left:${tick}%"></span>` : ''}</span>`;
+  // kartu target: tanda (✓ tercapai / ! belum), angka vs target, batang dgn garis target, AWB + Rp yang perlu ditindak (klik = daftar)
+  const lateRows = F.filter(testOf({ node: 'sudah', over: true })), unguRows = F.filter(testOf({ node: 'belum', sev: 'ungu' }));
+  const gapPt = (v, tg) => fp(Math.abs(r1(v ?? 0) - tg)).replace('%', '');
+  const vcard = o => `<button type="button" class="go vc ${o.ok ? 'is-ok' : 'is-miss'}${o.cls ? ' ' + o.cls : ''}" data-k="${o.k}" data-n="${o.n}" data-open="${spec(o.sp)}" data-tip="${esc(o.tip)}">
+    <span class="vc-h"><span class="vc-m" aria-hidden="true">${o.ok ? '✓' : '!'}</span><span class="vc-l">${esc(o.lbl)}</span></span>
+    <span class="vc-v"><b>${o.big}</b><small>${esc(o.tgt)}</small></span>
+    <span class="vc-bar">${o.bar}</span>
+    <span class="vc-g">${o.gap}</span></button>`;
+  const amtTxt = (rows, key) => `<span class="nw"><b>${esc(t(key, { n: fmt(rows.length) }))}</b> ${rp(sumV(rows))}</span>`;
+  const cards = [
+    { k: 'm2', ok: T2.met, n: T2.out.length, sp: { node: 'belum', coh: 'm2' }, lbl: t('vc.m2'), big: T2.p == null ? '–' : fp(T2.p), tgt: t('tg.t100'),
+      bar: track(T2.p, T2.met ? 'var(--success)' : 'hollow', TARGET.m2), gap: T2.out.length ? amtTxt(T2.out, 'vc.left') : esc(t('tg.done')), tip: t('vc.m2.tip') },
+    { k: 'm1', ok: T1.met, n: T1.out.length, sp: { node: 'belum', coh: 'm1' }, lbl: t('vc.m1', { m: monTxt('m1', {}) }), big: T1.p == null ? '–' : fp(T1.p), tgt: t('tg.tgt', { t: TARGET.m1 }),
+      bar: track(T1.p, T1.met ? 'var(--success)' : 'hollow', TARGET.m1), gap: `${T1.met ? '' : `${esc(t('vc.short', { d: gapPt(T1.p, TARGET.m1) }))} · `}${T1.out.length ? amtTxt(T1.out, 'vc.left') : esc(t('tg.done'))}`, tip: t('vc.m1.tip') },
+    { k: 'ot', ok: okOt, n: lateRows.length, sp: { node: 'sudah', over: true }, lbl: t('kl.ot'), big: fp(ot), tgt: t('tg.tgt', { t: TARGET.ot }),
+      bar: track(ot, okOt ? 'var(--success)' : 'hollow', TARGET.ot), gap: `${okOt ? '' : `${esc(t('vc.short', { d: gapPt(ot, TARGET.ot) }))} · `}${amtTxt(lateRows, 'vc.late')}`, tip: t('vc.ot.tip') },
+    { k: 'ungu', ok: okCrit, n: unguRows.length, cls: 't-ungu', sp: { node: 'belum', sev: 'ungu' }, lbl: t('vc.ungu'), big: fp(crit), tgt: t('vc.max', { m: TARGET.purpleMax }),
+      bar: track(crit, 'var(--sev-ungu)', TARGET.purpleMax), gap: `${okCrit ? '' : `${esc(t('vc.over', { d: gapPt(crit, TARGET.purpleMax) }))} · `}${amtTxt(unguRows, 'vc.n')}`, tip: t('vc.ungu.tip') },
+  ];
+  const miss = cards.filter(x => !x.ok);
+  $('#status').innerHTML = `<p class="vc-top"><b>${t(allOk ? 'v.ok' : 'v.act')}</b> <span>${esc(t('vc.sum', { n: cards.length - miss.length, m: cards.length }))}</span></p>`
+    + `<div class="vc-grid">${miss.concat(cards.filter(x => x.ok)).map(vcard).join('')}</div>`;
   const tile = o => `<button type="button" class="kpi" data-k="${o.k}" data-n="${o.n}" data-open="${spec(o.sp)}">
     <span class="k-l" data-tip="${esc(o.tip)}">${o.code ? fm(o.code) : ''}${esc(o.lbl)}</span>
     <span class="k-v">${o.big}<small class="kv" data-tip="${esc(t('v.tip') + ' ' + rp(o.v, true))}">${rp(o.v)}</small></span>
     <span class="k-bar">${o.bar}</span><span class="k-c">${o.ctx}</span></button>`;
-  const track = (w, col, tick) => `<span class="trk"><span class="fill${col === 'hollow' ? ' bg-late' : ''}" style="width:${Math.max(0, Math.min(100, w || 0))}%${col === 'hollow' ? '' : `;background:${col}`}"></span>${tick != null ? `<span class="tick" style="left:${tick}%"></span>` : ''}</span>`;
   $('#kpis').innerHTML = [
     tile({ k: 'kirim', code: 'kirim', n: c.kirim, sp: { node: 'kirim' }, lbl: nl('kirim'), tip: L(NODE.kirim.def), big: `<b>${fmt(c.kirim)}</b>`, v: c.vKirim,
       bar: `<span class="trk stack"><span class="c-ret" style="flex:${c.sudah} 0 0"></span><span class="agestack" style="flex:${c.belum} 0 0">${ageSegs(c.belumRows)}</span><span class="c-none" style="flex:${c.kirim - c.balik} 0 0"></span><span class="c-nd" style="flex:${c.nd} 0 0"></span></span>`,
@@ -1691,11 +1738,19 @@ function renderNow() {
       bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>` }),
   ].join('');
   // target bertingkat per bulan kirim: 1 bulan lalu >= TARGET.m1 %, >= 2 bulan lalu wajib 100%
-  const tg = (k, S2) => `<div class="tg" data-k="${k}" data-n="${S2.out.length}" data-v="${sumV(S2.out)}" data-all="${S2.rows.length}">
+  const tg = (k, S2) => {
+    const tgt = TARGET[k], gap = k === 'm0' || S2.p == null ? null : r1(S2.p) - tgt;
+    const tgTxt = k === 'm0' ? t('tg.t0') : k === 'm2' ? t('tg.t100') : t('tg.tgt', { t: TARGET.m1 });
+    const badge = k === 'm0' || !S2.rows.length ? `<span class="tg-st is-run">${esc(tgTxt)}</span>` : S2.met
+      ? `<span class="tg-st is-ok"><span aria-hidden="true">✓</span> ${esc(tgTxt)} · ${esc(t('tg.met'))}</span>`
+      : `<span class="tg-st is-miss"><span aria-hidden="true">!</span> ${esc(tgTxt)} · ${esc(t('vc.short', { d: fp(Math.abs(gap)).replace('%', '') }))}</span>`;
+    const bar = `<span class="trk stack tg-trk" role="img" aria-label="${esc(`${t('tg.back')} ${S2.p == null ? '–' : fp(S2.p)}${k === 'm0' ? '' : ' · target ' + tgt + '%'}`)}"><span class="c-ret" style="flex:${S2.back.length} 0 0" data-tip="${esc(`${t('tg.back')}: ${fmt(S2.back.length)} AWB · ${rp(sumV(S2.back), true)}`)}"></span><span class="agestack" style="flex:${S2.out.length} 0 0">${ageSegs(S2.out, { node: 'belum', coh: k })}</span>${k === 'm0' ? '' : `<span class="tick" style="left:${tgt}%" data-tip="${esc('target ' + tgt + '%')}"></span>`}</span>`;
+    return `<div class="tg" data-k="${k}" data-n="${S2.out.length}" data-v="${sumV(S2.out)}" data-all="${S2.rows.length}">
     <span class="tg-l">${esc(cohLabel(k))}</span>
-    <span class="tg-v"><b class="${k !== 'm0' && S2.met && S2.rows.length ? 't-ok' : ''}">${S2.p == null ? '–' : fp(S2.p)}</b> <span>${t('tg.back')} · ${k === 'm0' ? t('tg.t0') : k === 'm2' ? t('tg.t100') : t('tg.tgt', { t: TARGET.m1 })}</span></span>
-    <span class="k-bar">${k === 'm0' ? track(S2.p, 'var(--data-ret)') : track(S2.p, S2.met ? 'var(--success)' : 'hollow', TARGET[k])}</span>
-    <span class="tg-c">${S2.out.length ? `${go({ node: 'belum', coh: k }, `<b>${esc(t('tg.left', { n: fmt(S2.out.length) }))}</b> <small>${rp(sumV(S2.out))}</small>`, 'tg-left', rp(sumV(S2.out), true))}` : `<span class="t-ok">${esc(t(S2.rows.length ? 'tg.done' : 'tg.none'))}</span>`}${S2.nd.length ? `<br>${go({ node: 'ND', coh: k, rq: 1 }, esc(t(k === 'm0' ? 'tg.nd0' : 'tg.nd', { n: fmt(S2.nd.length) })), 'tg-nd', `${t('tg.nd', { n: fmt(S2.nd.length) })} · ${rp(sumV(S2.nd), true)}`)}` : ''}</span></div>`;
+    <span class="tg-v"><b class="${k !== 'm0' && S2.met && S2.rows.length ? 't-ok' : ''}">${S2.p == null ? '–' : fp(S2.p)}</b> <span>${t('tg.back')}</span></span>${badge}
+    <span class="k-bar">${bar}</span>
+    <span class="tg-c"><span class="tg-r"><i class="sw-i c-ret"></i><b>${esc(t('tg.backn', { n: fmt(S2.back.length) }))}</b> <small>${rp(sumV(S2.back))}</small></span>${S2.out.length ? `<span class="tg-r"><i class="sw-i age-sw"></i>${go({ node: 'belum', coh: k }, `<b>${esc(t('tg.left', { n: fmt(S2.out.length) }))}</b> <small>${rp(sumV(S2.out))}</small>`, 'tg-left', rp(sumV(S2.out), true))}</span>` : `<span class="tg-r t-ok">${esc(t(S2.rows.length ? 'tg.done' : 'tg.none'))}</span>`}${S2.nd.length ? `<span class="tg-r"><i class="sw-i c-nd"></i>${go({ node: 'ND', coh: k, rq: 1 }, `${esc(t(k === 'm0' ? 'tg.nd0' : 'tg.nd', { n: fmt(S2.nd.length) }))} <small>${rp(sumV(S2.nd))}</small>`, 'tg-nd', `${t('tg.nd', { n: fmt(S2.nd.length) })} · ${rp(sumV(S2.nd), true)}`)}</span>` : ''}</span></div>`;
+  };
   $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k sub-h"><span class="no">2.1</span>${t('tg.title')}</span><span class="sub-d">${t('tg.sub')} · ${t('m.key')}</span></div>${tg('m0', cohStats('m0'))}${tg('m1', T1)}${tg('m2', T2)}`;
 }
 

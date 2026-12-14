@@ -363,3 +363,11 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - HP (≤ 700 px): diagram 5 kolom tidak muat, jadi diganti langkah bertumpuk (tanpa nomor) dengan angka yang sama; tanpa geser samping.
 - **Animasi tidak ditambahkan.** Sistem desain melarang ornamen/animasi (e2e "Tanpa ornamen") dan user meminta tampilan yang tidak terlihat buatan AI; komponen animasi AnimatedWebs juga tidak bisa dihubungi dari sesi ini. Bila tetap diinginkan, perlu amandemen sistem desain lebih dulu.
 
+## v32 — "Perlu tindakan" dan 2.1 dibuat visual (14 Des 2026)
+- **Perlu tindakan** (`#status`) bukan lagi satu baris kalimat, tetapi **4 kartu target**: M+2 (wajib 100%), M+1 (target bisa diatur), Tepat waktu (target 80%), POD ungu (batas 15%). Tiap kartu: tanda status, angka besar, target, batang dengan garis target, lalu selisih ("kurang/lebih x poin") dan AWB + Rp yang perlu ditindak. Klik kartu → daftar AWB-nya (tepat waktu → yang terlambat).
+- Judul kotak meringkas: "Perlu tindakan: n dari 4 target tercapai". Kartu yang belum tercapai selalu di depan.
+- Status tanpa warna baru: **belum tercapai = tanda "!" dalam lingkaran bergaris tinta + bingkai kartu tinta** (konvensi *hollow*); **tercapai = tanda ✓ di lingkaran `--success`**, angka hijau. Batang POD ungu tetap `--sev-ungu` (warna fungsi umur ungu).
+- **2.1** per bulan kirim: label status (✓ tercapai / ! kurang x poin / belum ada target), batang bertumpuk = **sudah balik (`--data-ret`) + sisa belum balik per warna umur**, garis target 90%/100% (M+0 tanpa garis). Di bawahnya rincian bersimbol warna: AWB sudah balik + Rp, sisa AWB + Rp, POD balik belum terkirim + Rp (arsir). Setiap potongan umur di batang bisa diklik → daftar AWB.
+- HP: kartu 2 kolom; teks membungkus tanpa geser samping.
+- Tidak ada animasi; tidak ada token baru.
+

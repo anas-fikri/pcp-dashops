@@ -157,6 +157,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768.
 - Eskalasi: animasi (permintaan komponen AnimatedWebs) tidak diterapkan karena bertentangan dengan aturan "tanpa ornamen/animasi" di design.md; dicatat, menunggu keputusan user.
 
+**v32 — Perlu tindakan & 2.1 visual (14 Des 2026).** Masukan user: "lanjut bikin 2.1 dan perlu tindakan lebih visual". Re-verifikasi SCR-DSH-001: kalimat kesimpulan diganti 4 kartu target (tanda status, angka vs target, batang + garis target, AWB + Rp); 2.1 memakai batang bertumpuk sudah balik + sisa per umur dengan garis target dan label status. Lihat `design.md` v32. *Verifikasi:*
+- E2E v32 **134/134**. Cek baru: 4 kartu dengan tanda sesuai status, garis target = config (90/80/15/100), angka kartu = daftar AWB; batang 2.1 menjumlah ke penyebut, potongan umur = daftar AWB, setiap AWB ber-Rp.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

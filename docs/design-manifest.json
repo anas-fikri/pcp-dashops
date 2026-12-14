@@ -53,15 +53,17 @@
         "tier_shows_branch_codes": true,
         "map_island_zoom": true,
         "flow_sankey": true,
-        "flow_mobile_stacked": true
+        "flow_mobile_stacked": true,
+        "verdict_target_cards": true,
+        "cohort_stacked_bar": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v31: Alur POD 3.1–3.3 diganti satu diagram alir (Sankey) kiri → kanan; HP memakai langkah bertumpuk",
+        "reason": "v32: \"Perlu tindakan\" jadi 4 kartu target visual; 2.1 batang bertumpuk sudah balik + sisa per umur dengan garis target",
         "conformance": "pass",
-        "e2e": "130/130 (suite v31)",
+        "e2e": "134/134 (suite v32)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [

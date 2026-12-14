@@ -122,7 +122,7 @@ Catatan: aplikasi Laravel saat ini masih memakai SLA per scope (5/10 hari kalend
   2. **Kiriman 2 bulan lalu dan sebelumnya**: wajib 100% sudah balik.
 - Bulan berjalan belum diberi target.
 - **Sisa** (belum balik) selalu dipecah: **belum terkirim** (Not Yet Delivered) + **terkirim, POD belum balik** (Delivered). Setiap angka membuka daftar AWB-nya.
-- Tampil di bagian Kondisi di bawah 4 angka utama. Bila target tidak tercapai, kalimat "Perlu tindakan" menyebutnya lebih dulu. Warna: tercapai = hijau, di bawah = batang berongga.
+- Tampil di bagian Kondisi di bawah 4 angka utama. Kotak "Perlu tindakan" di atas 4 angka utama menampilkan 4 kartu target (M+2, M+1, tepat waktu, POD ungu); yang belum tercapai di depan, masing-masing dengan selisih poin dan AWB + Rp yang perlu ditindak (klik = daftar AWB). Warna: tercapai = hijau, di bawah = batang berongga.
 - **[ASUMSI]** kohort memakai `pos_date` agar kiriman yang belum terkirim ikut dihitung. Alternatif: `delivered_at` (yang belum terkirim tidak masuk target). Diatur di `targets.cohort_date`.
 
 ## 5. Alur layar (summary → detail)
