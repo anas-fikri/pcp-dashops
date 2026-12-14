@@ -1267,7 +1267,7 @@ const T = {
   'c.count': ['Count', 'Jumlah'], 'c.parent': ['% of parent', '% induk'], 
   'c.colour': ['Age status', 'Status umur'], 
   'sev.title': ['Age Status of POD Not Returned', 'Status Umur POD Belum Balik'],
-  'p.avg': ['Avg WD', 'Rata² HK'], 
+  'p.avg': ['Avg time to return (WD)', 'Rata-rata lama kembali (HK)'], 'xl.base': ['% of', '% dari'], 'xl.stats': ['Numbers in this list', 'Angka di daftar ini'], 
   'p.ot': ['On time', 'Tepat waktu'], 
   'p.past': ['Past SLA', 'Lewat SLA'], 
   'g.sla': ['Customer SLA {n} WD', 'Customer SLA {n} HK'], 
@@ -2626,7 +2626,7 @@ function rowOut(r) {
   return { [t('col.awb')]: r.awb, [t('f.cust')]: CUST[r.cust].name, 'SLA': r.req ? r.sla : '', [t('col.origin')]: BR[r.org].name, [t('col.dest')]: brLabel(r.dst), [t('xl.main')]: brLabel(r.br), [t('col.reg')]: r.reg, [t('col.prov')]: r.prov === '?' ? '' : r.prov, 'Office_Type': r.otype,
     [t('f.type')]: t('ty.' + r.btype), [t('f.level')]: t('lv.' + r.lv), [t('f.scope')]: t('sc.' + r.scope),
     [t('c.status')]: r.dlv == null ? nl('ND') : r.st ? L(STATUS[r.st].label) : nl('tidak'), [t('xl.back')]: r.grp === 'S' ? nl('r' + r.rk) : '', [t('col.pos')]: dDate(r.pos), [t('col.ship')]: dDate(r.ship), [t('col.dlv')]: r.dlv != null ? dDate(r.dlv) : '', [t('col.ret')]: r.ret != null ? dDate(r.ret) : '',
-    [t('col.age')]: r.age ?? '', [t('c.colour')]: r.sev ? L(SEVK[r.sev].label) : '', [t('c.val')]: r.val, 'kg': r.kg, [t('p.past')]: r.over ? '!' : '', ...Object.fromEntries(CHECKPOINTS.map(c => [c.code, r.cp && r.cp[c.code] != null ? dDate(r.cp[c.code]) : ''])), STPOD: r.stpod || '', [t('xl.podp')]: r.podp || '', Note: r.note != null ? L(REDOC_REASON[r.note]) : '' };
+    [t('col.age')]: r.age ?? '', [t('f.basis')]: r.age == null ? '' : r.grp === 'N' ? t('basis.pos') : t('basis.' + S.basis), [t('c.colour')]: r.sev ? L(SEVK[r.sev].label) : '', [t('c.val')]: r.val, 'kg': r.kg, [t('p.past')]: r.over ? '!' : '', ...Object.fromEntries(CHECKPOINTS.map(c => [c.code, r.cp && r.cp[c.code] != null ? dDate(r.cp[c.code]) : ''])), STPOD: r.stpod || '', [t('xl.podp')]: r.podp || '', Note: r.note != null ? L(REDOC_REASON[r.note]) : '' };
 }
 function filterLines() {
   const [a, b] = range();
@@ -2673,6 +2673,16 @@ function whenAoa() {
       return [`${Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, '0')}`, n, ...p, rr.filter(r => r.grp === 'D').length, r1(pct(p[0] + p[1], n)), r1(pct(p[0] + p[1] + p[2], n))]; }), [], [t('m.key')]];
 }
 const byAge = rows => rows.slice().sort((a, b) => (b.age ?? -1) - (a.age ?? -1));
+// angka utama sama persis dengan pohon alur & KPI; kolom "% dari" menyebut penyebutnya. rpMid: kolom Rp sebelum % (sheet Overview)
+function kpiAoa(c, rpMid) {
+  const tid = c.kirim - c.balik, vTid = c.vKirim - c.vBalik, base = id => (id ? nl(id) : '');
+  const row = (lbl, n, v, p, b) => (rpMid ? [lbl, n, v, p, base(b)] : [lbl, n, p, v, base(b)]);
+  return [row(t('tot.title'), c.all, c.vAll, 100, ''), row(nl('kirim'), c.kirim, c.vKirim, r1(pct(c.kirim, c.all)), 'all'), row(nl('ND'), c.nd, c.vAll - c.vKirim, r1(pct(c.nd, c.all)), 'all'),
+    row(nl('tidak'), tid, vTid, r1(pct(tid, c.kirim)), 'kirim'), row(t('k1'), c.balik, c.vBalik, r1(pct(c.balik, c.kirim)), 'kirim'),
+    row(t('k2'), c.sudah, c.vSudah, r1(pct(c.sudah, c.balik)), 'balik'), row(t('k3'), c.belum, c.vBelum, r1(pct(c.belum, c.balik)), 'balik'),
+    row(t('k4'), c.overD, c.vOverD, r1(pct(c.overD, c.belum)), 'belum'), row(t('bl.crit'), c.ungu, c.vUngu, r1(pct(c.ungu, c.belum)), 'belum'),
+    row(t('k5'), c.ontime, c.vOntime, r1(pct(c.ontime, c.sudah)), 'sudah'), [t('p.avg'), c.avgLead == null ? '' : r1(c.avgLead)]];
+}
 function exportAll() {
   if (typeof XLSX === 'undefined') return toast(t('t.lib'));
   const wb = XLSX.utils.book_new(), c = core(F), sc = sevCounts(c.belumRows);
@@ -2680,10 +2690,7 @@ function exportAll() {
     return ['  '.repeat(n.d) + nl(n.id), L(n.short), rows.length, pr == null ? '' : r1(pct(rows.length, pr)), I, rows.length - I]; });
   XLSX.utils.book_append_sheet(wb, sheet([...filterLines(), ...perfMatrix()]), 'Performance POD');
   XLSX.utils.book_append_sheet(wb, sheet([...filterLines(),
-    ['', t('c.count'), '%', t('c.val')],
-    [t('tot.title'), c.all, 100, c.vAll], [nl('tidak'), c.all - c.balik, r1(pct(c.all - c.balik, c.all)), c.vAll - c.vBalik],
-    [t('k1'), c.balik, r1(pct(c.balik, c.all)), c.vBalik], [t('k2'), c.sudah, r1(pct(c.sudah, c.balik)), c.vSudah], [t('k3'), c.belum, r1(pct(c.belum, c.balik)), c.vBelum],
-    [t('k4'), c.overD, r1(pct(c.overD, c.dlv)), c.vOverD], [t('k5'), c.ontime, r1(pct(c.ontime, c.sudah)), c.vOntime], [t('p.avg'), Math.round(c.avgLead || 0)], [],
+    ['', t('c.count'), '%', t('c.val'), t('xl.base')], ...kpiAoa(c, false), [],
     [t('sev.title'), t('c.count'), '%'], ...SEV.map(s => [`${L(s.label)} – ${L(s.short)} (${sevRanges(s)})`, sc[s.k], r1(pct(sc[s.k], c.belum))]), [],
     [t('tree.title'), '', t('c.count'), t('c.parent'), t('sc.INTRACITY'), t('sc.DOMESTIK')], ...tree]), 'Summary');
   const aoa = [[t('c.status'), ...BUCKETS.map(b => `${b.label} ${U()}`), t('total')]];
@@ -2694,7 +2701,7 @@ function exportAll() {
   XLSX.utils.book_append_sheet(wb, sheet(aov), 'Aging (Rp)');
   XLSX.utils.book_append_sheet(wb, sheet(breakdownAoa('br')), 'Branch');
   XLSX.utils.book_append_sheet(wb, sheet(breakdownAoa('cust')), 'Customer');
-  XLSX.utils.book_append_sheet(wb, detailSheet(F.filter(r => r.req).sort((a, b) => b.age - a.age)), 'AWB');
+  XLSX.utils.book_append_sheet(wb, detailSheet(byAge(F)), 'AWB');
   saveWorkbook(wb, `pod-performance_${ymd(TODAY)}.xlsx`);
 }
 function exportGroup(key) {
@@ -2702,12 +2709,9 @@ function exportGroup(key) {
   const wb = XLSX.utils.book_new(), c = core(F), H = filterLines();
   const add = (aoa, name) => XLSX.utils.book_append_sheet(wb, sheet([...H, ...aoa]), name);
   if (key === 'now') {
-    const no = c.all - c.balik;
-    add([[t('now.title'), t('c.count'), t('c.val'), '%'],
-      [t('tot.title'), c.all, c.vAll, 100], [nl('balik'), c.balik, c.vBalik, r1(pct(c.balik, c.all))], [nl('tidak'), no, c.vAll - c.vBalik, r1(pct(no, c.all))], [],
-      [t('k2'), c.sudah, c.vSudah, r1(pct(c.sudah, c.balik))], [t('k3'), c.belum, c.vBelum, r1(pct(c.belum, c.balik))], [t('k4'), c.overD, c.vOverD, r1(pct(c.overD, c.dlv))],
-      [t('k5'), c.ontime, c.vOntime, r1(pct(c.ontime, c.sudah))], [t('bl.crit'), c.ungu, c.vUngu, r1(pct(c.ungu, c.belum))], [t('p.avg'), Math.round(c.avgLead || 0)], [],
-      [t('tg.title'), t('c.count'), t('c.val'), '%', 'Target %'],
+    add([[t('now.title'), t('c.count'), t('c.val'), '%', t('xl.base')],
+      ...kpiAoa(c, true), [],
+      [t('tg.title'), t('c.count'), t('c.val'), '%', 'Target %'], [t('tg.sub')],
       ...['m0', 'm1', 'm2'].flatMap(k => { const q = cohStats(k); return [[cohLabel(k), q.rows.length, sumV(q.rows), q.p == null ? '' : r1(q.p), TARGET[k] ?? ''],
         ['  ' + nl('belum'), q.out.length, sumV(q.out)], ['  ' + t('xl.ndOut'), q.nd.length, sumV(q.nd)]]; }), [],
       [t('fo.title'), t('c.count'), t('c.val'), '%'],
@@ -2736,14 +2740,15 @@ function exportGroup(key) {
     }
   }
   // setiap ringkasan selalu membawa detail AWB-nya
-  const det = key === 'flow' ? F : key === 'now' ? F.filter(r => r.req) : F.filter(NODE.belum.t);
+  const det = key === 'flow' || key === 'now' ? F : F.filter(NODE.belum.t);
   XLSX.utils.book_append_sheet(wb, detailSheet(byAge(det)), 'Detail AWB');
   saveWorkbook(wb, `pod-${key}_${ymd(TODAY)}.xlsx`);
 }
 function exportModal() {
   if (typeof XLSX === 'undefined') return toast(t('t.lib'));
   const wb = XLSX.utils.book_new(), sp = M.sp, rows = pool(sp), node = NODE[sp.node];
-  XLSX.utils.book_append_sheet(wb, sheet([...filterLines(), [pathOf(node.id).map(nl).join(' › ')], ...specLabel(sp).map(([, v]) => ['', v]), [t('m.count'), rows.length], [t('m.val'), sumV(rows)]]), 'Summary');
+  XLSX.utils.book_append_sheet(wb, sheet([...filterLines(), [pathOf(node.id).map(nl).join(' › ')], ...specLabel(sp).map(([, v]) => ['', v]), [t('m.count'), rows.length], [t('m.val'), sumV(rows)], [], [t('xl.stats')],
+    ...[...document.querySelectorAll('#dialog .mstat')].map(m => [m.querySelector('.lbl').textContent.trim(), m.querySelector('.val').textContent.replace(/\s+/g, ' ').trim(), [...m.querySelector('.hint').childNodes].map(n => n.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' ')])]), 'Summary');
   XLSX.utils.book_append_sheet(wb, detailSheet(rows.slice().sort((a, b) => (b.age ?? -1) - (a.age ?? -1))), 'AWB');
   saveWorkbook(wb, `pod_${(sp.podp || sp.stpod || node.id).toLowerCase()}_${ymd(TODAY)}.xlsx`);
 }

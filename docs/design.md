@@ -434,6 +434,14 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v51 — tinjauan ekspor Excel (14 Des 2026)
+- **Bug**: baris "Bukan POD Balik" di sheet Summary (Unduh semua) dan Overview (1 Kondisi POD) berisi 1.442 = Bukan POD Balik 1.105 + **Belum Terkirim 337**. Kini terpisah: Terkirim, Belum Terkirim, Bukan POD Balik, POD Balik … Kritis — sama dengan pohon alur.
+- **% POD Balik** di Summary dulu dihitung dari total kiriman (75,9%), sedangkan pohon alur memakai Terkirim (80,4%). Kini sama (80,4%). Setiap baris % punya kolom **"% dari"** yang menyebut penyebutnya.
+- Sheet AWB di "Unduh semua" dan "Detail AWB" di ekspor kelompok 1 kini berisi **semua AWB** dalam filter (dulu hanya yang wajib POD balik → total, Belum Terkirim, Bukan POD Balik tidak bisa direproduksi).
+- "Rata² HK" diganti **Rata-rata lama kembali (HK)**, 1 desimal. Blok target M+0/M+1/M+2 diberi keterangan "tidak terpengaruh filter periode" (seperti di layar).
+- Ekspor dari modal: sheet Summary kini memuat **angka yang tampil di modal** (porsi, Rp, rata-rata umur, Kritis, dst.).
+- Detail AWB: kolom baru **Umur dihitung dari** per baris (POS untuk Belum Terkirim, selain itu sesuai pilihan) — sebelumnya umur Belum Terkirim tampak dihitung dari Delivered.
+
 ## v50 — tinjauan detail AWB (14 Des 2026)
 - Baris **Status** hanya tampil bila berbeda dari **Posisi di alur** (AWB Belum Terkirim / Bukan POD Balik dulu menampilkan nama yang sama dua kali).
 - AWB **Bukan POD Balik**: baris "Umur –" diganti **Lama kirim** (hari kalender POS → diterima); SLA customer tidak ditampilkan karena POD tidak wajib kembali.

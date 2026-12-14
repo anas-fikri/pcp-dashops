@@ -70,15 +70,16 @@
         "kpi_return_month": true,
         "meaning_labels": true,
         "section_cards": true,
-        "kpi_delta_same_age": true
+        "kpi_delta_same_age": true,
+        "export_reconciled": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v49: modal Belum Terkirim — umur sejak POS (bug '– HK'), wajib POD balik vs tidak, kolom kosong disembunyikan",
+        "reason": "v51: ekspor Excel — Bukan POD Balik tidak lagi termasuk Belum Terkirim, % POD Balik dari Terkirim, kolom '% dari', sheet AWB berisi semua AWB, angka modal ikut diekspor",
         "conformance": "pass",
-        "e2e": "169/169 (suite v49)",
+        "e2e": "171/171 (suite v51)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -131,15 +132,16 @@
         "critical_contributors": true,
         "returned_rate_trend": true,
         "no_return_view": true,
-        "not_delivered_view": true
+        "not_delivered_view": true,
+        "export_reconciled": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v49: modal Belum Terkirim — umur sejak POS (bug '– HK'), wajib POD balik vs tidak, kolom kosong disembunyikan",
+        "reason": "v51: ekspor Excel — Bukan POD Balik tidak lagi termasuk Belum Terkirim, % POD Balik dari Terkirim, kolom '% dari', sheet AWB berisi semua AWB, angka modal ikut diekspor",
         "conformance": "pass",
-        "e2e": "169/169 (suite v49)",
+        "e2e": "171/171 (suite v51)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
