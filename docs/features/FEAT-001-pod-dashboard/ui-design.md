@@ -165,6 +165,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v33 **135/135**. Cek baru: 1 kolom per tahap, tinggi batang = % sudah balik, AWB berhenti per tahap = daftar AWB, total berhenti = sudah balik, setiap kolom ber-Rp.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
 
+**v34 — 3.3 per status visual (14 Des 2026).** Masukan user: "lanjut bikin 3.3 lebih visual". 3.3 memakai kolom seperti 3.2: batang tegak bertumpuk umur per status (skala ke status terbanyak), AWB + Rp, dan AWB ungu + Rp per status (klik = daftar). Lihat `design.md` v34. *Verifikasi:*
+- E2E v34 **135/135**. Cek baru: 4 kolom, tumpukan umur = jumlah AWB (urut hitam → ungu), tinggi sebanding jumlah, AWB ungu per status = daftar AWB, setiap kolom ber-Rp.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

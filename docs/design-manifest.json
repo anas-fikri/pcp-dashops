@@ -56,15 +56,16 @@
         "flow_mobile_stacked": true,
         "verdict_target_cards": true,
         "cohort_stacked_bar": true,
-        "checkpoint_funnel": true
+        "checkpoint_funnel": true,
+        "stuck_status_columns": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v33: 3.2 jadi corong tahap (kolom per checkpoint, AWB + Rp yang berhenti per tahap)",
+        "reason": "v34: 3.3 jadi kolom per status dengan batang tegak bertumpuk umur + AWB ungu per status",
         "conformance": "pass",
-        "e2e": "135/135 (suite v33)",
+        "e2e": "135/135 (suite v34)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [

@@ -378,3 +378,9 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - HP (≤ 640 px): kolom berubah menjadi baris (batang mendatar), tanpa geser samping.
 - Tidak ada warna/token baru, tanpa animasi.
 
+## v34 — 3.3 per status dengan batang tegak bertumpuk umur (14 Des 2026)
+- **3.3 Belum balik: tertahan di mana?** memakai bentuk kolom yang sama dengan 3.2: satu kolom per status (Masih di Pelanggan, PODC, Redoc, Upload). Batang tegak = jumlah AWB tertahan, **diskalakan ke status terbanyak** (batang terpanjang = hambatan terbesar), ditumpuk per warna umur dari hitam (bawah) sampai ungu (atas). Setiap potongan umur bisa diklik.
+- Di bawah batang: % dari belum balik, AWB + Rp. Di bawahnya **"n AWB sudah ungu" + Rp** (klik = daftar AWB ungu di status itu), karena itu yang paling mendesak ditagih.
+- Keterangan baca: "Batang terpanjang = paling banyak tertahan · warna = umur…". HP: kolom jadi baris (batang mendatar).
+- Warna hanya warna umur yang sudah ada; tidak ada token baru, tanpa animasi.
+
