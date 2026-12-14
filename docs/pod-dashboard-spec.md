@@ -175,6 +175,12 @@ Temuan kualitas data:
 - Ada kolom tanpa judul (kolom ke-12) berisi angka pada 4 baris; diabaikan.
 - 233 baris INTERNATIONAL dikecualikan.
 
+### Tier = tampilan per kode cabang, zoom pulau (v30, 14 Des 2026)
+Masukan user: bila Tier dipilih, tampilkan data seperti Excel coverage; peta diberi area pulau untuk zoom.
+- **Tanpa Tier:** per cabang utama (v29). **Tier dipilih** (filter atas atau tombol Tier di peta): peta, 1.1, tooltip, 5.1, dan Excel peta beralih ke **per kode cabang (3 huruf CityCode)** seperti di `coverage_area_20260123.xlsx`, karena Tier melekat pada area kode itu. Hanya kode yang punya area tier tersebut yang muncul (Tier 1 = 78 kode, Tier 2 = 415, Remote Area = 63). Tooltip menyebut region, cabang utamanya, dan jumlah area T1/T2/Remote. Klik titik = AWB kode itu saja (`dst`).
+- **Zoom pulau:** tombol Semua · Sumatera · Jawa–Bali · Kalimantan · Sulawesi · Nusa Tenggara · Maluku–Papua di pojok kanan atas peta. Hanya tampilan: angka halaman tidak berubah; daftar 1.1 menampilkan cabang di pulau itu (anggota pulau = provinsi cabang). Ukuran titik & huruf tetap di layar saat diperbesar.
+- Laravel: `/api/pod/map?level=…` mengembalikan per `dest_branch_code` bila `level` diisi, per `main_branch_code` bila kosong; pengelompokan pulau = kolom `province` → pulau di master cabang.
+
 ### Sub-cabang ikut cabang utama + Tier di peta (v29, 14 Des 2026)
 Masukan user: sub-cabang harus ikut cabang induknya, bukan berdiri sendiri; cabang utama "kalau tidak salah 34"; peta diberi filter Tier.
 - **Daftar 34 cabang utama tidak ada di `coverage_area_20260123.xlsx`.** Tidak satu pun aturan dari kolom data menghasilkan 34 (Tier 1 = 78 kode, punya area Cabang = 111, Tier 1 + Cabang = 66, mayoritas Cabang = 49, semua area Cabang = 42). Keputusan user: **sementara 49** = kode yang mayoritas area kecamatannya ber-`Office_Type` Cabang.

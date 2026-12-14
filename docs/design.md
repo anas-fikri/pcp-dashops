@@ -349,3 +349,9 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - Daftar 1.1 di peta = 6 baris supaya bawah peta tetap 766 px di 1366×768. 5.1 tetap 10 baris dan memuat baris "Cabang utama belum ditentukan" bila ada.
 - Daftar AWB: kolom Cabang tujuan berisi cabang sebenarnya, deskripsinya "ikut KODE" bila berbeda. Detail AWB: cabang tujuan tebal, deskripsi "cabang utama <tautan>".
 
+## v30 — Tier = per kode cabang, zoom pulau (14 Des 2026)
+- Mode cabang ditentukan filter Tier: kosong = per cabang utama, terisi = per kode cabang (CityCode). Judul 1.1 ("Cabang (kode) terbanyak") dan 5.1 ("Cabang (kode CityCode)") ikut berganti; `#map-note` menulis "<Tier> dipilih: per kode cabang seperti master coverage (n cabang punya tier ini)".
+- `.map-z`: segmen 7 tombol pulau, absolut di pojok kanan atas `.map-boxw` (laut kosong), tinggi 26 px, huruf `meta`; ≤ 860 px menjadi baris statis di atas peta. Ini kontrol tampilan peta, bukan filter.
+- Zoom mengubah `viewBox` ke kotak pulau yang diperlebar ke rasio peta (tinggi kotak peta tetap 337 px). Radius titik, huruf label, dan area klik dibagi faktor zoom supaya ukurannya di layar tetap; garis memakai `vector-effect: non-scaling-stroke`.
+- 1.1 saat zoom: judul + " · <pulau>", isinya hanya cabang di pulau itu.
+

@@ -49,15 +49,17 @@
         "map_by_branch_code": false,
         "tier_filter_data_values": true,
         "month_key_on_m_plus": true,
-        "map_tier_shortcut": true
+        "map_tier_shortcut": true,
+        "tier_shows_branch_codes": true,
+        "map_island_zoom": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v29: sub-cabang ikut cabang utama (49 sementara, mayoritas area Office_Type Cabang) di semua widget; tombol Tier di peta",
+        "reason": "v30: Tier dipilih = per kode cabang seperti master coverage; zoom per pulau di peta",
         "conformance": "pass",
-        "e2e": "119/119 (suite v29)",
+        "e2e": "127/127 (suite v30)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [

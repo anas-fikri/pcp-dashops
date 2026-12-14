@@ -148,6 +148,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v29 **119/119**. Cek baru: setiap AWB belum balik di Excel memakai cabang utama sesuai master dan hanya cabang utama yang muncul; filter Cabang utama ≤ 49 opsi; tombol Tier di peta = filter Tier dan angka peta ikut; tooltip berisi cabang anggota + tier; detail AWB menyebut cabang utama.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768.
 
+**v30 — Tier = per kode cabang, zoom pulau (14 Des 2026).** Masukan user: bila Tier dipilih tampilkan data seperti Excel coverage; peta diberi area pulau untuk zoom. Lihat `design.md` v30. *Verifikasi:*
+- E2E v30 **127/127**. Cek baru: untuk Tier 1/Tier 2/Remote Area, setiap titik = kode yang punya area tier itu di master, titik + belum di peta = Belum balik, 1.1 = 5.1; Tier 2 menampilkan > 49 titik; klik titik kode = angkanya; Excel "Per branch (code)"; zoom Jawa–Bali mengubah viewBox, daftar 1.1 hanya provinsi Jawa–Bali, angka halaman tetap; Semua mengembalikan peta penuh.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

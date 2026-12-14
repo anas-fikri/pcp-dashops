@@ -1,5 +1,5 @@
 <title>POD Performance</title>
-<meta name="claude:search" content="Dasbor kinerja POD (proof of delivery) kiriman kurir: peta sebaran POD belum balik per cabang utama dengan filter tier, kondisi, alur POD, umur, dan daftar tindak lanjut. Pengguna memfilter tanggal POS, customer, tier, region, dan cabang tujuan, membuka daftar dan detail AWB, lalu mengunduh Excel per bagian. Tampilan putih bersih dengan warna fungsi, mode gelap, data simulasi.">
+<meta name="claude:search" content="Dasbor kinerja POD (proof of delivery) kiriman kurir: peta sebaran POD belum balik per cabang utama atau per kode cabang saat tier dipilih, dengan zoom per pulau, kondisi, alur POD, umur, dan daftar tindak lanjut. Pengguna memfilter tanggal POS, customer, tier, region, dan cabang tujuan, membuka daftar dan detail AWB, lalu mengunduh Excel per bagian. Tampilan putih bersih dengan warna fungsi, mode gelap, data simulasi.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: kondisi saat ini (status + 5 angka) → alur status → warna umur & kinerja → aging → siapa yang ditindaklanjuti. Detail selalu di modal. */
@@ -845,6 +845,11 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 /* ---------- v28: cabang sesuai data (kode CityCode) + tier; keterangan M = month ---------- */
 .mp-c { color: var(--muted); font-weight: 400; font-size: var(--t-meta); margin-left: 4px; }
 .tp-bn.z { color: var(--muted); }
+.map-boxw { position: relative; min-width: 0; }
+.map-z { position: absolute; top: 0; right: 0; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; background: var(--bg); }
+.map-z button { min-height: 26px; padding: 2px 8px; font-size: var(--t-meta); }
+@media (max-width: 860px) { .map-z { position: static; justify-content: flex-start; margin-bottom: 8px; } }
+.map .pv, .mb path, .mb circle { vector-effect: non-scaling-stroke; }
 .map-tf { margin-bottom: 8px; }
 .map-tf .seg { display: flex; width: 100%; }
 .map-tf .seg button { flex: 1 1 auto; min-height: 30px; padding: 4px 6px; }
@@ -892,8 +897,8 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 
   <section class="sec slide" id="s-map" aria-labelledby="map-title">
     <div class="sec-h"><h2 id="map-title"><span class="no">1</span><span class="term" data-t="map.title" data-tt="map.tip"></span></h2><span class="sec-m" data-t="map.sub"></span><button type="button" class="xbtn" data-xport="map" data-tt="xp.tip"><span data-t="xp"></span></button></div>
-    <div class="map-wrap"><div class="map-box" id="map"></div>
-      <div class="map-side"><div class="map-tf"><span class="seg" role="group" id="map-tier" aria-label="Tier" data-tt="f.level.tip"></span></div><h3 class="sub-h"><span class="no">1.1</span><span data-t="map.top"></span></h3><ol class="rk-list" id="map-list"></ol><p class="map-note" id="map-note"></p></div></div>
+    <div class="map-wrap"><div class="map-boxw"><div class="seg map-z" role="group" id="map-z" data-tt="isl.tip"></div><div class="map-box" id="map"></div></div>
+      <div class="map-side"><div class="map-tf"><span class="seg" role="group" id="map-tier" aria-label="Tier" data-tt="f.level.tip"></span></div><h3 class="sub-h"><span class="no">1.1</span><span id="map-top"></span></h3><ol class="rk-list" id="map-list"></ol><p class="map-note" id="map-note"></p></div></div>
   </section>
 
   <section class="sec slide" id="s-now" aria-labelledby="now-title">
@@ -916,7 +921,7 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 
   <section class="sec slide" id="s-rank" aria-labelledby="rank-title">
     <div class="sec-h"><h2 id="rank-title"><span class="no">5</span><span class="term" data-t="rank.title" data-tt="rank.tip"></span></h2><span class="sec-m" data-t="rank.sub"></span><button type="button" class="xbtn" data-xport="rank" data-tt="xp.tip"><span data-t="xp"></span></button></div>
-    <div class="rank2"><div><h3 class="sub-h"><span class="no">5.1</span><span data-t="rank.br"></span></h3><ol class="rk-list" id="rk-br"></ol></div><div><h3 class="sub-h"><span class="no">5.2</span><span data-t="f.cust"></span></h3><ol class="rk-list" id="rk-cust"></ol></div></div>
+    <div class="rank2"><div><h3 class="sub-h"><span class="no">5.1</span><span id="rk-br-h"></span></h3><ol class="rk-list" id="rk-br"></ol></div><div><h3 class="sub-h"><span class="no">5.2</span><span data-t="f.cust"></span></h3><ol class="rk-list" id="rk-cust"></ol></div></div>
   </section>
 
   <details class="sec rules-box">
@@ -1089,8 +1094,8 @@ const T = {
   'bl.ot': ['On-time return', 'Tepat waktu'],
   'top': ['Back to top', 'Kembali ke atas'],
   'map.title': ['Where POD not returned are · per main branch', 'Sebaran POD belum balik · per cabang utama'],
-  'map.tip': ['Each circle = POD not returned of one main branch; its sub-branches roll up into it. Placed at the main branch. Size = AWB, colours = age. Use Tier above the list for Tier 1, Tier 2 or Remote Area only. Click a circle for its AWB list.', 'Setiap lingkaran = POD belum balik milik satu cabang utama; sub-cabangnya ikut ke dalamnya. Di lokasi cabang utama. Ukuran = AWB, warna = umur. Pakai Tier di atas daftar untuk Tier 1, Tier 2, atau Remote Area saja. Klik lingkaran untuk daftar AWB-nya.'],
-  'map.sub': ['dot = main branch (sub-branches included) · size = AWB · colour = age', 'titik = cabang utama (termasuk sub-cabang) · ukuran = AWB · warna = umur'],
+  'map.tip': ['Each circle = POD not returned. Without a Tier: one main branch, its sub-branches included. With a Tier selected: one branch code (CityCode), as in the coverage master. Size = AWB, colours = age. Zoom with the island buttons. Click a circle for its AWB list.', 'Setiap lingkaran = POD belum balik. Tanpa Tier: satu cabang utama, termasuk sub-cabangnya. Saat Tier dipilih: satu kode cabang (CityCode), seperti master coverage. Ukuran = AWB, warna = umur. Perbesar per pulau dengan tombol pulau. Klik lingkaran untuk daftar AWB-nya.'],
+  'map.sub': ['dot = main branch (or branch code when a Tier is selected) · size = AWB · colour = age', 'titik = cabang utama (kode cabang saat Tier dipilih) · ukuran = AWB · warna = umur'],
   'map.sug': ['Provisional grouping: {n} main branches', 'Pengelompokan sementara: {n} cabang utama'],
   'n.kids': ['{n} branches', '{n} cabang'],
   'tp.kids': ['{n} branches · top with POD outstanding', '{n} cabang · teratas dengan POD belum balik'],
@@ -1103,6 +1108,20 @@ const T = {
   'ms.sendiri': ['is a main branch', 'cabang utama sendiri'],
   'ms.usulan': ['nearest in region (provisional)', 'terdekat di region (sementara)'],
   'ms.belum': ['not set (no location)', 'belum ditentukan (tanpa lokasi)'],
+  'map.topc': ['Top branches (code)', 'Cabang (kode) terbanyak'],
+  'rank.code': ['Branch (CityCode)', 'Cabang (kode CityCode)'],
+  'sp.code': ['Branch: {x}', 'Cabang: {x}'],
+  'tp.areas': ['areas T1/T2/Remote {a}', 'area T1/T2/Remote {a}'],
+  'map.code': ['{x} selected: per branch code, as in the coverage master ({n} branches have this tier)', '{x} dipilih: per kode cabang seperti master coverage ({n} cabang punya tier ini)'],
+  'xl.byCode': ['Per branch (code)', 'Per cabang (kode)'],
+  'isl.all': ['All', 'Semua'],
+  'isl.sum': ['Sumatra', 'Sumatera'],
+  'isl.jaw': ['Java–Bali', 'Jawa–Bali'],
+  'isl.kal': ['Kalimantan', 'Kalimantan'],
+  'isl.sul': ['Sulawesi', 'Sulawesi'],
+  'isl.nus': ['Nusa Tenggara', 'Nusa Tenggara'],
+  'isl.map': ['Maluku–Papua', 'Maluku–Papua'],
+  'isl.tip': ['Zoom the map to one island group. Only the view changes; numbers outside it still count.', 'Perbesar peta ke satu pulau. Hanya tampilan; angka di luar pulau tetap dihitung.'],
   'map.top': ['Top main branches', 'Cabang utama terbanyak'],
   'map.none': ['Not on the map: {n} AWB · {v}', 'Belum di peta: {n} AWB · {v}'], 'map.off': ['Not on the map', 'Belum di peta'],
   'tp.tier': ['By tier of destination area', 'Per tier area tujuan'], 
@@ -1435,12 +1454,12 @@ function inDims(r) {
 function testOf(sp) {
   const n = NODE[sp.node || 'all'];
   return r => n.t(r) && (!sp.scope || r.scope === sp.scope) && (sp.bk == null || r.bk === sp.bk) && (!sp.sev || r.sev === sp.sev) && (!sp.cp || (r.cp && r.cp[sp.cp] != null)) && (!sp.st || r.st === sp.st) && (!sp.rq || r.req) && (sp.p0 == null || (r.pos >= sp.p0 && r.pos <= sp.p1))
-    && (!sp.br || r.br === sp.br) && (!sp.cust || r.cust === sp.cust) && (!sp.lv || r.lv === sp.lv) && (!sp.btype || r.btype === sp.btype)
+    && (!sp.br || r.br === sp.br) && (!sp.dst || r.dst === sp.dst) && (!sp.nomapc || !BR[r.dst].ll) && (!sp.cust || r.cust === sp.cust) && (!sp.lv || r.lv === sp.lv) && (!sp.btype || r.btype === sp.btype)
     && (!sp.reg || r.reg === sp.reg) && (!sp.prov || r.prov === sp.prov) && (!sp.nomap || !BR[r.br].ll) && (!sp.over || r.over) && (!sp.ot || (r.grp === 'S' && !r.over)) && (!sp.sla || r.sla === sp.sla) && (!sp.podp || r.podp === sp.podp) && (!sp.stpod || r.stpod === sp.stpod) && (sp.wk == null || weekOf(r.pos) === sp.wk) && (!sp.coh || (r.pos >= COH[sp.coh].a && r.pos <= COH[sp.coh].b));
 }
 const sevCounts = rows => { const o = { hitam: 0, oranye: 0, merah: 0, ungu: 0 }; rows.forEach(r => { if (r.sev) o[r.sev]++; }); return o; };
 function groupCount(rows, key) { const m = new Map(); rows.forEach(r => { if (r[key] != null) m.set(r[key], (m.get(r[key]) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); }
-const nameOf = (key, v) => key === 'br' || key === 'org' ? brLabel(v) : key === 'reg' ? v : key === 'cust' ? CUST[v].name : key === 'lv' ? t('lv.' + v) : key === 'st' ? L(STATUS[v].label) : v;
+const nameOf = (key, v) => key === 'br' || key === 'dst' || key === 'org' ? brLabel(v) : key === 'reg' ? v : key === 'cust' ? CUST[v].name : key === 'lv' ? t('lv.' + v) : key === 'st' ? L(STATUS[v].label) : v;
 
 /* ================= komponen ================= */
 const go = (sp, html, cls = '', tip = '') => `<button type="button" class="go ${cls}" data-open="${spec(sp)}"${tip ? ` data-tip="${esc(tip)}"` : ''}>${html}</button>`;
@@ -1531,9 +1550,10 @@ function ageSegs(rows, sp) {
 const amt = (n, v) => `<span class="amt"><b>${fmt(n)}</b><small data-tip="${esc(rp(v, true))}">${rp(v)}</small></span>`;
 
 // peta sebaran: satu titik per kode cabang tujuan (seperti di data), ukuran = AWB belum balik, isi = warna umur
+const brKey = () => (S.lv ? 'dst' : 'br');   // Tier dipilih → per kode cabang (CityCode) seperti master coverage; tanpa Tier → per cabang utama
 function brGroups() {
-  const by = new Map();
-  F.filter(NODE.belum.t).forEach(r => { let o = by.get(r.br); if (!o) by.set(r.br, o = { m: r.br, rows: [], ll: BR[r.br].ll }); o.rows.push(r); });   // r.br = cabang utama
+  const by = new Map(), k = brKey();
+  F.filter(NODE.belum.t).forEach(r => { let o = by.get(r[k]); if (!o) by.set(r[k], o = { m: r[k], rows: [], ll: BR[r[k]].ll }); o.rows.push(r); });
   return by;
 }
 function pie(cx, cy, rad, rows) {
@@ -1551,56 +1571,75 @@ const MAP = { by: new Map(), list: [], max: 1, ver: 0 };
 function brTip(m) {
   const o = MAP.by.get(m), name = brLabel(m);
   if (!o) return `<div class="tp-h"><b>${esc(name)}</b></div><div class="tp-z">${esc(t('map.zero'))}</div>`;
-  const n = o.rows.length, rank = MAP.list.indexOf(o) + 1, kids = groupCount(o.rows, 'dst'), tiers = LEVELS.map(x => [x, o.rows.filter(r => r.lv === x)]), tmax = Math.max(1, ...tiers.map(x => x[1].length));
+  const n = o.rows.length, rank = MAP.list.indexOf(o) + 1, kids = groupCount(o.rows, 'dst'), code = brKey() === 'dst', tiers = LEVELS.map(x => [x, o.rows.filter(r => r.lv === x)]), tmax = Math.max(1, ...tiers.map(x => x[1].length));
   return `<div class="tp-h"><b>${esc(name)}</b>${rank ? `<span class="tp-rk">#${rank} / ${MAP.list.length}</span>` : ''}</div>
     <div class="tp-n"><b>${fmt(n)}</b> AWB <span>${rp(sumV(o.rows))}</span></div>
     <div class="tp-bar"><span class="agestack" style="width:${Math.max(2, (n / MAP.max) * 100)}%">${ageSegs(o.rows)}</span></div>
     <div class="tp-sev">${SEV.map(x => { const k = o.rows.filter(r => r.sev === x.k).length; return `<span class="${k ? '' : 'z'}"><i class="bg-${x.k}"></i>${fmt(k)}</span>`; }).join('')}</div>
-    <div class="tp-bl">${esc(BR[m].reg)} · ${esc(t('tp.kids', { n: fmt(KIDS[m].length), k: fmt(kids.length) }))}</div>
-    <div class="tp-br">${kids.slice(0, 3).map(([c, k]) => `<span class="tp-bn">${esc(BR[c].name)}${c === m ? '' : ` <small>${esc(c)}</small>`}</span><span class="tp-mini"><span class="agestack" style="width:${(k / kids[0][1]) * 100}%">${ageSegs(o.rows.filter(r => r.dst === c))}</span></span><b>${fmt(k)}</b>`).join('')}</div>
+    ${code ? `<div class="tp-bl">${esc(BR[m].reg)} · ${esc(BR[m].main ? t('a.main') : t('m.under', { x: brLabel(BR[m].m) }))} · ${esc(t('tp.areas', { a: BR[m].areas.join(' / ') }))}</div>` : `<div class="tp-bl">${esc(BR[m].reg)} · ${esc(t('tp.kids', { n: fmt(KIDS[m].length), k: fmt(kids.length) }))}</div>
+    <div class="tp-br">${kids.slice(0, 3).map(([c, k]) => `<span class="tp-bn">${esc(BR[c].name)}${c === m ? '' : ` <small>${esc(c)}</small>`}</span><span class="tp-mini"><span class="agestack" style="width:${(k / kids[0][1]) * 100}%">${ageSegs(o.rows.filter(r => r.dst === c))}</span></span><b>${fmt(k)}</b>`).join('')}</div>`}
     <div class="tp-bl">${esc(t('tp.tier'))}</div>
     <div class="tp-br">${tiers.map(([x, rr]) => `<span class="tp-bn${rr.length ? '' : ' z'}">${esc(t('lvs.' + x))}</span><span class="tp-mini">${rr.length ? `<span class="agestack" style="width:${(rr.length / tmax) * 100}%">${ageSegs(rr)}</span>` : ''}</span><b>${fmt(rr.length)}</b>`).join('')}</div>
     <div class="tp-go">${esc(t('map.click'))}</div>`;
 }
+// zoom per pulau: hanya tampilan (bukan filter); kotak lon/lat
+const ISL = [['', null], ['sum', [94.8, -6.3, 106.9, 6.2]], ['jaw', [105, -9.1, 116.3, -5.4]], ['kal', [108.3, -4.4, 119.5, 4.6]],
+  ['sul', [118.6, -6.4, 125.6, 2.6]], ['nus', [114.9, -11.1, 125.4, -7.6]], ['map', [124.4, -9.2, 141.1, 3.4]]];
+let MAPZ = '';
+const ISL_PROV = { sum: ['Aceh', 'Sumatera Utara', 'Sumatera Barat', 'Riau', 'Kepulauan Riau', 'Jambi', 'Sumatera Selatan', 'Bangka Belitung', 'Bengkulu', 'Lampung'],
+  jaw: ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'Daerah Istimewa Yogyakarta', 'Jawa Timur', 'Bali'],
+  kal: ['Kalimantan Barat', 'Kalimantan Tengah', 'Kalimantan Selatan', 'Kalimantan Timur', 'Kalimantan Utara'],
+  sul: ['Sulawesi Utara', 'Gorontalo', 'Sulawesi Tengah', 'Sulawesi Barat', 'Sulawesi Selatan', 'Sulawesi Tenggara'],
+  nus: ['Nusatenggara Barat', 'Nusa Tenggara Timur'], map: ['Maluku', 'Maluku Utara', 'Papua', 'Papua Barat'] };
+const inIsl = code => !MAPZ || ISL_PROV[MAPZ].includes(BR[code].p);   // anggota pulau = provinsi cabang (bukan kotak koordinat)
 function renderMap() {
-  // satu titik per KODE CABANG (di lokasi cabang); area & tier mengikuti kodenya, seperti di master coverage
-  const by = brGroups();
+  // tanpa Tier: satu titik per CABANG UTAMA (sub-cabang ikut); Tier dipilih: satu titik per KODE CABANG seperti master coverage
+  const by = brGroups(), code = brKey() === 'dst', bb = (ISL.find(x => x[0] === MAPZ) || ISL[0])[1];
   const list = [...by.values()].sort((a2, b2) => b2.rows.length - a2.rows.length || sumV(b2.rows) - sumV(a2.rows) || a2.m.localeCompare(b2.m));
   const drawn = list.filter(o => o.ll), off = [...by.values()].filter(o => !o.ll);
   const max = list.length ? list[0].rows.length : 1;
   MAP.by = by; MAP.list = list; MAP.max = max; MAP.ver++;
-  const box = $('#map'), wpx = box.clientWidth || 900, sc = Math.max(.35, wpx / GEO.w);
-  const fs = Math.min(34, 11.5 / sc), lh = fs * 1.15, bs = Math.min(1.9, 1 / Math.max(sc, .5));   // HP: huruf & lingkaran diperbesar
-  const tipOf = o => `${brLabel(o.m)} · ${BR[o.m].reg} · ${t('n.kids', { n: KIDS[o.m].length })}: ${fmt(o.rows.length)} AWB · ${rp(sumV(o.rows), true)} — ${AGE(o.rows).map(x => `${L(x.x.label)} ${fmt(x.rows.length)}`).join(', ')}`;
+  const P = ll => [(ll[0] - GEO.lon0) * GEO.k, (GEO.lat0 - ll[1]) * GEO.k];
+  let vb = [0, 0, GEO.w, GEO.h];
+  if (bb) {   // kotak pulau, diperlebar ke rasio peta supaya tinggi kotak peta tetap
+    const [x0, y0] = P([bb[0], bb[3]]), [x1, y1] = P([bb[2], bb[1]]), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    let w = x1 - x0, h = y1 - y0; if (w / h > GEO.w / GEO.h) h = w * GEO.h / GEO.w; else w = h * GEO.w / GEO.h;
+    vb = [cx - w / 2, cy - h / 2, w, h];
+  }
+  const z = GEO.w / vb[2];
+  const box = $('#map'), wpx = box.clientWidth || 900, sc = Math.max(.35, wpx / GEO.w) * z;
+  const fs = Math.min(34, 11.5 / sc), lh = fs * 1.15, bs = Math.min(1.9, 1 / Math.max(sc / z, .5)) / z;   // HP: huruf & lingkaran diperbesar
+  const tipOf = o => `${brLabel(o.m)} · ${BR[o.m].reg} · ${code ? t('m.under', { x: BR[o.m].m }) : t('n.kids', { n: KIDS[o.m].length })}: ${fmt(o.rows.length)} AWB · ${rp(sumV(o.rows), true)} — ${AGE(o.rows).map(x => `${L(x.x.label)} ${fmt(x.rows.length)}`).join(', ')}`;
   const land = GEO.prov.map(pv => `<path class="pv" d="${pv.d}"/>`).join('');
   const placed = [], dots = [], labels = [];
   const hit = bx => placed.some(q => bx.x < q.x + q.w && bx.x + bx.w > q.x && bx.y < q.y + q.h && bx.y + bx.h > q.y);
-  const P = ll => [(ll[0] - GEO.lon0) * GEO.k, (GEO.lat0 - ll[1]) * GEO.k];
   drawn.forEach(o => { const [x, y] = P(o.ll), rad = (3 + 13 * Math.sqrt(o.rows.length / max)) * bs; o.x = x; o.y = y; o.r = rad; placed.push({ x: x - rad, y: y - rad, w: rad * 2, h: rad * 2 }); });
-  const maxLab = wpx < 700 ? 6 : 99;
+  const maxLab = wpx < 700 ? 6 : 99, vis = drawn.filter(o => inIsl(o.m));
   // titik kecil digambar terakhir supaya tetap bisa diklik di atas yang besar
   [...drawn].sort((a2, b2) => b2.r - a2.r).forEach(o => {
-    dots.push(`<g class="mb" role="button" tabindex="0" aria-label="${esc(tipOf(o))}" data-mb="${esc(o.m)}" data-n="${o.rows.length}" data-open="${spec({ node: 'belum', br: o.m })}" data-tip="${esc(tipOf(o))}" data-tipp="${esc(o.m)}"><circle class="hit" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${Math.max(o.r, 12.5 / Math.min(1, sc)).toFixed(1)}"/>${pie(o.x, o.y, o.r, o.rows)}</g>`);
+    dots.push(`<g class="mb" role="button" tabindex="0" aria-label="${esc(tipOf(o))}" data-mb="${esc(o.m)}" data-n="${o.rows.length}" data-open="${spec({ node: 'belum', [code ? 'dst' : 'br']: o.m })}" data-tip="${esc(tipOf(o))}" data-tipp="${esc(o.m)}"><circle class="hit" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${Math.max(o.r, 12.5 / Math.min(1, sc)).toFixed(1)}"/>${pie(o.x, o.y, o.r, o.rows)}</g>`);
   });
-  drawn.forEach((o, i) => {
+  vis.forEach((o, i) => {
     if (i >= maxLab) return;
     const n = fmt(o.rows.length), v = `${o.m} · ${rp(sumV(o.rows))}`, w = Math.max(n.length * fs * .62, v.length * fs * .47) + 4, h = lh * 2;
     const opts = [[o.x + o.r + 3, o.y - h / 2], [o.x - o.r - 3 - w, o.y - h / 2], [o.x - w / 2, o.y - o.r - h - 2], [o.x - w / 2, o.y + o.r + 2]];
     for (const [lx, ly] of opts) {
       const bx = { x: lx, y: ly, w, h };
-      if (lx < 0 || ly < 0 || lx + w > GEO.w || ly + h > GEO.h || hit(bx)) continue;
+      if (lx < vb[0] || ly < vb[1] || lx + w > vb[0] + vb[2] || ly + h > vb[1] + vb[3] || hit(bx)) continue;
       placed.push(bx);
       labels.push(`<text class="ml" x="${lx.toFixed(1)}" y="${(ly + lh * .85).toFixed(1)}" style="font-size:${fs.toFixed(1)}px"><tspan class="mn">${n}</tspan><tspan class="mv" x="${lx.toFixed(1)}" dy="${lh.toFixed(1)}" style="font-size:${(fs * .82).toFixed(1)}px">${esc(v)}</tspan></text>`);
       break;
     }
   });
-  box.innerHTML = `<svg class="map" viewBox="0 0 ${GEO.w} ${GEO.h}" role="group" aria-label="${esc(t('map.title'))}">${land}${dots.join('')}${labels.join('')}</svg>`;
-  const top = drawn.slice(0, 6), tmax = top.length ? top[0].rows.length : 1;
-  $('#map-list').innerHTML = top.map(o => `<li><button type="button" class="rk-row mp-row" data-mb="${esc(o.m)}" data-n="${o.rows.length}" data-open="${spec({ node: 'belum', br: o.m })}" data-tip="${esc(tipOf(o))}" data-tipp="${esc(o.m)}">
+  box.innerHTML = `<svg class="map" viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" role="group" aria-label="${esc(t('map.title'))}">${land}${dots.join('')}${labels.join('')}</svg>`;
+  const top = vis.slice(0, 6), tmax = top.length ? top[0].rows.length : 1;
+  $('#map-list').innerHTML = top.map(o => `<li><button type="button" class="rk-row mp-row" data-mb="${esc(o.m)}" data-n="${o.rows.length}" data-open="${spec({ node: 'belum', [code ? 'dst' : 'br']: o.m })}" data-tip="${esc(tipOf(o))}" data-tipp="${esc(o.m)}">
       <span class="rk-l"><b>${esc(BR[o.m].name)} <span class="mp-c">${esc(o.m)}</span></b></span><span class="rk-t"><span class="hb-fill agestack" style="width:${(o.rows.length / tmax) * 100}%">${ageSegs(o.rows)}</span></span>${amt(o.rows.length, sumV(o.rows))}</button></li>`).join('') || `<li class="muted">${t('focus.none')}</li>`;
   const offRows = off.flatMap(o => o.rows);
-  $('#map-note').innerHTML = (offRows.length ? go({ node: 'belum', nomap: 1 }, esc(t('map.none', { n: fmt(offRows.length), v: rp(sumV(offRows)) }))) : '')
-    + `<span class="map-sug" data-tip="${esc(t('ru.br.d'))}">${esc(t('map.sug', { n: MAINS.length }))}</span>`;
+  $('#map-note').innerHTML = (offRows.length ? go(code ? { node: 'belum', nomapc: 1 } : { node: 'belum', nomap: 1 }, esc(t('map.none', { n: fmt(offRows.length), v: rp(sumV(offRows)) }))) : '')
+    + `<span class="map-sug" data-tip="${esc(t('ru.br.d'))}">${esc(code ? t('map.code', { x: t('lv.' + S.lv), n: fmt(BRANCHES.filter(b => b.areas[LEVELS.indexOf(S.lv)] > 0).length) }) : t('map.sug', { n: MAINS.length }))}</span>`;
+  $('#map-top').textContent = `${t(code ? 'map.topc' : 'map.top')}${MAPZ ? ' · ' + t('isl.' + MAPZ) : ''}`;
+  $('#map-z').innerHTML = ISL.map(([k]) => `<button type="button" data-zoom="${k}" aria-pressed="${MAPZ === k}">${esc(t(k ? 'isl.' + k : 'isl.all'))}</button>`).join('');
   $('#map-tier').innerHTML = [''].concat(LEVELS).map(x => `<button type="button" data-lvset="${x}" aria-pressed="${S.lv === x}">${esc(x ? t('lvs.' + x) : t('all'))}</button>`).join('');
 }
 let mapW = 0;
@@ -1774,14 +1813,15 @@ function renderRank() {
     const xs = top(key), max = xs.length ? xs[0].rows.length : 1;
     return xs.map(x => {
       const ung = x.rows.filter(r => r.sev === 'ungu').length;
-      const sub = key === 'br' ? `${BR[x.id].reg}${x.id === '?' ? '' : ' · ' + t('n.kids', { n: KIDS[x.id].length })}` : `SLA ${CUST[x.id].sla} ${U()}`;
-      return `<li><button type="button" class="rk-row" data-k="${key}" data-n="${x.rows.length}" data-open="${spec({ node: 'belum', [key]: x.id })}" data-tip="${esc(t('rk.tip', { x: nameOf(key, x.id) }))}">
+      const sub = key === 'dst' ? `${BR[x.id].reg} · ${t('m.under', { x: BR[x.id].m })}` : key === 'br' ? `${BR[x.id].reg}${x.id === '?' ? '' : ' · ' + t('n.kids', { n: KIDS[x.id].length })}` : `SLA ${CUST[x.id].sla} ${U()}`;
+      return `<li><button type="button" class="rk-row" data-k="${key === 'dst' ? 'br' : key}" data-n="${x.rows.length}" data-open="${spec({ node: 'belum', [key]: x.id })}" data-tip="${esc(t('rk.tip', { x: nameOf(key, x.id) }))}">
         <span class="rk-l"><b>${esc(nameOf(key, x.id))}</b><small>${esc(sub)}</small></span>
         <span class="rk-t"><span class="hb-fill agestack" style="width:${(x.rows.length / max) * 100}%">${ageSegs(x.rows)}</span></span>
         ${amt(x.rows.length, sumV(x.rows))}<span class="rk-u">${ung ? `<span class="t-ungu">${esc(t('rk.ungu', { n: fmt(ung) }))}</span>` : ''}</span></button></li>`;
     }).join('') || `<li class="muted">${t('focus.none')}</li>`;
   };
-  $('#rk-br').innerHTML = list('br');
+  $('#rk-br').innerHTML = list(brKey());
+  $('#rk-br-h').textContent = t(brKey() === 'dst' ? 'rank.code' : 'rank.br');
   $('#rk-cust').innerHTML = list('cust');
 }
 
@@ -1854,6 +1894,7 @@ function specLabel(sp) {
   if (sp.rq) parts.push(['rq', nl('balik')]);
   if (sp.ot) parts.push(['ot', t('bl.ot')]);
   if (sp.br) parts.push(['br', t('sp.dest', { x: brLabel(sp.br) })]);
+  if (sp.dst) parts.push(['dst', t('sp.code', { x: brLabel(sp.dst) })]);
   if (sp.reg) parts.push(['reg', sp.reg]);
   if (sp.prov) parts.push(['prov', sp.prov === '?' ? t('map.unk') : sp.prov]);
   if (sp.nomap) parts.push(['nomap', t('map.off')]);
@@ -2043,6 +2084,7 @@ function applyToDashboard() {
   const sp = M.sp;
   if (sp.cust) S.cust = sp.cust;
   if (sp.br) { S.branch = sp.br; S.btype = ''; S.lv = ''; S.reg = ''; }
+  if (sp.dst && BR[sp.dst].m !== '?') { S.branch = BR[sp.dst].m; S.btype = ''; S.reg = ''; }
   if (sp.reg) S.reg = sp.reg;
   if (sp.lv) S.lv = sp.lv;
   if (sp.btype) S.btype = sp.btype;
@@ -2146,9 +2188,9 @@ function exportGroup(key) {
       [t('fo.title'), t('c.count'), t('c.val'), '%'],
       ...[['br', 'fo.br'], ['cust', 'fo.cu'], ['st', 'fo.st']].map(([k, lk]) => { const top = groupCount(c.belumRows, k)[0]; if (!top) return [t(lk)]; const rr = c.belumRows.filter(r => r[k] === top[0]); return [`${t(lk)}: ${nameOf(k, top[0])}`, rr.length, sumV(rr), r1(pct(rr.length, c.belum))]; })], 'Overview');
   } else if (key === 'map') {
-    const by = brGroups(), tot = c.belum;
-    add([[t('xl.code'), t('xl.main'), t('col.reg'), t('xl.kids'), ...LEVELS.map(x => t('lvs.' + x)), t('r.not') + ' (AWB)', t('r.not') + ' (Rp)', '%', ...SEV.map(x => L(x.label)), t('xl.onmap')],
-      ...[...by.values()].sort((a, b) => b.rows.length - a.rows.length || sumV(b.rows) - sumV(a.rows) || a.m.localeCompare(b.m)).map(o => { const sc = sevCounts(o.rows); return [o.m, o.m === '?' ? t('map.unk') : BR[o.m].name, BR[o.m].reg, KIDS[o.m].length, ...LEVELS.map(x => o.rows.filter(r => r.lv === x).length), o.rows.length, sumV(o.rows), r1(pct(o.rows.length, tot)), sc.hitam, sc.oranye, sc.merah, sc.ungu, t(o.ll ? 'xl.yes' : 'xl.no')]; })], t('xl.byBr'));
+    const by = brGroups(), tot = c.belum, code = brKey() === 'dst';
+    add([[t('xl.code'), t(code ? 'col.dest' : 'xl.main'), t('col.reg'), t(code ? 'xl.main' : 'xl.kids'), ...LEVELS.map(x => t('lvs.' + x)), t('r.not') + ' (AWB)', t('r.not') + ' (Rp)', '%', ...SEV.map(x => L(x.label)), t('xl.onmap')],
+      ...[...by.values()].sort((a, b) => b.rows.length - a.rows.length || sumV(b.rows) - sumV(a.rows) || a.m.localeCompare(b.m)).map(o => { const sc = sevCounts(o.rows); return [o.m, o.m === '?' ? t('map.unk') : BR[o.m].name, BR[o.m].reg, code ? brLabel(BR[o.m].m) : KIDS[o.m].length, ...LEVELS.map(x => o.rows.filter(r => r.lv === x).length), o.rows.length, sumV(o.rows), r1(pct(o.rows.length, tot)), sc.hitam, sc.oranye, sc.merah, sc.ungu, t(o.ll ? 'xl.yes' : 'xl.no')]; })], t(code ? 'xl.byCode' : 'xl.byBr'));
     add([[t('xl.code'), t('col.dest'), t('col.reg'), ...LEVELS.map(x => `${t('xl.areas')} ${t('lvs.' + x)}`), 'Office_Type', t('xl.main'), t('xl.how'), t('xl.onmap')],
       ...BRANCHES.map(b => [b.code, b.name, b.reg, ...b.areas, [...new Set(b.office.filter(Boolean))].join(', '), brLabel(b.m), t('ms.' + b.ms), t(b.ll ? 'xl.yes' : 'xl.no')])], t('xl.master'));
   } else if (key === 'flow') {
@@ -2237,6 +2279,7 @@ document.addEventListener('click', e => {
   }
   if (open) return openModal(JSON.parse(open.dataset.open));
   if (tg === $('#modal')) return closeModal();
+  const zb = tg.closest('[data-zoom]'); if (zb) { MAPZ = zb.dataset.zoom; hideTip(); return renderMap(); }
   const lvb = tg.closest('[data-lvset]'); if (lvb) { S.lv = lvb.dataset.lvset; return render(); }
   const c = tg.closest('[data-clear]'); if (c) { if (c.dataset.clear === '*') ['cust', 'scope', 'reg', 'btype', 'lv', 'branch'].forEach(k => { S[k] = ''; }); else S[c.dataset.clear] = ''; return render(); }
   const ww = tg.closest('[data-ww]'); if (ww) { S.ww = ww.dataset.ww; remember(); buildCalendar(S.ww); computeAges(); return render(); }
