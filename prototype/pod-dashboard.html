@@ -1472,7 +1472,7 @@ const T = {
   'm.ndOld': ['oldest: {a} WD', 'terlama: {a} HK'],
   'm.ndReq': ['POD return · no return', 'Wajib POD balik · tidak'], 'm.ndReq.tip': ['How many of these will need a POD return once delivered.', 'Berapa yang nanti wajib POD balik setelah terkirim.'],
   'm.ship': ['Average delivery time', 'Rata-rata lama kirim'], 'm.ship.tip': ['Calendar days from POS to delivered. These shipments have no POD return, so there is no POD age.', 'Hari kalender dari POS sampai diterima. Kiriman ini tidak perlu POD balik, jadi tidak ada umur POD.'],
-  'm.days': ['days', 'hari'],
+  'm.days': ['days', 'hari'], 'a.ship': ['Delivery time', 'Lama kirim'], 'a.shipOne': ['calendar days from POS to delivered', 'hari kalender dari POS sampai diterima'],
   'm.noRetCu': ['Customers · % = share of their deliveries without POD return', 'Customer · % = porsi kirimannya yang bukan POD balik'],
   'm.noRetTip': ['{x}: {n} of {s} delivered AWB need no POD return ({p}). Click to filter.', '{x}: {n} dari {s} AWB terkirim tidak perlu POD balik ({p}). Klik untuk menyaring.'],
   'm.critNote': ['Number = critical AWB · % = critical share of that row\'s not-returned POD. Click a row for its critical AWB.', 'Angka = AWB Kritis · % = porsi Kritis dari POD belum balik di baris itu. Klik baris untuk AWB kritisnya.'],
@@ -1603,8 +1603,8 @@ const STATUS = {
 // "sudah melewati X" dihitung per kode, jadi menukar urutan tidak mengubah angka, hanya urutan tampil & status terakhir.
 const CHECKPOINTS = [
   { code: 'POD', label: { en: 'POD', id: 'POD' }, short: { en: 'Physical POD received back', id: 'POD fisik diterima kembali' } },
-  { code: 'PODR', label: { en: 'PODR', id: 'PODR' }, short: { en: 'Checkpoint PODR (definition to be confirmed)', id: 'Checkpoint PODR (definisi menyusul)' } },
-  { code: 'PODS', label: { en: 'PODS', id: 'PODS' }, short: { en: 'Checkpoint PODS (definition to be confirmed)', id: 'Checkpoint PODS (definisi menyusul)' } },
+  { code: 'PODR', label: { en: 'PODR', id: 'PODR' }, short: { en: 'Checkpoint', id: 'Checkpoint' } },
+  { code: 'PODS', label: { en: 'PODS', id: 'PODS' }, short: { en: 'Checkpoint', id: 'Checkpoint' } },
   { code: 'PODP', label: { en: 'PODP', id: 'PODP' }, short: { en: 'POD sent to customer (1 receipt, many POD)', id: 'POD dikirim ke customer (1 resi berisi banyak POD)' } },
   { code: 'ARSIP', label: { en: 'Archived', id: 'Arsip' }, short: { en: 'POD done & archived', id: 'POD selesai & diarsipkan' } },
 ];
@@ -2572,7 +2572,7 @@ function renderAwb(focus) {
   if (r.req && r.grp === 'S') CHECKPOINTS.forEach(c => { const d = r.cp[c.code];
     steps.push([`${L(c.label)} · ${L(c.short)}`, d == null ? t('s.notYet') : fd(d) + (c.code === 'PODP' && r.podp ? ' · ' + t('s.resi', { x: r.podp }) : c.code === 'POD' && r.stpod ? ' · ' + r.stpod : ''), d != null, r.st === c.code ? 'now' : '']); });
   const nPodp = r.podp ? ROWS.filter(x => x.podp === r.podp).length : 0, nSt = r.stpod ? ROWS.filter(x => x.stpod === r.stpod).length : 0;
-  const out = x => x.req && x.grp !== 'S';
+  const out = isOpen;
   const oBr = F.filter(x => x.br === r.br && out(x)), oCu = F.filter(x => x.cust === r.cust && out(x));
   const vPodp = r.podp ? sumV(ROWS.filter(x => x.podp === r.podp)) : 0, vSt = r.stpod ? sumV(ROWS.filter(x => x.stpod === r.stpod)) : 0;
   $('#dialog').innerHTML = `
@@ -2584,14 +2584,14 @@ function renderAwb(focus) {
       <div class="awb-col"><h3>${t('a.summary')}</h3>
         <dl class="facts">
           <dt>${t('a.where')}</dt><dd>${fm(posId)}<b>${esc(nl(posId))}</b><span class="desc">${esc(L(NODE[posId].short))}${r.grp === 'S' ? ' · ' + esc(t('a.mon', { m: monOf(r.pos), r: monOf(r.ret) })) : ''}</span></dd>
-          <dt>${t('c.status')}</dt><dd><b>${r.dlv == null ? esc(nl('ND')) : st ? esc(L(st.label)) : esc(nl('tidak'))}</b>${st && r.dlv != null ? `<span class="desc">${esc(L(st.short))}</span>` : ''}</dd>
-          <dt>${t('a.age')}</dt><dd>${!r.req ? '–' : r.grp === 'N' ? `<b>${r.age} ${U()}</b> · ${esc(t('a.fromPos'))}` : r.grp === 'S' ? `<b>${r.age} ${U()}</b> · <b class="${r.over ? '' : 't-ok'}">${esc(r.over ? t('a.late', { n: r.age - r.sla }) : t('a.ontime'))}</b>` : `<span class="age bg-${r.sev}">${r.age} ${U()}</span> ${mention(r.sev, esc(L(sx.label) + ' · ' + L(sx.short)))}`}<span class="desc">${esc(ageTxt)}</span></dd>
-          <dt>${t('f.cust')}</dt><dd>${go({ node: 'belum', cust: r.cust }, esc(CUST[r.cust].name), '', t('seeCust'))}<span class="desc">SLA ${r.sla} ${U()} · ${t('nOut', { n: fmt(oCu.length), v: rp(sumV(oCu)) })}</span></dd>
+          ${st && r.dlv != null ? `<dt>${t('c.status')}</dt><dd><b>${esc(L(st.label))}</b><span class="desc">${esc(L(st.short))}</span></dd>` : ''}
+          ${!r.req ? `<dt>${t('a.ship')}</dt><dd><b>${fday(r.dlv - r.pos)} ${t('m.days')}</b><span class="desc">${esc(t('a.shipOne'))}</span></dd>` : `<dt>${t('a.age')}</dt><dd>${ r.grp === 'N' ? `<b>${r.age} ${U()}</b> · ${esc(t('a.fromPos'))}` : r.grp === 'S' ? `<b>${r.age} ${U()}</b> · <b class="${r.over ? '' : 't-ok'}">${esc(r.over ? t('a.late', { n: r.age - r.sla }) : t('a.ontime'))}</b>` : `<span class="age bg-${r.sev}">${r.age} ${U()}</span> ${mention(r.sev, esc(L(sx.label) + ' · ' + L(sx.short)))}`}<span class="desc">${esc(ageTxt)}</span></dd>`}
+          <dt>${t('f.cust')}</dt><dd>${go({ node: 'belum', cust: r.cust }, esc(CUST[r.cust].name), '', t('seeCust'))}${r.req ? `<span class="desc">SLA ${r.sla} ${U()}${isOpen(r) ? ' · ' + t('nOut', { n: fmt(oCu.length), v: rp(sumV(oCu)) }) : ''}</span>` : ''}</dd>
           <dt>${t('col.origin')}</dt><dd>${esc(BR[r.org].name)}</dd>
-          <dt>${t('col.dest')}</dt><dd><b>${esc(brLabel(r.dst))}</b><span class="desc">${esc(t('a.main'))} ${go({ node: 'belum', br: r.br }, esc(brLabel(r.br)), '', t('seeBr'))} · ${esc(r.reg)} · ${t('lv.' + r.lv)} · ${t('nOut', { n: fmt(oBr.length), v: rp(sumV(oBr)) })}</span></dd>
+          <dt>${t('col.dest')}</dt><dd><b>${esc(brLabel(r.dst))}</b><span class="desc">${r.br === '?' ? esc(brLabel(r.br)) : esc(t('a.main')) + ' ' + go({ node: 'belum', br: r.br }, esc(brLabel(r.br)), '', t('seeBr'))} · ${esc(r.reg)} · ${t('lv.' + r.lv)}${isOpen(r) ? ' · ' + t('nOut', { n: fmt(oBr.length), v: rp(sumV(oBr)) }) : ''}</span></dd>
           <dt>${t('a.office')}</dt><dd>${esc(r.otype)} <span class="tag">${t('ty.' + r.btype)}</span></dd>
           <dt>${t('f.scope')}</dt><dd>${t('sc.' + r.scope)}</dd>
-          <dt>${t('a.val')}</dt><dd><b>${rp(r.val, true)}</b><span class="desc">${esc(t('a.kg', { k: r.kg }))}${r.req && r.grp !== 'S' ? ' · ' + esc(t('k3.v')) : ''}</span></dd>
+          <dt>${t('a.val')}</dt><dd><b>${rp(r.val, true)}</b><span class="desc">${esc(t('a.kg', { k: r.kg }))}${isOpen(r) ? ' · ' + esc(t('k3.v')) : ''}</span></dd>
         </dl></div>
       <div class="awb-col"><h3>${t('a.journey')}</h3>
         <ol class="timeline">${steps.map(([a, b, done, cls]) => `<li><span class="pt ${cls || (done ? 'done' : '')}">${done && cls !== 'now' ? '✓' : ''}</span><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('')}</ol></div>

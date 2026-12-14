@@ -156,15 +156,16 @@
         "not_delivered": true,
         "delivered_pending": true,
         "returned": true,
-        "no_return": true
+        "no_return": true,
+        "no_duplicate_rows": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v49: modal Belum Terkirim — umur sejak POS (bug '– HK'), wajib POD balik vs tidak, kolom kosong disembunyikan",
+        "reason": "v50: detail AWB — baris Status tidak dobel dengan Posisi, Lama kirim untuk Bukan POD Balik, konteks 'belum balik' hanya untuk AWB belum balik, teks 'definisi menyusul' dihapus",
         "conformance": "pass",
-        "e2e": "169/169 (suite v49)",
+        "e2e": "170/170 (suite v50)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

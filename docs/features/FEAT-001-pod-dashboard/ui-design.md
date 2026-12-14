@@ -197,6 +197,8 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v50 — tinjauan detail AWB (14 Des 2026).** Lihat `design.md` v50. *Verifikasi:* E2E v50 **170/170**; cek baru gagal di v49, lulus di v50. axe 0 (6 kondisi), ESLint 0, `php artisan test` 11/11, pint lulus.
+
 **v49 — tinjauan modal Belum Terkirim (14 Des 2026).** Lihat `design.md` v49. *Verifikasi:* E2E v49 **169/169**; cek baru gagal di v48, lulus di v49. axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
 
 **v48 — tinjauan modal Bukan POD Balik (14 Des 2026).** Lihat `design.md` v48. *Verifikasi:* E2E v48 **168/168**; cek baru gagal di v47, lulus di v48. axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.

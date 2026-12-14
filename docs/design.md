@@ -434,6 +434,13 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v50 — tinjauan detail AWB (14 Des 2026)
+- Baris **Status** hanya tampil bila berbeda dari **Posisi di alur** (AWB Belum Terkirim / Bukan POD Balik dulu menampilkan nama yang sama dua kali).
+- AWB **Bukan POD Balik**: baris "Umur –" diganti **Lama kirim** (hari kalender POS → diterima); SLA customer tidak ditampilkan karena POD tidak wajib kembali.
+- Konteks "n POD belum balik (Rp)" di Customer & Cabang utama dan tanda "Tertahan" di Nilai hanya untuk AWB yang **belum balik** (dulu juga muncul di AWB sudah balik / bukan POD balik / belum terkirim, dan hitungannya ikut memasukkan AWB belum terkirim).
+- Cabang utama yang belum ditentukan tidak lagi tertulis dobel ("cabang utama Cabang utama belum ditentukan").
+- Checkpoint PODR/PODS: teks "(definisi menyusul)" tidak lagi tampil ke pengguna; keterangan = "Checkpoint" sampai definisi resmi diterima (pertanyaan terbuka tetap di spesifikasi).
+
 ## v49 — tinjauan modal "Belum Terkirim" (14 Des 2026)
 - **Bug**: "Rata-rata umur – HK" padahal setiap baris punya umur sejak POS (hingga 76 HK). Penyebab: statistik hanya menghitung POD belum balik. Kini **Rata-rata umur sejak POS** (22 HK) + "terlama: 76 HK".
 - Statistik ke-4 = **Wajib POD balik · tidak** (274 · 63, dengan Rp) — keterangan modal menyebut keduanya, sekarang terlihat berapa yang nanti menambah beban POD balik.
