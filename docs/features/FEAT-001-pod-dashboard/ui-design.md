@@ -177,6 +177,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v36 **139/139**. Cek baru: 4.1 (4 kartu ber-Rp, total = belum balik), gerak (bagian muncul saat di-scroll, batang tumbuh, angka berakhir di nilai yang sama), keyframes hanya transform/opacity, ganti filter < 250 ms dan frame terburuk < 50 ms. Mode reduced motion: tanpa animasi.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
 
+**v37 — Bagian 5 visual (14 Des 2026).** Masukan user: "lanjut bikin bagian 5 lebih visual". Kotak konsentrasi 10 teratas, lencana peringkat, batang porsi ungu per baris, dan urut AWB/Rp/Ungu. Lihat `design.md` v37. *Verifikasi:*
+- E2E v37 **141/141**. Cek baru: kepala konsentrasi = jumlah baris = batang umur, lencana 1–3, batang ungu per baris; urut Rp & Ungu menurun dan tombol aktif bertanda `aria-pressed`.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

@@ -1022,6 +1022,19 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .motion .in :is(.cpf, .ag-chart) > :nth-child(8) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 740ms; }
 @media print { .motion .sec.slide:not(.in) { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .motion *, .motion *::before, .motion *::after { animation: none !important; transition: none !important; } }
+
+/* v37: bagian 5 — konsentrasi 10 teratas, lencana peringkat, porsi ungu, urut */
+.rk-top { display: grid; gap: 6px; margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.rk-th { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; font-size: var(--t-body); } .rk-th > span { font-weight: 600; }
+.rk-cb { height: 12px; background: var(--soft); border-radius: 3px; overflow: hidden; } .rk-cf { display: flex; height: 100%; gap: 1px; }
+.rk-sort { justify-self: start; display: inline-flex; align-items: center; gap: 2px; } .rk-sl { color: var(--muted); font-size: var(--t-meta); margin-right: 6px; }
+.rk-sort button { min-height: 24px; }
+.rank2 .rk-l { display: flex; gap: 10px; align-items: center; } .rk-nm { min-width: 0; } .rk-nm b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rk-nm small { color: var(--muted); font-size: 11.5px; }
+.rk-no { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; box-sizing: border-box; }
+.rk-no.is-top { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.rk-u { display: grid; gap: 3px; justify-items: end; } .rk-ub { display: block; width: 56px; height: 5px; background: var(--soft); border-radius: 3px; overflow: hidden; } .rk-ub > span { display: block; height: 100%; background: var(--sev-ungu); }
+.motion .in .rk-ub > span, .motion .in .rk-cf { transform-origin: left center; animation: m-gx 800ms var(--ease) backwards; animation-delay: 260ms; }
+@media (max-width: 640px) { .rk-u { justify-items: start; grid-template-columns: auto 1fr; align-items: center; gap: 8px; } }
 </style>
 
 <div class="wrap">
@@ -1088,7 +1101,7 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 
   <section class="sec slide" id="s-rank" aria-labelledby="rank-title">
     <div class="sec-h"><h2 id="rank-title"><span class="no">5</span><span class="term" data-t="rank.title" data-tt="rank.tip"></span></h2><span class="sec-m" data-t="rank.sub"></span><button type="button" class="xbtn" data-xport="rank" data-tt="xp.tip"><span data-t="xp"></span></button></div>
-    <div class="rank2"><div><h3 class="sub-h"><span class="no">5.1</span><span id="rk-br-h"></span></h3><ol class="rk-list" id="rk-br"></ol></div><div><h3 class="sub-h"><span class="no">5.2</span><span data-t="f.cust"></span></h3><ol class="rk-list" id="rk-cust"></ol></div></div>
+    <div class="rank2"><div><h3 class="sub-h"><span class="no">5.1</span><span id="rk-br-h"></span></h3><div id="rk-br-top"></div><ol class="rk-list" id="rk-br"></ol></div><div><h3 class="sub-h"><span class="no">5.2</span><span data-t="f.cust"></span></h3><div id="rk-cust-top"></div><ol class="rk-list" id="rk-cust"></ol></div></div>
   </section>
 
   <details class="sec rules-box">
@@ -1339,7 +1352,8 @@ const T = {
   'sk.sub': ['Read left to right · band width = AWB · % of the step before · click any part for its AWB list', 'Baca kiri → kanan · lebar pita = jumlah AWB · % dari langkah sebelumnya · klik bagian mana pun untuk daftar AWB-nya'],
   'fl.sc': ['POD to return per route', 'POD balik per rute'], 'sc.sub': ['POD to return, delivered = 100%', 'POD balik terkirim = 100%'],
   'sc.ret': ['{p} returned', '{p} sudah balik'], 'sc.late': ['late', 'terlambat'], 'sc.ottip': ['On time = share of returned POD that came back within SLA. Click for the late ones.', 'Tepat waktu = porsi POD sudah balik yang kembali dalam SLA. Klik untuk yang terlambat.'], 'sc.ungu': ['· {n} purple', '· {n} ungu'], 'sc.ot': ['{p} on time', '{p} tepat waktu'],
-  'rk.ungu': ['{n} purple', '{n} ungu'],
+  'rk.ungu': ['{n} purple', '{n} ungu'], 'rk.conc': ['Top {k} of {n} hold {p} of POD not returned', '{k} teratas dari {n} memegang {p} POD belum balik'], 'rk.all': ['All {k} shown (100% of POD not returned)', 'Semua {k} ditampilkan (100% POD belum balik)'],
+  'rk.sort': ['Sort by', 'Urut'], 'rk.s.n': ['AWB', 'AWB'], 'rk.s.v': ['Rp', 'Rp'], 'rk.s.u': ['Purple', 'Ungu'],
   'f.title': ['Filters', 'Filter'],
   'wt.title': ['On-time return per week', 'Tepat waktu per minggu'],
   'wt.sub': ['Bar = % of returned POD back within SLA · line = target 80% · green = target met, outlined = below. Click a week for its AWB.', 'Batang = % POD sudah balik yang kembali sesuai SLA · garis = target 80% · hijau = tercapai, berongga = di bawah. Klik minggu untuk AWB-nya.'],
@@ -2112,24 +2126,34 @@ function agingChart() {
 }
 function renderAging() { agingChart(); }
 
+// urutan daftar 5.1/5.2: AWB (default) · Rp · ungu
+const RKSORT = { br: 'n', cust: 'n' };
 function renderRank() {
-  const c = core(F);
-  const top = key => [...new Set(c.belumRows.map(r => r[key]))].map(id => ({ id, rows: c.belumRows.filter(r => r[key] === id) }))
-    .sort((a, b) => b.rows.length - a.rows.length || sumV(b.rows) - sumV(a.rows) || String(a.id).localeCompare(String(b.id))).slice(0, 10);
-  const list = key => {
-    const xs = top(key), max = xs.length ? xs[0].rows.length : 1;
-    return xs.map(x => {
-      const ung = x.rows.filter(r => r.sev === 'ungu').length;
+  const c = core(F), all = c.belumRows, ungOf = rows => rows.filter(r => r.sev === 'ungu');
+  const by = { n: (a, b) => b.rows.length - a.rows.length || sumV(b.rows) - sumV(a.rows), v: (a, b) => sumV(b.rows) - sumV(a.rows) || b.rows.length - a.rows.length, u: (a, b) => ungOf(b.rows).length - ungOf(a.rows).length || b.rows.length - a.rows.length };
+  const top = (key, mode) => [...new Set(all.map(r => r[key]))].map(id => ({ id, rows: all.filter(r => r[key] === id) }))
+    .sort((a, b) => by[mode](a, b) || String(a.id).localeCompare(String(b.id))).slice(0, 10);
+  const list = (key, sk) => {
+    const mode = RKSORT[sk], xs = top(key, mode), max = Math.max(1, ...xs.map(x => x.rows.length));
+    const inTop = xs.flatMap(x => x.rows), share = pct(inTop.length, all.length), nAll = new Set(all.map(r => r[key])).size;
+    const ct = nAll <= xs.length ? t('rk.all', { k: nAll }) : t('rk.conc', { k: xs.length, p: fp(share), n: fmt(nAll) });
+    const head = `<div class="rk-top"><div class="rk-th"><span>${esc(ct)}</span>${amt(inTop.length, sumV(inTop))}</div>
+      <div class="rk-cb" role="img" aria-label="${esc(ct)}"><span class="rk-cf agestack" style="width:${share ?? 0}%">${ageSegs(inTop)}</span></div>
+      <div class="seg rk-sort" role="group" aria-label="${esc(t('rk.sort'))}"><span class="rk-sl">${esc(t('rk.sort'))}</span>${['n', 'v', 'u'].map(m => `<button type="button" data-rksort="${sk}:${m}" aria-pressed="${mode === m}">${esc(t('rk.s.' + m))}</button>`).join('')}</div></div>`;
+    const rows = xs.map((x, i) => {
+      const ung = ungOf(x.rows), up = pct(ung.length, x.rows.length);
       const sub = key === 'dst' ? `${BR[x.id].reg} · ${t('m.under', { x: BR[x.id].m })}` : key === 'br' ? `${BR[x.id].reg}${x.id === '?' ? '' : ' · ' + t('n.kids', { n: KIDS[x.id].length })}` : `SLA ${CUST[x.id].sla} ${U()}`;
-      return `<li><button type="button" class="rk-row" data-k="${key === 'dst' ? 'br' : key}" data-n="${x.rows.length}" data-open="${spec({ node: 'belum', [key]: x.id })}" data-tip="${esc(t('rk.tip', { x: nameOf(key, x.id) }))}">
-        <span class="rk-l"><b>${esc(nameOf(key, x.id))}</b><small>${esc(sub)}</small></span>
+      return `<li><button type="button" class="rk-row" data-k="${key === 'dst' ? 'br' : key}" data-n="${x.rows.length}" data-u="${ung.length}" data-v="${sumV(x.rows)}" data-open="${spec({ node: 'belum', [key]: x.id })}" data-tip="${esc(t('rk.tip', { x: nameOf(key, x.id) }))}">
+        <span class="rk-l"><span class="rk-no${i < 3 ? ' is-top' : ''}">${i + 1}</span><span class="rk-nm"><b>${esc(nameOf(key, x.id))}</b><small>${esc(sub)}</small></span></span>
         <span class="rk-t"><span class="hb-fill agestack" style="width:${(x.rows.length / max) * 100}%">${ageSegs(x.rows)}</span></span>
-        ${amt(x.rows.length, sumV(x.rows))}<span class="rk-u">${ung ? `<span class="t-ungu">${esc(t('rk.ungu', { n: fmt(ung) }))}</span>` : ''}</span></button></li>`;
+        ${amt(x.rows.length, sumV(x.rows))}<span class="rk-u"><span class="rk-ub" aria-hidden="true"><span style="width:${up ?? 0}%"></span></span><span class="t-ungu">${esc(t('rk.ungu', { n: fmt(ung.length) }))}</span></span></button></li>`;
     }).join('') || `<li class="muted">${t('focus.none')}</li>`;
+    return { head, rows };
   };
-  $('#rk-br').innerHTML = list(brKey());
+  const b = list(brKey(), 'br'), cu = list('cust', 'cust');
+  $('#rk-br').innerHTML = b.rows; $('#rk-br-top').innerHTML = b.head;
   $('#rk-br-h').textContent = t(brKey() === 'dst' ? 'rank.code' : 'rank.br');
-  $('#rk-cust').innerHTML = list('cust');
+  $('#rk-cust').innerHTML = cu.rows; $('#rk-cust-top').innerHTML = cu.head;
 }
 
 function renderRules() {
@@ -2588,6 +2612,7 @@ document.addEventListener('click', e => {
   if (tg === $('#modal')) return closeModal();
   const zb = tg.closest('[data-zoom]'); if (zb) { MAPZ = zb.dataset.zoom; hideTip(); return renderMap(); }
   const lvb = tg.closest('[data-lvset]'); if (lvb) { S.lv = lvb.dataset.lvset; return render(); }
+  const rks = tg.closest('[data-rksort]'); if (rks) { const [k, m] = rks.dataset.rksort.split(':'); RKSORT[k] = m; renderRank(); return document.querySelector(`[data-rksort="${k}:${m}"]`)?.focus(); }
   const c = tg.closest('[data-clear]'); if (c) { if (c.dataset.clear === '*') ['cust', 'scope', 'reg', 'btype', 'lv', 'branch'].forEach(k => { S[k] = ''; }); else S[c.dataset.clear] = ''; return render(); }
   const ww = tg.closest('[data-ww]'); if (ww) { S.ww = ww.dataset.ww; remember(); buildCalendar(S.ww); computeAges(); return render(); }
   if (tg.closest('#view-save')) { try { localStorage.setItem('pod-my-view', JSON.stringify(Object.fromEntries(VIEW_KEYS.map(k => [k, S[k]])))); } catch (e) { /* abaikan */ } render(); return toast(t('t.viewSaved')); }

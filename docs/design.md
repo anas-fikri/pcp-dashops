@@ -404,3 +404,9 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - **4.2 "Sebaran per 5 hari kerja"**: kolom umur seperti sebelumnya; kolom tempat median berada diberi latar lembut dan label "median".
 - **Gerak (amandemen §4)**: user memutuskan aturan "tanpa animasi" dicabut; animasi diperbanyak tapi tetap ringan. Pemati animasi global v20 dihapus; lapisan gerak v36 ditambahkan (lihat tabel §4). Hasil ukur: ganti filter ≈ 50 ms render, frame terburuk ≈ 17 ms (60 fps) di 1440 px.
 
+## v37 — Bagian 5 visual (14 Des 2026)
+- Di atas tiap daftar (5.1 cabang, 5.2 customer) ada **kotak konsentrasi**: "10 teratas dari n memegang x% POD belum balik" + AWB + Rp, dengan batang umur 10 teratas terhadap seluruh belum balik (sisa = latar pudar). Bila semua grup muat (≤ 10), tertulis "Semua k ditampilkan".
+- **Lencana peringkat**: 1–3 terisi tinta, 4–10 bergaris. Tiap baris punya **batang porsi ungu** (`--sev-ungu`) di atas teks "n ungu".
+- **Urut: AWB · Rp · Ungu** per daftar (default AWB). Ini hanya mengubah urutan; isi tetap sama, jadi tidak dianggap pengalih tampilan (pengecualian dicatat di e2e). Excel tetap memakai urutan AWB.
+- Gerak: batang konsentrasi & porsi ungu ikut tumbuh (m-gx). Tanpa token baru.
+

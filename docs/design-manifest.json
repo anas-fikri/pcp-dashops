@@ -60,15 +60,17 @@
         "stuck_status_columns": true,
         "route_cards": true,
         "aging_mix": true,
-        "motion_light": true
+        "motion_light": true,
+        "rank_concentration": true,
+        "rank_sort": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v36: bagian 4 (4.1 warna umur, 4.2 median) + lapisan gerak ringan sesuai amandemen §4",
+        "reason": "v37: bagian 5 — konsentrasi 10 teratas, lencana peringkat, porsi ungu, urut AWB/Rp/Ungu",
         "conformance": "pass",
-        "e2e": "139/139 (suite v36)",
+        "e2e": "141/141 (suite v37)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
