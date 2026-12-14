@@ -76,9 +76,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v46: modal Sudah Balik — tingkat tepat waktu vs target, tren mingguan, penyumbang tepat waktu terendah",
+        "reason": "v47–v48: kolom Lama kembali (Sudah Balik); modal Bukan POD Balik — lama kirim, kolom kosong disembunyikan, urut terbaru diterima, % customer",
         "conformance": "pass",
-        "e2e": "167/167 (suite v46)",
+        "e2e": "168/168 (suite v48)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -129,15 +129,16 @@
         "critical_vs_limit_headline": true,
         "status_since": true,
         "critical_contributors": true,
-        "returned_rate_trend": true
+        "returned_rate_trend": true,
+        "no_return_view": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v46: modal Sudah Balik — tingkat tepat waktu vs target, tren mingguan, penyumbang tepat waktu terendah",
+        "reason": "v47–v48: kolom Lama kembali (Sudah Balik); modal Bukan POD Balik — lama kirim, kolom kosong disembunyikan, urut terbaru diterima, % customer",
         "conformance": "pass",
-        "e2e": "167/167 (suite v46)",
+        "e2e": "168/168 (suite v48)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
@@ -160,9 +161,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v46: modal Sudah Balik — tingkat tepat waktu vs target, tren mingguan, penyumbang tepat waktu terendah",
+        "reason": "v47–v48: kolom Lama kembali (Sudah Balik); modal Bukan POD Balik — lama kirim, kolom kosong disembunyikan, urut terbaru diterima, % customer",
         "conformance": "pass",
-        "e2e": "167/167 (suite v46)",
+        "e2e": "168/168 (suite v48)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

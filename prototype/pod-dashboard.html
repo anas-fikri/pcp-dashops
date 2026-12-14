@@ -648,6 +648,7 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
 .mtable td { vertical-align: top; }
 .mtable td.l { white-space: normal; }
 .mtable.no-ret .c-rt { display: none; }
+.mtable.no-age :is(th, td):nth-child(3), .mtable.no-age :is(th, td):nth-child(7) { display: none; }
 .mtable th .th-b[data-msort="age"] { white-space: normal; max-width: 9.5em; text-align: right; }
 .mtable .desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
 .mtable td .age { min-width: 30px; }
@@ -1466,6 +1467,10 @@ const T = {
   'ks.ret': ['Returned in {m}: {n} ({p}) · {v}', 'Balik di {m}: {n} ({p}) · {v}'], 
   'kx.ret': ['{n} of {b} POD to return', '{n} dari {b} POD balik'],
   'd.pts': ['pts', 'poin'],
+  'm.ship': ['Average delivery time', 'Rata-rata lama kirim'], 'm.ship.tip': ['Calendar days from POS to delivered. These shipments have no POD return, so there is no POD age.', 'Hari kalender dari POS sampai diterima. Kiriman ini tidak perlu POD balik, jadi tidak ada umur POD.'],
+  'm.days': ['days', 'hari'],
+  'm.noRetCu': ['Customers · % = share of their deliveries without POD return', 'Customer · % = porsi kirimannya yang bukan POD balik'],
+  'm.noRetTip': ['{x}: {n} of {s} delivered AWB need no POD return ({p}). Click to filter.', '{x}: {n} dari {s} AWB terkirim tidak perlu POD balik ({p}). Klik untuk menyaring.'],
   'm.critNote': ['Number = critical AWB · % = critical share of that row\'s not-returned POD. Click a row for its critical AWB.', 'Angka = AWB Kritis · % = porsi Kritis dari POD belum balik di baris itu. Klik baris untuk AWB kritisnya.'],
   'm.critBr': ['Main branches · most critical', 'Cabang utama · kritis terbanyak'], 'm.critCu': ['Customers · most critical', 'Customer · kritis terbanyak'], 'm.critSt': ['Statuses · most critical', 'Status · kritis terbanyak'],
   'm.critTip': ['{x}: {n} critical of {s} not returned ({p}) · {v}. Click for these critical AWB.', '{x}: {n} kritis dari {s} belum balik ({p}) · {v}. Klik untuk melihat AWB kritisnya.'],
@@ -2390,7 +2395,7 @@ function specLabel(sp) {
   if (sp.stpod) parts.push(['stpod', t('sp.stpod', { x: sp.stpod })]);
   return parts;
 }
-function openModal(sp) { M.why = window.innerWidth > 720; M.last = document.activeElement; M.sp = { node: 'all', ...sp }; M.q = ''; M.page = 0; M.sort = 'age'; M.dir = -1; M.awb = null; $('#modal').hidden = false; document.body.style.overflow = 'hidden'; renderModal(true); }
+function openModal(sp) { M.why = window.innerWidth > 720; M.last = document.activeElement; M.sp = { node: 'all', ...sp }; M.q = ''; M.page = 0; M.sort = M.sp.node === 'tidak' ? 'dlv' : 'age'; M.dir = -1; M.awb = null; $('#modal').hidden = false; document.body.style.overflow = 'hidden'; renderModal(true); }
 function closeModal() { $('#modal').hidden = true; document.body.style.overflow = ''; hideTip(); if (M.last && M.last.focus) M.last.focus(); }
 const docMode = sp => !!(sp.podp || sp.stpod);
 const pool = sp => (docMode(sp) ? ROWS : sp.coh ? ROWS.filter(inDims) : F).filter(testOf(sp));
@@ -2404,6 +2409,7 @@ function renderModal(focus) {
   const ctxRows = id => pool({ ...ctx, node: id });
   const nv = rr => ({ n: fmt(rr.length), v: rp(sumV(rr)) });
   const isRet = inRet(node.id), mixed = ['all', 'balik'].includes(node.id);
+  const noAge = rows.length > 0 && rows.every(r => !r.req), shipAvg = noAge ? rows.reduce((a, r) => a + (r.dlv - r.pos), 0) / rows.length : null;
   const rateMode = isRet && !!(sp.ot || sp.over), retAll = isRet ? pool({ ...rowBase, node: sp.node }) : [];
   const openMode = !isRet && !mixed && pathOf(node.id).includes('belum'), openAll = openMode ? pool({ ...rowBase, node: sp.node }).filter(isOpen) : [];
   const critRows = openAll.filter(r => r.sev === 'ungu'), critP = openAll.length ? pct(critRows.length, openAll.length) : null;
@@ -2425,7 +2431,9 @@ function renderModal(focus) {
   const critWhy = openMode && !sp.sev && critRows.length;
   const why = [];
   if (!sp.br) why.push(isRet ? lowRate('br', t('m.lowBr')) : critWhy ? critRank('br', t('m.critBr')) : contrib('br', t('m.topBr')));
-  if (!sp.cust) why.push(isRet ? lowRate('cust', t('m.lowCu')) : critWhy ? critRank('cust', t('m.critCu')) : contrib('cust', t('m.topCu')));
+  if (!sp.cust && noAge) { const dl = pool({ ...rowBase, node: 'kirim' }); why.push(`<div><h3>${t('m.noRetCu')}</h3>${groupCount(rows, 'cust').slice(0, 4).map(([id, n]) => { const all = dl.filter(r => r.cust === id).length;
+    return `<button type="button" data-mrefine='${esc(JSON.stringify({ cust: id }))}' data-tip="${esc(t('m.noRetTip', { x: CUST[id].name, n: fmt(n), s: fmt(all), p: fp(pct(n, all)) }))}"><span>${esc(CUST[id].name)}<span class="rpm"> · ${rp(sumV(rows.filter(r => r.cust === id)))}</span></span><b>${fmt(n)}</b><span class="p">${fp(pct(n, all))}</span></button>`; }).join('')}</div>`); }
+  else if (!sp.cust) why.push(isRet ? lowRate('cust', t('m.lowCu')) : critWhy ? critRank('cust', t('m.critCu')) : contrib('cust', t('m.topCu')));
   if (critWhy && !STATUS[sp.node]) why.push(critRank('st', t('m.critSt')));
   else if (!STATUS[sp.node] && !['tidak', 'ND'].includes(sp.node)) why.push(`<div><h3>${t('m.topSt')}</h3>${groupCount(rows, 'st').slice(0, 4).map(([id, n]) => `
     <button type="button" ${NODE[id] ? `data-mnode="${id}"` : `data-mrefine='${esc(JSON.stringify({ st: id }))}'`} data-tip="${esc(L(STATUS[id].short))}"><span>${esc(L(STATUS[id].label))}<span class="rpm"> · ${rp(sumV(rows.filter(r => r.st === id)))}</span></span><b>${fmt(n)}</b><span class="p">${fp(pct(n, rows.length))}</span></button>`).join('')}</div>`);
@@ -2444,6 +2452,7 @@ function renderModal(focus) {
     stat('share', t('m.part'), t('m.part.tip'), par ? fp(pct(rows.length, par.length)) : '100%',
       par ? esc(t('m.ofParent', { x: nl(node.p), n: fmt(par.length), v: rp(sumV(par)) })) + (bal ? `<br>${esc(t('m.ofBalik', { p: fp(pct(rows.length, bal.length)) }))}` : '') : esc(t('m.ofAll'))),
     stat('val', t('m.val'), t('m.val.tip'), rp(vRows), rateMode ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(retAll))), x: nl(sp.node) })) : par ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(par))), x: nl(node.p) })) : '', rp(vRows, true)),
+    noAge ? stat('age', t('m.ship'), t('m.ship.tip'), `${fday(shipAvg)} <small>${t('m.days')}</small>`) :
     stat('age', t(isRet ? 'm.avgRet' : mixed ? 'm.avgOpen' : 'm.avgAge'), t(isRet ? 'm.avgRet.tip' : 'm.avgAge.tip'), `${fday(avg)} <small>${U()}</small>`,
       ageRows.length && !(isRet && (sp.ot || sp.over)) ? `<span${isRet ? '' : ` data-tip="${esc(t('m.past.tip', { n: fmt(ageRows.filter(r => !r.over && r.sev === 'merah').length) }))}"`}>${t(isRet ? 'm.late' : 'm.past')}: <b>${fmt(over)}</b> (${fp(pct(over, ageRows.length))})</span>` : ''),
     openMode ? stat('crit', L(SEVK.ungu.label), `${L(SEVK.ungu.def)} ${t('m.crit.tip', { m: TARGET.purpleMax })}`, `<span class="t-ungu">${critP == null ? '–' : fp(critP)}</span>`,
@@ -2498,7 +2507,7 @@ function renderModal(focus) {
     ${rows.length && why.length ? `<details class="mwhy"${M.why ? ' open' : ''}><summary>${t('m.contrib')}</summary><div class="why">${why.join('')}</div>${critWhy ? `<p class="why-n muted">${esc(t('m.critNote'))}</p>` : ''}</details>` : ''}
     <div class="tools"><input type="search" id="m-q" placeholder="${esc(t('m.search'))}" value="${esc(M.q)}" aria-label="${esc(t('m.search'))}">
       <button type="button" class="btn primary" id="m-export">${t('m.export', { n: fmt(list.length) })}</button></div>
-    <div class="tw"><table class="mtable${rows.every(r => r.ret == null) ? ' no-ret' : ''}">
+    <div class="tw"><table class="mtable${rows.every(r => r.ret == null) ? ' no-ret' : ''}${noAge ? ' no-age' : ''}">
       <thead><tr>${COLS.map(([k, lk, tk, cls]) => `<th class="${['awb', 'br', 'st'].includes(k) ? 'l' : ''} ${cls || ''}" aria-sort="${M.sort === k ? (M.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="th-b" data-msort="${k}"${tk ? ` data-tip="${esc(t(k === 'age' && isRet ? 'col.lead.tip' : tk))}"` : ''}>${t(k === 'age' && isRet ? 'col.lead' : lk)}<span class="arr" aria-hidden="true">${M.sort === k ? (M.dir > 0 ? '▲' : '▼') : ''}</span></button></th>`).join('')}</tr></thead>
       <tbody>${pageRows.map(r => `<tr>
         <td class="l"><button type="button" class="go" data-awb="${r.awb}">${r.awb}</button><span class="desc">${esc(CUST[r.cust].name)}</span></td>

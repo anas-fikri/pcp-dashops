@@ -434,6 +434,11 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v48 — tinjauan modal "Bukan POD Balik" (14 Des 2026)
+- Statistik "Rata-rata umur – HK" (selalu kosong: kiriman ini tidak punya umur POD) diganti **Rata-rata lama kirim** (hari kalender POS → diterima).
+- Tabel: kolom **Status** (selalu "Bukan POD Balik") dan **Umur HK** (selalu "–") disembunyikan bila semua baris bukan POD balik; urutan awal = **tanggal diterima terbaru** (dulu urut umur yang kosong semua → urutan acak).
+- Penyumbang customer: % = **porsi kiriman customer itu yang bukan POD balik** (dulu % dari daftar ini) — membantu memeriksa apakah tanda "tidak perlu POD balik" wajar per customer. Tanpa ambang angka baru (aturan bisnis tetap hanya di `config/pod.php`).
+
 ## v47 — kolom "Lama kembali" di modal Sudah Balik (14 Des 2026)
 - Di modal Sudah Balik & rinciannya, header kolom umur = **Lama kembali HK** (EN "Time to return WD"), tooltip: hari kerja dari tanggal "Umur dihitung dari" sampai POD kembali; "terlambat n HK" = hari lewat SLA. Modal lain tetap "Umur HK". Header boleh dua baris agar tabel tidak melebar. Ekspor Excel tetap satu kolom "Umur HK" (berlaku untuk semua baris).
 
