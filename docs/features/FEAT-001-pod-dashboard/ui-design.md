@@ -189,6 +189,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v39 **149/149**. Cek baru: ≤ 12 minggu berurutan, 4 kolom "balik di" berjumlah = Sudah balik, garis target 80%, tumpukan umur ada; klik kolom (minggu terakhir & tengah, 4 kartu) = modal.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
 
+**v40 — Arti bukan warna, nada, pemisah (14 Des 2026).** Masukan user: "review ulang visualisasi bagian 2 … pemisah tiap section lebih jelas … yang disebut arti warnanya … konsistensi tone warna". Lihat `design.md` v40 (amandemen §palet & §Target; token `severity.hitam`, `severity.oranye` diubah). *Verifikasi:*
+- E2E v40 **156/156**. Cek baru: tanpa nama warna di teks (ID & EN), legenda Aman/Mendekati SLA/Lewat SLA/Kritis, tiap bagian kartu dengan jarak, 2.1–2.3 dengan garis pemisah, "Aman" ≠ teks abu & tinta, batang target = warna sudah balik (tanpa berongga), Terkirim = garis + titik.
+- axe 0 pelanggaran (6 kondisi); target sentuh HP < 24 px: 1 (ikon info, seperti sebelumnya). Bawah peta 758 px di 1366×768. Presentasi peta penuh tetap lulus.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

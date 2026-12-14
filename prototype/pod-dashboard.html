@@ -8,7 +8,7 @@
   --ink: #0f172a; --muted: #475569; --line: #e2e8f0;
   --accent: #111827; --accent-strong: #000000; --on-accent: #ffffff; --accent-soft: #f1f3f6;
   --success: #15803d; --success-soft: #dcfce7;
-  --sev-hitam: #475569; --sev-oranye: #f59e0b; --sev-merah: #dc2626; --sev-ungu: #7c3aed;
+  --sev-hitam: #64748b; --sev-oranye: #d97706; --sev-merah: #dc2626; --sev-ungu: #7c3aed;
   --sev-oranye-ink: #b45309; --sev-merah-ink: #b91c1c; --on-sev: #ffffff; --on-oranye: #1f2937;
   --soft-hitam: #e2e8f0; --soft-oranye: #fef3c7; --soft-merah: #fee2e2; --soft-ungu: #ede9fe;
   --tip-bg: #0f172a; --tip-ink: #ffffff;
@@ -36,7 +36,7 @@
   --ink: #f2f4f7; --muted: #9aa4b2; --line: #262c36;
   --accent: #e5e7eb; --accent-strong: #ffffff; --on-accent: #111827; --accent-soft: #232833;
   --success: #4ade80; --success-soft: #14351f;
-  --sev-hitam: #cbd5e1; --sev-oranye: #fbbf24; --sev-merah: #f87171; --sev-ungu: #a78bfa;
+  --sev-hitam: #94a3b8; --sev-oranye: #fbbf24; --sev-merah: #f87171; --sev-ungu: #a78bfa;
   --sev-oranye-ink: #fbbf24; --sev-merah-ink: #f87171; --on-sev: #0f172a; --on-oranye: #0f172a;
   --soft-hitam: #1e293b; --soft-oranye: #3a2a0a; --soft-merah: #3f1d1d; --soft-ungu: #2e1f4d;
   --tip-bg: #f1f0ee; --tip-ink: #17181b;
@@ -53,7 +53,7 @@
   --ink: #f2f4f7; --muted: #9aa4b2; --line: #262c36;
   --accent: #e5e7eb; --accent-strong: #ffffff; --on-accent: #111827; --accent-soft: #232833;
   --success: #4ade80; --success-soft: #14351f;
-  --sev-hitam: #cbd5e1; --sev-oranye: #fbbf24; --sev-merah: #f87171; --sev-ungu: #a78bfa;
+  --sev-hitam: #94a3b8; --sev-oranye: #fbbf24; --sev-merah: #f87171; --sev-ungu: #a78bfa;
   --sev-oranye-ink: #fbbf24; --sev-merah-ink: #f87171; --on-sev: #0f172a; --on-oranye: #0f172a;
   --soft-hitam: #1e293b; --soft-oranye: #3a2a0a; --soft-merah: #3f1d1d; --soft-ungu: #2e1f4d;
   --tip-bg: #f1f0ee; --tip-ink: #17181b;
@@ -1080,6 +1080,31 @@ body.present #s-map .map-side { width: 270px; padding: 8px 10px; } body.present 
 @media (max-height: 740px) { body.present #s-map .map-side #map-list li:nth-child(n+4) { display: none; } }
 body.present #s-map .map-lg { bottom: auto; right: auto; top: 2px; left: 12%; }
 body.present .wrap:has(#s-map.active) { max-width: none; }
+
+/* v40: tiap bagian = kartu sendiri; sub-bagian dipisah garis; keterangan rata di bawah judulnya */
+.sec { border: 1px solid var(--line); border-radius: 14px; padding: 0 20px 20px; margin: 0 0 24px; background: var(--card); }
+.sec > .sec-h { margin: 0 -20px 18px; padding: 12px 20px; border-radius: 13px 13px 0 0; border-bottom: 1px solid var(--line); }
+.sub-h, h3.sub-h, .tg-k.sub-h { border-left: 0; padding-left: 0; }
+.sub-d, .fd-sub.sub-d { border-left: 0; padding: 0 0 0 30px; }
+.sub-h + .sub-d { margin-top: -6px; }
+.tg-h .sub-d { padding-left: 30px; flex-basis: 100%; margin: -4px 0 0; }
+.verdict { border: 0; padding: 0; background: none; margin: 0; }
+.verdict .vc-top { display: block; margin: -6px 0 12px; } .verdict .vc-top b { color: var(--ink); font-weight: 600; }
+:is(.sub-blk, #targets, .fd, .scs, .sub-h.ag-ch) { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 22px; }
+#targets { row-gap: 10px; } #legend { border-top: 1px dashed var(--line); margin-top: 18px; padding-top: 12px; }
+.ks-k .ks-c { position: relative; }
+.ks-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ks-line polyline { fill: none; stroke: var(--ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ks-line .ks-dash { stroke-dasharray: 3 3; opacity: .6; }
+.ks-dot { position: absolute; left: 50%; width: 5px; height: 5px; margin: 0 0 -2.5px -2.5px; border-radius: 50%; background: var(--ink); }
+.ks-c:last-child .ks-dot { width: 7px; height: 7px; margin: 0 0 -3.5px -3.5px; }
+.ks-c.part .ks-dot { background: var(--card); border: 1.5px solid var(--ink); box-sizing: border-box; }
+.ks-c.part > :is(.ks-b, .ks-st) { opacity: .5; }
+.ks-c.hit .ks-b, .ks-c.miss .ks-b { background: var(--data-ret); } .ks-c.few .ks-b { background: var(--muted); opacity: .3; }
+.lg-m { display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 4px; border: 1px solid currentColor; border-radius: 50%; font-size: 9.5px; line-height: 1; }
+.lg-tick { display: inline-block; width: 2px; height: 12px; margin: 0 6px 0 4px; background: var(--ink); vertical-align: -2px; }
+body.present .rules-box { display: none; } body.present .sec { border: 0; border-radius: 0; padding: 0; margin: 0; background: none; } body.present .sec > .sec-h { margin: 0 0 14px; border-radius: 8px; border-bottom: 0; }
+@media (max-width: 640px) { .sec { padding: 0 0 14px; border-left: 0; border-right: 0; border-radius: 0; } .sec > .sec-h { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; border-bottom: 0; } .sub-d, .tg-h .sub-d { padding-left: 0; } }
 </style>
 
 <div class="wrap">
@@ -1129,7 +1154,8 @@ body.present .wrap:has(#s-map.active) { max-width: none; }
   <section class="sec slide" id="s-now" aria-labelledby="now-title">
     <div class="sec-h"><h2 id="now-title"><span class="no">2</span><span class="term" data-t="now.title" data-tt="now.tip"></span></h2><span class="sec-m" id="now-meta"></span><button type="button" class="xbtn" data-xport="now" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <div class="verdict" id="status" aria-live="polite"></div>
-    <div class="kpis" id="kpis"></div>
+    <div class="sub-blk" id="kpi-blk"><h3 class="sub-h"><span class="no">2.2</span><span data-t="kp.h"></span></h3><p class="sub-d" data-t="kp.d"></p>
+    <div class="kpis" id="kpis"></div></div>
     <div class="tgts" id="targets"></div>
     <div class="legend" id="legend"></div>
   </section>
@@ -1222,14 +1248,14 @@ const T = {
   'tree.tip': ['Same split as the working sketch: shipments → POD to return / no return → returned / not returned → status → route. Bar length = number of AWB.', 'Pembagian sama dengan sketsa kerja: kiriman → POD balik / tidak balik → sudah / belum balik → status → rute. Panjang batang = jumlah AWB.'],
   'c.status': ['Status', 'Status'], 
   'c.count': ['Count', 'Jumlah'], 'c.parent': ['% of parent', '% induk'], 
-  'c.colour': ['Age colour', 'Warna umur'], 
-  'sev.title': ['Age Colour of POD Not Returned', 'Warna Umur POD Belum Balik'],
+  'c.colour': ['Age status', 'Status umur'], 
+  'sev.title': ['Age Status of POD Not Returned', 'Status Umur POD Belum Balik'],
   'p.avg': ['Avg WD', 'Rata² HK'], 
   'p.ot': ['On time', 'Tepat waktu'], 
   'p.past': ['Past SLA', 'Lewat SLA'], 
   'g.sla': ['Customer SLA {n} WD', 'Customer SLA {n} HK'], 
   'aging.title': ['Age of POD not returned', 'Umur POD belum balik'],
-  'aging.tip': ['Age of POD not returned yet, per 5 working days (sketch: "aging per 5 days × 6", plus >30 so nothing is lost). Counted from the "Age from" date. Colour = age relative to each customer SLA.', 'Umur POD yang belum balik, per 5 hari kerja (sketsa: "aging per 5 hari × 6", ditambah >30 agar tidak ada yang hilang). Dihitung dari tanggal "Umur dari". Warna = umur relatif terhadap SLA customer.'],
+  'aging.tip': ['Age of POD not returned yet, per 5 working days (sketch: "aging per 5 days × 6", plus >30 so nothing is lost). Counted from the "Age from" date. Age status (safe → critical) is relative to each customer SLA.', 'Umur POD yang belum balik, per 5 hari kerja (sketsa: "aging per 5 hari × 6", ditambah >30 agar tidak ada yang hilang). Dihitung dari tanggal "Umur dari". Status umur (aman → kritis) dihitung terhadap SLA tiap customer.'],
   'total': ['Total', 'Total'], 
   'rank.title': ['Follow up first', 'Tindak lanjut dulu'],
   'rank.tip': ['Top 10 destination branches and customers by POD not returned. Click a row for its AWB list.', '10 cabang tujuan dan customer dengan POD belum balik terbanyak. Klik baris untuk daftar AWB-nya.'],
@@ -1288,10 +1314,10 @@ const T = {
   's.pod': ['POD status: {x}', 'Status POD: {x}'], 's.since': ['since {d}', 'sejak {d}'],
   's.resi': ['Receipt {x}', 'Resi {x}'],
   'rel.podp': ['All AWB in PODP receipt {x} ({n} · {v})', 'Semua AWB di resi PODP {x} ({n} · {v})'], 'rel.stpod': ['All AWB in STPOD {x} ({n} · {v})', 'Semua AWB di STPOD {x} ({n} · {v})'],
-  'rel.status': ['All AWB with status {x} ({n} · {v})', 'Semua AWB berstatus {x} ({n} · {v})'], 'rel.sev': ['All POD not returned in {x} ({n} · {v})', 'Semua belum balik warna {x} ({n} · {v})'],
+  'rel.status': ['All AWB with status {x} ({n} · {v})', 'Semua AWB berstatus {x} ({n} · {v})'], 'rel.sev': ['All not returned · {x} ({n} · {v})', 'Semua belum balik · {x} ({n} · {v})'],
   'seeCust': ['See all POD not returned for this customer', 'Lihat semua POD belum balik customer ini'], 'seeBr': ['See all POD not returned for this main branch', 'Lihat semua POD belum balik cabang utama ini'],
   'nOut': ['{n} POD not returned ({v})', '{n} POD belum balik ({v})'],
-  'sp.age': ['Age {x} WD', 'Umur {x} HK'], 'sp.col': ['Colour {x}', 'Warna {x}'], 'sp.past': ['Past SLA', 'Lewat SLA'],
+  'sp.age': ['Age {x} WD', 'Umur {x} HK'], 'sp.col': ['Age: {x}', 'Umur: {x}'], 'sp.past': ['Past SLA', 'Lewat SLA'],
   'sp.podp': ['PODP receipt {x}', 'Resi PODP {x}'], 'sp.stpod': ['STPOD {x}', 'STPOD {x}'], 'sp.dest': ['Main branch: {x}', 'Cabang utama: {x}'],
   't.saved': ['Excel file saved', 'File Excel disimpan'], 't.cancel': ['Export cancelled', 'Export dibatalkan'], 't.wait': ['Wait a moment, then try again', 'Tunggu sebentar, lalu coba lagi'],
   't.na': ['Export is not available in this view', 'Export tidak tersedia di tampilan ini'], 't.lib': ['Excel library failed to load', 'Library Excel gagal dimuat'],
@@ -1315,7 +1341,7 @@ const T = {
   'view.save.tip': ['Remember these filters; the dashboard opens with them next time (this browser only).', 'Ingat filter ini; dashboard akan terbuka dengan filter ini lain kali (browser ini saja).'],
   'view.saved': ['★ My filters saved', '★ Filter saya tersimpan'],
   'view.save': ['☆ Save my filters', '☆ Simpan filter saya'],
-  'bl.crit': ['Critical (purple)', 'Kritis (ungu)'],
+  'bl.crit': ['Critical', 'Kritis'],
   'bl.ot': ['On-time return', 'Tepat waktu'],
   'top': ['Back to top', 'Kembali ke atas'],
   'map.title': ['Where POD not returned are · per main branch', 'Sebaran POD belum balik · per cabang utama'],
@@ -1365,40 +1391,40 @@ const T = {
   'tg.done': ['All returned', 'Semua sudah balik'], 'tg.none': ['No POD to return', 'Tidak ada POD balik'],
   'tg.edit': ['Target for last month’s shipments', 'Target kiriman 1 bulan lalu'], 'tg.edit2': ['2+ months ago is always 100%. In production this is set in config/pod.php.', '≥ 2 bulan lalu selalu 100%. Di produksi diatur di config/pod.php.'],
   'ru.tg': ['Monthly return target', 'Target pengembalian bulanan'], 'ru.tg.d': ['POD to return that are already delivered, grouped by POS month. Last month’s shipments: at least {t}% back (configurable). Shipments 2 or more months old: 100% back. POD to return not delivered yet are shown separately, outside the target.', 'POD balik yang sudah terkirim, dikelompokkan per bulan POS. Kiriman bulan lalu: minimal {t}% sudah balik (bisa diatur). Kiriman 2 bulan lalu atau lebih lama: 100% sudah balik. POD balik yang belum terkirim ditampilkan terpisah, di luar target.'],
-  'v.crit': ['{n} POD purple ({p}, limit {m}%)', '{n} POD ungu ({p}, batas {m}%)'],
+  'v.crit': ['{n} critical POD ({p}, limit {m}%)', '{n} POD kritis ({p}, batas {m}%)'],
   'v.hold': ['{v} not returned', '{v} belum balik'],
   'vc.sum': ['{n} of {m} targets met', '{n} dari {m} target tercapai'], 'vc.short': ['{d} pts short', 'kurang {d} poin'], 'vc.over': ['{d} pts over the limit', 'lebih {d} poin dari batas'],
   'vc.max': ['limit ≤ {m}%', 'batas ≤ {m}%'], 'vc.left': ['{n} AWB not back', '{n} AWB belum balik'], 'vc.late': ['{n} AWB late', '{n} AWB terlambat'], 'vc.n': ['{n} AWB', '{n} AWB'],
-  'vc.m2': ['Shipments 2+ months old (M+2)', 'Kiriman ≥ 2 bulan lalu (M+2)'], 'vc.m1': ['{m} shipments returned (M+1)', 'Kiriman {m} sudah balik (M+1)'], 'vc.ungu': ['Purple POD (oldest)', 'POD ungu (paling lama)'],
+  'vc.m2': ['Shipments 2+ months old (M+2)', 'Kiriman ≥ 2 bulan lalu (M+2)'], 'vc.m1': ['{m} shipments returned (M+1)', 'Kiriman {m} sudah balik (M+1)'], 'vc.ungu': ['Critical POD (≥ 4 WD past SLA)', 'POD kritis (≥ 4 HK lewat SLA)'],
   'vc.m2.tip': ['Every POD from 2+ months ago must be back. Click for the AWBs still out.', 'Semua POD kiriman ≥ 2 bulan lalu wajib balik. Klik untuk AWB yang belum.'],
   'vc.m1.tip': ['Share of last month’s POD already returned vs the target. Click for the AWBs still out.', 'Porsi POD kiriman bulan lalu yang sudah balik dibanding target. Klik untuk AWB yang belum.'],
   'vc.ot.tip': ['Returned within SLA vs the target. Click for the late ones.', 'Balik dalam SLA dibanding target. Klik untuk yang terlambat.'],
-  'vc.ungu.tip': ['Share of not-returned POD in the oldest (purple) age vs the limit. Click for the list.', 'Porsi POD belum balik di umur paling lama (ungu) dibanding batas. Klik untuk daftarnya.'],
+  'vc.ungu.tip': ['Share of not-returned POD that is critical (≥ 4 WD past SLA) vs the limit. Click for the list.', 'Porsi POD belum balik yang sudah kritis (≥ 4 HK lewat SLA) dibanding batas. Klik untuk daftarnya.'],
   'tg.run': ['month still running', 'bulan berjalan'], 'tg.met': ['met', 'tercapai'], 'tg.backn': ['{n} AWB returned', '{n} AWB sudah balik'],
   'kx.kirim': ['{p} of {n} shipments · {x} not delivered yet', '{p} dari {n} kiriman · {x} belum terkirim'],
-  'kx.crit': ['{n} purple ({p}) · limit {m}%', '{n} ungu ({p}) · batas {m}%'],
-  'lg.k': ['Colour', 'Warna'], 'lg.when': ['Back in', 'Balik di'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['below · late', 'di bawah · terlambat'],
+  'kx.crit': ['{n} critical ({p}) · limit {m}%', '{n} kritis ({p}) · batas {m}%'],
+  'lg.k': ['Status', 'Status'], 'lg.when': ['Back in', 'Balik di'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['not met yet', 'belum tercapai'],
   'fl.sub': ['One picture of the whole flow, then where returned POD stop and where outstanding POD are held. Click any number for its AWB list.', 'Satu gambar untuk seluruh alur, lalu sampai tahap mana POD yang sudah balik dan di mana POD yang belum balik tertahan. Klik angka untuk daftar AWB-nya.'],
   'st.from': ['From', 'Dari'], 'st.next': ['see {x}', 'lanjut di {x}'], 'st.when': ['Returned in:', 'Kembali di:'],
   'st.q1': ['Delivered yet?', 'Sudah terkirim?'], 'st.q2': ['Must the POD come back?', 'Wajib POD balik?'], 'st.q3': ['Is the POD back?', 'POD sudah balik?'],
   'st.q4': ['Returned: which checkpoint has it reached?', 'Sudah balik: sampai tahap mana?'], 'st.q5': ['Not returned: where is it stuck?', 'Belum balik: tertahan di mana?'],
   'fl.tree': ['Shipment hierarchy', 'Hierarki kiriman'], 'fl.tree.s': ['Code = position in the flow; bar length compared with all shipments.', 'Kode = posisi di alur; panjang batang dibanding semua kiriman.'],
-  'fl.when': ['When the POD came back · per shipment month', 'Kapan POD balik · per bulan kirim'], 'fl.when.s': ['Darker blue = back sooner (M+0 → after M+2); colours at the end = not back yet. Line = target {t}% by M+1; 100% by M+2.', 'Biru makin tua = makin cepat balik (M+0 → > M+2); warna di ujung = belum balik. Garis = target {t}% sampai M+1; 100% sampai M+2.'],
+  'fl.when': ['When the POD came back · per shipment month', 'Kapan POD balik · per bulan kirim'], 'fl.when.s': ['Returned: the stronger the shade, the sooner it came back (M+0 → after M+2); the end of the band = not returned yet, by age status. Line = target {t}% by M+1; 100% by M+2.', 'Sudah balik: makin pekat = makin cepat balik (M+0 → > M+2); ujung pita = belum balik menurut status umur. Garis = target {t}% sampai M+1; 100% sampai M+2.'],
   'fl.cp': ['Checkpoints passed', 'Checkpoint yang sudah dilewati'], 'fl.cp.s': ['Out of {x} Returned. Order and list are set in one place and can be changed.', 'Dari {x} Sudah Balik. Urutan & daftar diatur di satu tempat dan bisa diubah.'],
   'wb.run': ['current month', 'bulan berjalan'], 'wb.m1': ['by M+1: {p} (target {t}%)', 'sampai M+1: {p} (target {t}%)'], 'wb.m2': ['by M+2: {p} (must be 100%)', 'sampai M+2: {p} (wajib 100%)'],
-  'wb.part': ['partial', 'sebagian'], 'wb.tick': ['Target {t}% back by M+1', 'Target {t}% balik sampai M+1'], 'cp.stop': ['{n} stopped here', '{n} berhenti di sini'], 'cp.stopn': ['{n} AWB stopped here', '{n} AWB berhenti di sini'], 'cp.done': ['{n} AWB complete', '{n} AWB selesai'], 'cp.stop0': ['none stopped here', 'tidak ada yang berhenti'], 'st.ungu': ['{n} AWB already purple', '{n} AWB sudah ungu'], 'st.ungu0': ['none purple', 'tidak ada yang ungu'], 'st.leg': ['Longest bar = most POD stuck · colour = age, from black (safe) to purple (oldest)', 'Batang terpanjang = paling banyak tertahan · warna = umur, dari hitam (aman) sampai ungu (paling lama)'], 'cp.leg': ['Bar = reached this checkpoint · faded = did not reach it', 'Batang = sudah sampai tahap ini · pudar = tidak sampai'],
+  'wb.part': ['partial', 'sebagian'], 'wb.tick': ['Target {t}% back by M+1', 'Target {t}% balik sampai M+1'], 'cp.stop': ['{n} stopped here', '{n} berhenti di sini'], 'cp.stopn': ['{n} AWB stopped here', '{n} AWB berhenti di sini'], 'cp.done': ['{n} AWB complete', '{n} AWB selesai'], 'cp.stop0': ['none stopped here', 'tidak ada yang berhenti'], 'st.ungu': ['{n} AWB already critical', '{n} AWB sudah kritis'], 'st.ungu0': ['none critical', 'tidak ada yang kritis'], 'st.leg': ['Longest bar = most POD stuck · stacked by age status, from safe (bottom) to critical (top)', 'Batang terpanjang = paling banyak tertahan · ditumpuk menurut status umur, dari aman (bawah) sampai kritis (atas)'], 'cp.leg': ['Bar = reached this checkpoint · faded = did not reach it', 'Batang = sudah sampai tahap ini · pudar = tidak sampai'],
   'sp.cp': ['Passed {x}', 'Sudah melewati {x}'], 'sp.st': ['Last status {x}', 'Status terakhir {x}'], 'sp.mon': ['Shipped {x}', 'Kiriman {x}'],
   'fl.code': ['Code', 'Kode'], 'xl.when': ['When back', 'Kapan balik'], 'xl.ndOut': ['POD to return not delivered yet (outside the target)', 'POD balik belum terkirim (di luar target)'], 'xl.mon': ['POS month', 'Bulan POS'], 'xl.c1': ['% back by M+1', '% balik sampai M+1'], 'xl.c2': ['% back by M+2', '% balik sampai M+2'], 'xl.back': ['Back in (M = shipment month)', 'Balik di (M = month/bulan kirim)'], 'xl.podp': ['PODP no.', 'No. PODP'],
-  'ru.h': ['Hierarchy', 'Hierarki'], 'ru.h.d': ['Delivered (POD to return: returned or not returned yet; no POD return) and not delivered yet. The coloured line on the left marks the group: blue = returned, age colours = not returned, grey = no POD return, dashed = not delivered.', 'Terkirim (POD balik: sudah balik atau belum balik; bukan POD balik) dan belum terkirim. Garis warna di kiri menandai kelompoknya: biru = sudah balik, warna umur = belum balik, abu = bukan POD balik, putus-putus = belum terkirim.'],
+  'ru.h': ['Hierarchy', 'Hierarki'], 'ru.h.d': ['Delivered (POD to return: returned or not returned yet; no POD return) and not delivered yet. The line on the left marks the group, as in the legend: returned, not returned (by age status), no POD return, not delivered.', 'Terkirim (POD balik: sudah balik atau belum balik; bukan POD balik) dan belum terkirim. Garis di kiri menandai kelompoknya, sesuai legenda: sudah balik, belum balik (menurut status umur), bukan POD balik, belum terkirim.'],
   'ru.mn': ['M+0, M+1, M+2 (M = month)', 'M+0, M+1, M+2 (M = month/bulan)'], 'ru.mn.d': ['M = month: the month of the POS date (shipment month). The POD return month is compared with it: M+0 same month, M+1 next month, M+2 two months later. In 2.1, M+1 means the shipment month was last month.', 'M = month (bulan): bulan tanggal POS (bulan kirim). Bulan POD kembali dibandingkan dengannya: M+0 bulan yang sama, M+1 bulan berikutnya, M+2 dua bulan berikutnya. Di 2.1, M+1 berarti bulan kirimnya bulan lalu.'],
   'ru.cp': ['Checkpoint order', 'Urutan checkpoint'], 'ru.cp.d': ['Change the order with the arrows; the counts stay the same, only the order and the last status change. In production: config/pod.php → checkpoints.', 'Ubah urutan dengan tombol panah; jumlah tidak berubah, hanya urutan dan status terakhir. Di produksi: config/pod.php → checkpoints.'],
   'cp.up': ['Move {x} up', 'Naikkan {x}'], 'cp.down': ['Move {x} down', 'Turunkan {x}'],
   'sk.title': ['From shipment to POD returned', 'Dari kiriman sampai POD balik'],
   'sk.sub': ['Read left to right · band width = AWB · % of the step before · click any part for its AWB list', 'Baca kiri → kanan · lebar pita = jumlah AWB · % dari langkah sebelumnya · klik bagian mana pun untuk daftar AWB-nya'],
   'fl.sc': ['POD to return per route', 'POD balik per rute'], 'sc.sub': ['POD to return, delivered = 100%', 'POD balik terkirim = 100%'],
-  'sc.ret': ['{p} returned', '{p} sudah balik'], 'sc.late': ['late', 'terlambat'], 'sc.ottip': ['On time = share of returned POD that came back within SLA. Click for the late ones.', 'Tepat waktu = porsi POD sudah balik yang kembali dalam SLA. Klik untuk yang terlambat.'], 'sc.ungu': ['· {n} purple', '· {n} ungu'], 'sc.ot': ['{p} on time', '{p} tepat waktu'],
-  'rk.ungu': ['{n} purple', '{n} ungu'], 'rk.conc': ['Top {k} of {n} hold {p} of POD not returned', '{k} teratas dari {n} memegang {p} POD belum balik'], 'rk.all': ['All {k} shown (100% of POD not returned)', 'Semua {k} ditampilkan (100% POD belum balik)'],
-  'rk.sort': ['Sort by', 'Urut'], 'rk.s.n': ['AWB', 'AWB'], 'rk.s.v': ['Rp', 'Rp'], 'rk.s.u': ['Purple', 'Ungu'],
+  'sc.ret': ['{p} returned', '{p} sudah balik'], 'sc.late': ['late', 'terlambat'], 'sc.ottip': ['On time = share of returned POD that came back within SLA. Click for the late ones.', 'Tepat waktu = porsi POD sudah balik yang kembali dalam SLA. Klik untuk yang terlambat.'], 'sc.ungu': ['· {n} critical', '· {n} kritis'], 'sc.ot': ['{p} on time', '{p} tepat waktu'],
+  'rk.ungu': ['{n} critical', '{n} kritis'], 'rk.conc': ['Top {k} of {n} hold {p} of POD not returned', '{k} teratas dari {n} memegang {p} POD belum balik'], 'rk.all': ['All {k} shown (100% of POD not returned)', 'Semua {k} ditampilkan (100% POD belum balik)'],
+  'rk.sort': ['Sort by', 'Urut'], 'rk.s.n': ['AWB', 'AWB'], 'rk.s.v': ['Rp', 'Rp'], 'rk.s.u': ['Critical', 'Kritis'],
   'f.title': ['Filters', 'Filter'],
   'wt.title': ['On-time return per week', 'Tepat waktu per minggu'],
   'wt.sub': ['Bar = % of returned POD back within SLA · line = target 80% · green = target met, outlined = below. Click a week for its AWB.', 'Batang = % POD sudah balik yang kembali sesuai SLA · garis = target 80% · hijau = tercapai, berongga = di bawah. Klik minggu untuk AWB-nya.'],
@@ -1406,7 +1432,10 @@ const T = {
   'wt.tip': ['Week of {d}: {n} of {s} returned on time ({p}) · {v}', 'Minggu {d}: {n} dari {s} kembali tepat waktu ({p}) · {v}'],
   'wt.few': ['too few to compare', 'terlalu sedikit'],
   'rk.tip': ['Open the AWB list not returned for {x}', 'Buka daftar AWB belum balik untuk {x}'],
-  'kl.ot': ['On time', 'Tepat waktu'], 'ks.wk': ['per POS week', 'per minggu POS'], 'ks.when': ['returned in', 'balik di'],
+  'kl.ot': ['On time', 'Tepat waktu'], 'vc.h': ['Targets that need action', 'Target yang perlu tindakan'], 'vc.hok': ['Targets', 'Target'],
+  'vc.d': ['not met first (!) · click a card for its AWB list', 'yang belum tercapai di depan (!) · klik kartu untuk daftar AWB-nya'],
+  'kp.h': ['Main figures', 'Angka utama'], 'kp.d': ['Delivered → returned → on time; not returned = still to chase · small charts per POS week (last 12), click a column for its AWB list', 'Terkirim → sudah balik → tepat waktu; belum balik = yang masih harus ditagih · grafik kecil per minggu POS (12 terakhir), klik kolom untuk daftar AWB-nya'],
+  'ks.part': ['(current week, not complete)', '(minggu berjalan, belum lengkap)'], 'lg.line': ['line = target', 'garis = target'], 'ks.wk': ['per POS week', 'per minggu POS'], 'ks.when': ['returned in', 'balik di'],
   'ks.kirim': ['Week of {d}: {n} delivered · {v}', 'Minggu {d}: {n} terkirim · {v}'], 'ks.not': ['Week of {d}: {n} not returned yet · {v}', 'Minggu {d}: {n} belum balik · {v}'],
   'ks.ret': ['Returned in {m}: {n} ({p}) · {v}', 'Balik di {m}: {n} ({p}) · {v}'], 
   'kx.ret': ['{n} of {b} POD to return', '{n} dari {b} POD balik'],
@@ -1432,7 +1461,7 @@ const T = {
   'col.pos': ['POS', 'POS'],
   'basis.pos': ['POS', 'POS'],
   'basis.dlv': ['Delivered', 'Delivered'],
-  'f.basis.tip': ['Start date for every age, aging bucket, colour and SLA check. Delivered = operational view (SLA contract). POS = transaction view. Parcels not delivered yet always count from POS.', 'Tanggal awal untuk semua umur, kelompok aging, warna, dan cek SLA. Delivered = sudut pandang operasional (kontrak SLA). POS = sudut pandang transaksi. Paket yang belum terkirim selalu dihitung dari POS.'],
+  'f.basis.tip': ['Start date for every age, aging bucket, age status and SLA check. Delivered = operational view (SLA contract). POS = transaction view. Parcels not delivered yet always count from POS.', 'Tanggal awal untuk semua umur, kelompok aging, status umur, dan cek SLA. Delivered = sudut pandang operasional (kontrak SLA). POS = sudut pandang transaksi. Paket yang belum terkirim selalu dihitung dari POS.'],
   'f.basis': ['Age from', 'Umur dihitung dari'],
   'f.reg': ['Region', 'Region'], 'f.reg.tip': ['Operational region of the destination branch (from the coverage master).', 'Region operasional cabang tujuan (dari master coverage area).'],
   'present': ['Present', 'Presentasi'], 'present.tip': ['Full-screen presentation: one section per screen. Use ← → or the bar at the bottom; Esc to exit.', 'Presentasi layar penuh: satu bagian per layar. Pakai ← → atau bar di bawah; Esc untuk keluar.'],
@@ -1539,10 +1568,10 @@ const syncCheckpoints = () => CHECKPOINTS.forEach(c => { STATUS[c.code] = { grp:
 syncCheckpoints();
 
 const SEV = [
-  { k: 'hitam', label: { en: 'Black', id: 'Hitam' }, short: { en: 'Safe', id: 'Aman' }, def: { en: 'At least 3 WD before the SLA deadline.', id: 'Umur masih ≥ 3 HK sebelum batas SLA.' }, lo: () => 0, hi: s => s - 3 },
-  { k: 'oranye', label: { en: 'Orange', id: 'Oranye' }, short: { en: 'Near SLA', id: 'Mendekati SLA' }, def: { en: '1–2 WD before the SLA deadline. Chase the POD now.', id: 'Tinggal 1–2 HK sebelum batas SLA. Segera tagih POD-nya.' }, lo: s => s - 2, hi: s => s - 1 },
-  { k: 'merah', label: { en: 'Red', id: 'Merah' }, short: { en: 'Due / past SLA', id: 'Jatuh tempo / lewat SLA' }, def: { en: 'From the SLA day up to 3 WD after it.', id: 'Dari hari batas SLA sampai 3 HK sesudahnya.' }, lo: s => s, hi: s => s + 3 },
-  { k: 'ungu', label: { en: 'Purple', id: 'Ungu' }, short: { en: 'Critical, escalate', id: 'Kritis, perlu eskalasi' }, def: { en: '4 WD or more past the SLA.', id: 'Sudah ≥ 4 HK melewati SLA.' }, lo: s => s + 4, hi: () => Infinity },
+  { k: 'hitam', label: { en: 'Safe', id: 'Aman' }, short: { en: '≥ 3 WD before the SLA deadline', id: 'masih ≥ 3 HK sebelum batas SLA' }, def: { en: 'At least 3 WD before the SLA deadline.', id: 'Umur masih ≥ 3 HK sebelum batas SLA.' }, lo: () => 0, hi: s => s - 3 },
+  { k: 'oranye', label: { en: 'Near SLA', id: 'Mendekati SLA' }, short: { en: '1–2 WD left, chase now', id: 'tinggal 1–2 HK, segera tagih' }, def: { en: '1–2 WD before the SLA deadline. Chase the POD now.', id: 'Tinggal 1–2 HK sebelum batas SLA. Segera tagih POD-nya.' }, lo: s => s - 2, hi: s => s - 1 },
+  { k: 'merah', label: { en: 'Past SLA', id: 'Lewat SLA' }, short: { en: 'SLA day up to 3 WD after', id: 'hari SLA s/d 3 HK sesudahnya' }, def: { en: 'From the SLA day up to 3 WD after it.', id: 'Dari hari batas SLA sampai 3 HK sesudahnya.' }, lo: s => s, hi: s => s + 3 },
+  { k: 'ungu', label: { en: 'Critical', id: 'Kritis' }, short: { en: '≥ 4 WD past SLA, escalate', id: '≥ 4 HK lewat SLA, perlu eskalasi' }, def: { en: '4 WD or more past the SLA.', id: 'Sudah ≥ 4 HK melewati SLA.' }, lo: s => s + 4, hi: () => Infinity },
 ];
 const SEVK = Object.fromEntries(SEV.map(s => [s.k, s]));
 const sevOf = (d, s) => SEV.find(x => d <= x.hi(s)).k;
@@ -1560,7 +1589,7 @@ const NODES = [
     label: k < 3 ? { en: `Back in M+${k}`, id: `Balik di M+${k}` } : { en: 'Back after M+2', id: 'Balik > M+2' },
     short: [{ en: 'Back in the shipment month', id: 'Kembali di bulan kirim' }, { en: 'Back the month after shipment', id: 'Kembali 1 bulan setelah bulan kirim' }, { en: 'Back 2 months after shipment', id: 'Kembali 2 bulan setelah bulan kirim' }, { en: 'Back 3 or more months after shipment', id: 'Kembali ≥ 3 bulan setelah bulan kirim' }][k],
     def: { en: 'M = month: the month of the POS date (shipment month). M+0 = POD back in that same month, M+1 = the next calendar month, M+2 = two months later.', id: 'M = month (bulan): bulan tanggal POS (bulan kirim). M+0 = POD kembali di bulan yang sama, M+1 = bulan kalender berikutnya, M+2 = dua bulan berikutnya.' } })),
-  { id: 'belum', p: 'balik', d: 3, t: r => r.grp === 'D', label: { en: 'Not returned', id: 'Belum Balik' }, short: { en: 'POD not back yet', id: 'POD belum kembali' }, def: { en: 'Delivered, but the physical POD is not back yet. Measured against the customer SLA (age colours).', id: 'Sudah terkirim, tetapi POD fisik belum kembali. Diukur terhadap SLA customer (warna umur).' } },
+  { id: 'belum', p: 'balik', d: 3, t: r => r.grp === 'D', label: { en: 'Not returned', id: 'Belum Balik' }, short: { en: 'POD not back yet', id: 'POD belum kembali' }, def: { en: 'Delivered, but the physical POD is not back yet. Measured against the customer SLA (age colours).', id: 'Sudah terkirim, tetapi POD fisik belum kembali. Diukur terhadap SLA customer (status umur).' } },
   ...['MDP', 'PODC', 'REDOC', 'UPLOAD'].map(s2 => ({ id: s2, p: 'belum', d: 4, t: r => r.st === s2 })),
   { id: 'tidak', p: 'kirim', d: 2, t: r => r.dlv != null && !r.req, label: { en: 'No POD return', id: 'Bukan POD Balik' }, short: { en: 'POD need not come back', id: 'POD tidak wajib kembali' }, def: { en: 'Delivered shipments whose physical POD does not have to come back.', id: 'Kiriman terkirim yang POD fisiknya tidak perlu dikembalikan.' } },
   { id: 'ND', p: 'all', d: 1, t: r => r.dlv == null, label: { en: 'Not delivered yet', id: 'Belum Terkirim' }, short: { en: 'Parcel not received yet', id: 'Paket belum diterima penerima' }, def: { en: 'Shipments not yet received by the recipient, with or without POD return. Outside POD performance; age counts from POS.', id: 'Kiriman yang belum diterima penerima, wajib POD balik maupun tidak. Di luar kinerja POD; umur dihitung sejak POS.' } },
@@ -1913,16 +1942,16 @@ function renderNow() {
   const amtTxt = (rows, key) => `<span class="nw"><b>${esc(t(key, { n: fmt(rows.length) }))}</b> ${rp(sumV(rows))}</span>`;
   const cards = [
     { k: 'm2', ok: T2.met, n: T2.out.length, sp: { node: 'belum', coh: 'm2' }, lbl: t('vc.m2'), big: T2.p == null ? '–' : fp(T2.p), tgt: t('tg.t100'),
-      bar: track(T2.p, T2.met ? 'var(--success)' : 'hollow', TARGET.m2), gap: T2.out.length ? amtTxt(T2.out, 'vc.left') : esc(t('tg.done')), tip: t('vc.m2.tip') },
+      bar: track(T2.p, 'var(--data-ret)', TARGET.m2), gap: T2.out.length ? amtTxt(T2.out, 'vc.left') : esc(t('tg.done')), tip: t('vc.m2.tip') },
     { k: 'm1', ok: T1.met, n: T1.out.length, sp: { node: 'belum', coh: 'm1' }, lbl: t('vc.m1', { m: monTxt('m1', {}) }), big: T1.p == null ? '–' : fp(T1.p), tgt: t('tg.tgt', { t: TARGET.m1 }),
-      bar: track(T1.p, T1.met ? 'var(--success)' : 'hollow', TARGET.m1), gap: `${T1.met ? '' : `${esc(t('vc.short', { d: gapPt(T1.p, TARGET.m1) }))} · `}${T1.out.length ? amtTxt(T1.out, 'vc.left') : esc(t('tg.done'))}`, tip: t('vc.m1.tip') },
+      bar: track(T1.p, 'var(--data-ret)', TARGET.m1), gap: `${T1.met ? '' : `${esc(t('vc.short', { d: gapPt(T1.p, TARGET.m1) }))} · `}${T1.out.length ? amtTxt(T1.out, 'vc.left') : esc(t('tg.done'))}`, tip: t('vc.m1.tip') },
     { k: 'ot', ok: okOt, n: lateRows.length, sp: { node: 'sudah', over: true }, lbl: t('kl.ot'), big: fp(ot), tgt: t('tg.tgt', { t: TARGET.ot }),
-      bar: track(ot, okOt ? 'var(--success)' : 'hollow', TARGET.ot), gap: `${okOt ? '' : `${esc(t('vc.short', { d: gapPt(ot, TARGET.ot) }))} · `}${amtTxt(lateRows, 'vc.late')}`, tip: t('vc.ot.tip') },
+      bar: track(ot, 'var(--data-ret)', TARGET.ot), gap: `${okOt ? '' : `${esc(t('vc.short', { d: gapPt(ot, TARGET.ot) }))} · `}${amtTxt(lateRows, 'vc.late')}`, tip: t('vc.ot.tip') },
     { k: 'ungu', ok: okCrit, n: unguRows.length, cls: 't-ungu', sp: { node: 'belum', sev: 'ungu' }, lbl: t('vc.ungu'), big: fp(crit), tgt: t('vc.max', { m: TARGET.purpleMax }),
       bar: track(crit, 'var(--sev-ungu)', TARGET.purpleMax), gap: `${okCrit ? '' : `${esc(t('vc.over', { d: gapPt(crit, TARGET.purpleMax) }))} · `}${amtTxt(unguRows, 'vc.n')}`, tip: t('vc.ungu.tip') },
   ];
   const miss = cards.filter(x => !x.ok);
-  $('#status').innerHTML = `<p class="vc-top"><b>${t(allOk ? 'v.ok' : 'v.act')}</b> <span>${esc(t('vc.sum', { n: cards.length - miss.length, m: cards.length }))}</span></p>`
+  $('#status').innerHTML = `<h3 class="sub-h"><span class="no">2.1</span>${esc(t(allOk ? 'vc.hok' : 'vc.h'))}</h3><p class="sub-d vc-top"><b>${esc(t('vc.sum', { n: cards.length - miss.length, m: cards.length }))}</b> · ${esc(t('vc.d'))}</p>`
     + `<div class="vc-grid">${miss.concat(cards.filter(x => x.ok)).map(vcard).join('')}</div>`;
   const tile = o => `<button type="button" class="kpi" data-k="${o.k}" data-n="${o.n}" data-open="${spec(o.sp)}">
     <span class="k-l" data-tip="${esc(o.tip)}">${o.code ? fm(o.code) : ''}${esc(o.lbl)}</span>
@@ -1932,14 +1961,18 @@ function renderNow() {
   const WK = [...new Set(F.map(r => weekOf(r.pos)))].sort((a, b) => a - b).slice(-12);
   const fdm = d => dDate(d).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const wAxis = WK.length ? `<span class="ks-x"><span>${fdm(WK[0])}</span><span>${esc(t('ks.wk'))}</span><span>${fdm(WK[WK.length - 1])}</span></span>` : '';
-  const byWk = sp => WK.map(w => ({ w, rows: F.filter(testOf({ ...sp, wk: w })) }));
+  const byWk = sp => WK.map(w => ({ w, part: w + 6 > TODAY, rows: F.filter(testOf({ ...sp, wk: w })) }));
+  const pt = x => (x.part ? ' ' + t('ks.part') : '');
   const spark = (cols, extra = '', axis = wAxis, cls = '') => `<span class="kspark${cls}"><span class="ks-g">${cols}</span>${extra}</span>${axis}`;
   const kW = byWk({ node: 'kirim' }), kMax = Math.max(1, ...kW.map(x => x.rows.length));
-  const sparkKirim = spark(kW.map(x => `<span class="ks-c" data-n="${x.rows.length}" data-open="${spec({ node: 'kirim', wk: x.w })}" data-tip="${esc(t('ks.kirim', { d: fd(x.w), n: fmt(x.rows.length), v: rp(sumV(x.rows), true) }))}"><span class="ks-b ks-ink" style="height:${pct(x.rows.length, kMax)}%"></span></span>`).join(''));
+  const kY = x => 8 + 84 * (1 - x.rows.length / kMax), kX = i => ((i + 0.5) / kW.length) * 100;
+  const kPts = kW.map((x, i) => `${kX(i).toFixed(2)},${kY(x).toFixed(2)}`), kPart = kW.length > 1 && kW[kW.length - 1].part;
+  const kLine = `<svg class="ks-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${(kPart ? kPts.slice(0, -1) : kPts).join(' ')}"/>${kPart ? `<polyline class="ks-dash" points="${kPts.slice(-2).join(' ')}"/>` : ''}</svg>`;
+  const sparkKirim = spark(kW.map(x => `<span class="ks-c${x.part ? ' part' : ''}" data-n="${x.rows.length}" data-open="${spec({ node: 'kirim', wk: x.w })}" data-tip="${esc(t('ks.kirim', { d: fd(x.w), n: fmt(x.rows.length), v: rp(sumV(x.rows), true) }) + pt(x))}"><span class="ks-dot" style="bottom:${(100 - kY(x)).toFixed(1)}%"></span></span>`).join(''), kLine, wAxis, ' ks-k');
   const oW = byWk({ node: 'sudah' }).map(x => { const on = x.rows.filter(r => !r.over); return { ...x, on, p: x.rows.length >= MIN_OT ? pct(on.length, x.rows.length) : null }; });
-  const sparkOt = spark(oW.map(x => `<span class="ks-c ${x.p == null ? 'few' : r1(x.p) >= TARGET.ot ? 'hit' : 'miss'}" data-n="${x.on.length}" data-open="${spec({ node: 'sudah', ot: true, wk: x.w })}" data-tip="${esc(t('wt.tip', { d: fd(x.w), n: fmt(x.on.length), s: fmt(x.rows.length), v: rp(sumV(x.on), true), p: x.p == null ? t('wt.few') : fp(x.p) }))}"><span class="ks-b${x.p != null && r1(x.p) < TARGET.ot ? ' bg-late' : ''}" style="height:${x.rows.length ? pct(x.on.length, x.rows.length) : 0}%"></span></span>`).join(''), `<span class="ks-t" style="bottom:${TARGET.ot}%"></span>`);
+  const sparkOt = spark(oW.map(x => `<span class="ks-c ${x.p == null ? 'few' : r1(x.p) >= TARGET.ot ? 'hit' : 'miss'}${x.part ? ' part' : ''}" data-n="${x.on.length}" data-open="${spec({ node: 'sudah', ot: true, wk: x.w })}" data-tip="${esc(t('wt.tip', { d: fd(x.w), n: fmt(x.on.length), s: fmt(x.rows.length), v: rp(sumV(x.on), true), p: x.p == null ? t('wt.few') : fp(x.p) }) + pt(x))}"><span class="ks-b c-ret" style="height:${x.rows.length ? pct(x.on.length, x.rows.length) : 0}%"></span></span>`).join(''), `<span class="ks-t" style="bottom:${TARGET.ot}%"></span>`, wAxis, ' ks-ot');
   const bW = byWk({ node: 'belum' }), bMax = Math.max(1, ...bW.map(x => x.rows.length));
-  const sparkNot = spark(bW.map(x => `<span class="ks-c" data-n="${x.rows.length}" data-open="${spec({ node: 'belum', wk: x.w })}" data-tip="${esc(t('ks.not', { d: fd(x.w), n: fmt(x.rows.length), v: rp(sumV(x.rows), true) }))}"><span class="ks-st" style="height:${pct(x.rows.length, bMax)}%">${ageSegs(x.rows, { node: 'belum', wk: x.w })}</span></span>`).join(''));
+  const sparkNot = spark(bW.map(x => `<span class="ks-c${x.part ? ' part' : ''}" data-n="${x.rows.length}" data-open="${spec({ node: 'belum', wk: x.w })}" data-tip="${esc(t('ks.not', { d: fd(x.w), n: fmt(x.rows.length), v: rp(sumV(x.rows), true) }) + pt(x))}"><span class="ks-st" style="height:${pct(x.rows.length, bMax)}%">${ageSegs(x.rows, { node: 'belum', wk: x.w })}</span></span>`).join(''));
   const rW = [0, 1, 2, 3].map(k => ({ k, rows: F.filter(testOf({ node: 'r' + k })) })), rMax = Math.max(1, ...rW.map(x => x.rows.length)), mLbl = k => (k < 3 ? `M+${k}` : '>M+2');
   const sparkRet = spark(rW.map(x => `<span class="ks-c" data-n="${x.rows.length}" data-open="${spec({ node: 'r' + x.k })}" data-tip="${esc(t('ks.ret', { m: mLbl(x.k), n: fmt(x.rows.length), p: fp(pct(x.rows.length, c.sudah)), v: rp(sumV(x.rows), true) }))}"><span class="ks-b c-ret c-r${x.k}" style="height:${pct(x.rows.length, rMax)}%"></span></span>`).join(''), '',
     `<span class="ks-x ks-4">${rW.map(x => `<span>${mLbl(x.k)}</span>`).join('')}</span>`, ' ks-ret');
@@ -1950,7 +1983,7 @@ function renderNow() {
     tile({ k: 'ret', code: 'sudah', n: c.sudah, sp: { node: 'sudah' }, lbl: nl('sudah'), tip: L(NODE.sudah.def), big: `<b>${fp(pct(c.sudah, c.balik))}</b>`, v: c.vSudah,
       bar: track(pct(c.sudah, c.balik), 'var(--data-ret)'), ctx: esc(t('kx.ret', { n: fmt(c.sudah), b: fmt(c.balik) })), spark: sparkRet }),
     tile({ k: 'ot', n: c.ontime, sp: { node: 'sudah', ot: true }, lbl: t('kl.ot'), tip: t('k5.tip'), big: `<b class="${okOt ? 't-ok' : ''}">${fp(ot)}</b>`, v: c.vOntime,
-      bar: track(ot, okOt ? 'var(--success)' : 'hollow', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${deltaHtml(ot, pct(cp.ontime, cp.sudah), 'p', true)}`, spark: sparkOt }),
+      bar: track(ot, 'var(--data-ret)', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${deltaHtml(ot, pct(cp.ontime, cp.sudah), 'p', true)}`, spark: sparkOt }),
     tile({ k: 'not', code: 'belum', n: c.belum, sp: { node: 'belum' }, lbl: nl('belum'), tip: L(NODE.belum.def), big: `<b>${fmt(c.belum)}</b>`, v: c.vBelum,
       bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>`, spark: sparkNot }),
   ].join('');
@@ -1968,7 +2001,7 @@ function renderNow() {
     <span class="k-bar">${bar}</span>
     <span class="tg-c"><span class="tg-r"><i class="sw-i c-ret"></i><b>${esc(t('tg.backn', { n: fmt(S2.back.length) }))}</b> <small>${rp(sumV(S2.back))}</small></span>${S2.out.length ? `<span class="tg-r"><i class="sw-i age-sw"></i>${go({ node: 'belum', coh: k }, `<b>${esc(t('tg.left', { n: fmt(S2.out.length) }))}</b> <small>${rp(sumV(S2.out))}</small>`, 'tg-left', rp(sumV(S2.out), true))}</span>` : `<span class="tg-r t-ok">${esc(t(S2.rows.length ? 'tg.done' : 'tg.none'))}</span>`}${S2.nd.length ? `<span class="tg-r"><i class="sw-i c-nd"></i>${go({ node: 'ND', coh: k, rq: 1 }, `${esc(t(k === 'm0' ? 'tg.nd0' : 'tg.nd', { n: fmt(S2.nd.length) }))} <small>${rp(sumV(S2.nd))}</small>`, 'tg-nd', `${t('tg.nd', { n: fmt(S2.nd.length) })} · ${rp(sumV(S2.nd), true)}`)}</span>` : ''}</span></div>`;
   };
-  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k sub-h"><span class="no">2.1</span>${t('tg.title')}</span><span class="sub-d">${t('tg.sub')} · ${t('m.key')}</span></div>${tg('m0', cohStats('m0'))}${tg('m1', T1)}${tg('m2', T2)}`;
+  $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k sub-h"><span class="no">2.3</span>${t('tg.title')}</span><span class="sub-d">${t('tg.sub')} · ${t('m.key')}</span></div>${tg('m0', cohStats('m0'))}${tg('m1', T1)}${tg('m2', T2)}`;
 }
 
 function renderLegend() {
@@ -1977,7 +2010,7 @@ function renderLegend() {
   $('#legend').innerHTML = grp('lg.k', sw('c-ret', nl('sudah')) + sw('c-none', nl('tidak')) + sw('c-nd', nl('ND')))
     + grp('lg.when', [0, 1, 2, 3].map(k => sw('c-ret c-r' + k, k < 3 ? `M+${k}` : '>M+2', nl('r' + k))).join('') + `<span class="lg-n">${t('m.short')}</span>`)
     + grp('lg.age', SEV.map(x => sw('bg-' + x.k, `${L(x.label)} ${rangeTxt(x, 6)}`, `${L(x.short)}. ${sevRanges(x)}`)).join('') + `<span class="lg-n">${t('lg.sla')}</span>`)
-    + grp('lg.tgt', sw('bg-ok', t('lg.met')) + sw('bg-late', t('lg.below')));
+    + grp('lg.tgt', `<span class="lg"><b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('lg.met'))}</span><span class="lg"><b class="lg-m" aria-hidden="true">!</b>${esc(t('lg.below'))}</span><span class="lg"><span class="lg-tick" aria-hidden="true"></span>${esc(t('lg.line'))}</span>`);
 }
 
 function prevRows() { const [a, b] = range(), len = b - a + 1; return ROWS.filter(r => r.pos >= a - len && r.pos <= a - 1 && inDims(r)); }
@@ -2123,7 +2156,7 @@ function renderFlow(cnt) {
       <span class="sc-l">${go({ node: 'balik', scope }, `<span>${t('sc.' + scope)}</span>${amt(b2.length, sumV(b2))}<small class="sc-k">${esc(t('sc.sub'))}</small>`)}</span>
       <span class="sc-bar">${sd.length ? `<span class="c-ret" style="flex:${sd.length} 0 0" data-open="${spec({ node: 'sudah', scope })}" data-tip="${esc(`${t('sc.' + scope)} · ${nl('sudah')}: ${fmt(sd.length)} AWB · ${rp(sumV(sd), true)}`)}"></span>` : ''}${blr.length ? `<span class="agestack" style="flex:${blr.length} 0 0">${ageSegs(blr, { node: 'belum', scope })}</span>` : ''}</span>
       <span class="sc-m">${scMet({ node: 'sudah', scope }, nl('sudah'), pct(sd.length, b2.length), `<span class="sc-fl c-ret" style="width:${pct(sd.length, b2.length)}%"></span>`, '', amt(sd.length, sumV(sd)))}${scMet({ node: 'sudah', over: true, scope }, t('kl.ot'), pct(otn.length, sd.length),
-        `<span class="sc-fl${r1(pct(otn.length, sd.length) ?? 0) >= TARGET.ot ? '' : ' bg-late'}" style="width:${pct(otn.length, sd.length) ?? 0}%${r1(pct(otn.length, sd.length) ?? 0) >= TARGET.ot ? ';background:var(--success)' : ''}"></span><span class="tick" style="left:${TARGET.ot}%"></span>`,
+        `<span class="sc-fl c-ret" style="width:${pct(otn.length, sd.length) ?? 0}%"></span><span class="tick" style="left:${TARGET.ot}%"></span>`,
         r1(pct(otn.length, sd.length) ?? 0) >= TARGET.ot ? 'is-ok' : 'is-miss', `${amt(sd.length - otn.length, sumV(sd.filter(r => r.over)))} <span class="sc-k">${esc(t('sc.late'))}</span>`, t('tg.tgt', { t: TARGET.ot }))}${scMet({ node: 'belum', scope }, nl('belum'), pct(blr.length, b2.length),
         `<span class="sc-fl agestack" style="width:${pct(blr.length, b2.length)}%">${ageSegs(blr)}</span>`, '', `${amt(blr.length, sumV(blr))} <span class="sc-k t-ungu">${esc(t('sc.ungu', { n: fmt(blr.filter(r => r.sev === 'ungu').length) }))}</span>`)}</span></div>`;
   };
@@ -2138,7 +2171,7 @@ function renderSankey() {
   const box = $('#sankey'); if (!box || !FLOWCNT) return;
   const cnt = FLOWCNT, N = id => cnt[id].length, V = id => sumV(cnt[id]);
   if (!box.clientWidth) return;
-  const W = Math.max(700, box.clientWidth), H = 330, nw = 12, gap = 10, LW = 200;
+  const W = Math.max(700, box.clientWidth), H = 330, nw = 12, gap = 10, LW = 228;
   const total = Math.max(1, N('all')), k = (H - gap * 3) / total;
   const xs = [0, 1, 2, 3, 4].map(i => i * (W - LW - nw) / 4);
   const belR = cnt.belum, sevs = SEV.map(x => ({ x, rows: belR.filter(r => r.sev === x.k) }));

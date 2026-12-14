@@ -23,13 +23,14 @@ return [
         7 => ['min' => 31, 'max' => null, 'label' => '>30'],
     ],
 
-    // Warna severity berdasarkan umur (hari). Catatan asli: 1–3 hitam,
+    // Warna severity berdasarkan umur (hari). 'name' = arti yang ditampilkan ke user
+    // (UI menyebut arti, bukan nama warna; kunci tetap nama warna agar data lama cocok). Catatan asli: 1–3 hitam,
     // 4–5 oranye, 6–8 merah, >10 ungu. Gap hari ke-9 ditutup: 6–9 merah, >=10 ungu.
     'aging_colors' => [
-        'hitam' => ['min' => 0,  'max' => 3,    'label' => '0–3 hari',  'hex' => '1F2328'],
-        'oranye' => ['min' => 4,  'max' => 5,    'label' => '4–5 hari',  'hex' => 'D9730D'],
-        'merah' => ['min' => 6,  'max' => 9,    'label' => '6–9 hari',  'hex' => 'C62828'],
-        'ungu' => ['min' => 10, 'max' => null, 'label' => '≥10 hari',  'hex' => '7B1FA2'],
+        'hitam' => ['min' => 0,  'max' => 3,    'label' => '0–3 hari',  'name' => 'Aman',  'hex' => '1F2328'],
+        'oranye' => ['min' => 4,  'max' => 5,    'label' => '4–5 hari',  'name' => 'Mendekati SLA',  'hex' => 'D9730D'],
+        'merah' => ['min' => 6,  'max' => 9,    'label' => '6–9 hari',  'name' => 'Lewat SLA',  'hex' => 'C62828'],
+        'ungu' => ['min' => 10, 'max' => null, 'label' => '≥10 hari',  'name' => 'Kritis',  'hex' => '7B1FA2'],
     ],
 
     // Target lead time POD kembali (hari sejak delivered) untuk KPI on-time return.

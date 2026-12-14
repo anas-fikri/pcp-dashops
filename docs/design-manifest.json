@@ -67,15 +67,17 @@
         "map_legend": true,
         "present_map_full": true,
         "kpi_week_spark": true,
-        "kpi_return_month": true
+        "kpi_return_month": true,
+        "meaning_labels": true,
+        "section_cards": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v39: bagian 2 — tren mini per minggu POS di angka utama, kolom balik di M+0…>M+2, panah alur",
+        "reason": "v40: label arti (bukan warna), nada warna (Aman/Mendekati SLA), bagian = kartu, bagian 2 jadi 2.1–2.3",
         "conformance": "pass",
-        "e2e": "149/149 (suite v39)",
+        "e2e": "156/156 (suite v40)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -93,6 +95,13 @@
           "summary": "User meminta komponen animasi (AnimatedWebs); bertentangan dengan aturan tanpa ornamen/animasi dan \"jangan terlihat buatan AI\". Tidak diterapkan; perlu keputusan user sebelum amandemen.",
           "status": "accepted",
           "resolution": "2026-12-14: user memutuskan animasi diperbanyak tapi ringan; design.md §4 diamandemen (v36)."
+        },
+        {
+          "date": "2026-12-14",
+          "type": "design-system-amendment",
+          "target": "docs/design.md v40 + docs/tokens.json severity.hitam/oranye",
+          "summary": "Nama status umur = arti; Aman & Mendekati SLA diubah nadanya; batang target berwarna sesuai yang diukur; bagian = kartu",
+          "status": "applied"
         }
       ]
     },

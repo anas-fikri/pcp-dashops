@@ -121,7 +121,7 @@ Token: `docs/tokens.json` · Prototype referensi: `prototype/pod-dashboard.html`
 ## v11 — aturan anti "AI look" & palet bersih (25 Nov 2026)
 - **Hindari:** gradasi dekoratif/kilau, glow, bayangan di semua kartu, garis aksen kiri di setiap blok, tanda di setiap judul, grid kartu identik, cincin/gauge untuk KPI vs target.
 - **Pakai:** header datar `--hero-b`; kartu datar dengan garis `--line`; strip KPI bergaris rambut 1px; **bullet graph** (`.bullet`, pita `--band-1..3`, garis target `.bl-tgt`) untuk KPI vs target; delta `.delta.up-good/down-bad/...`.
-- **Palet bersih (light / dark):** data-req `#0e7490`/`#2dd4bf`, data-ret `#2563eb`/`#60a5fa`, pending `#94a3b8`/`#64748b`, none `#cbd5e1`/`#334155`; hitam `#475569`/`#cbd5e1`, oranye `#f59e0b`/`#fbbf24` (teks `#b45309`), merah `#dc2626`/`#f87171`, ungu `#7c3aed`/`#a78bfa`; success `#15803d`/`#4ade80`; aksen `#1e3a8a`/`#93c5fd`. Nilai otoritatif ada di tokens.json.
+- **Palet bersih (light / dark):** data-req `#0e7490`/`#2dd4bf`, data-ret `#2563eb`/`#60a5fa`, pending `#94a3b8`/`#64748b`, none `#cbd5e1`/`#334155`; hitam (Aman) `#64748b`/`#94a3b8`, oranye (Mendekati SLA) `#d97706`/`#fbbf24` (teks `#b45309`), merah `#dc2626`/`#f87171`, ungu `#7c3aed`/`#a78bfa`; success `#15803d`/`#4ade80`; aksen `#1e3a8a`/`#93c5fd`. Nilai otoritatif ada di tokens.json.
 - **Validasi:** `validate_palette.js` lulus CVD & jarak normal untuk set tren, umur, KPI, split; peringatan kontras (pending, oranye, none < 3:1) diatasi label angka langsung. Hijau↔merah (deutan ΔE 7.9) tidak pernah bersebelahan tanpa label.
 - **Export per kelompok:** setiap kartu punya `.xbtn[data-xport]`; isi = angka persis yang tampil.
 
@@ -201,7 +201,7 @@ Dipensiunkan: papan status v19 (`.sb-*`, `.ss-*`), band header biru, navigasi ba
 
 ## v21 — penegasan aturan warna & detail (26 Nov 2026)
 - **Warna umur (hitam/oranye/merah/ungu) hanya untuk POD belum balik.** POD sudah balik dinilai *tepat waktu* vs *terlambat*, tidak pernah diberi warna umur (layar maupun kolom "Warna umur" di Excel).
-- **Target:** tercapai = `--success` (isi hijau); di bawah target / terlambat = **berongga** (`.bg-late`: latar `--card`, garis 1,5 px `--ink`). Abu tua tidak dipakai karena `--muted` (#475569) = `--sev-hitam`; abu muda milik "tidak balik". Sampel terlalu kecil = `--line`.
+- **Target (v40):** batang selalu berwarna **hal yang diukur** (sudah balik / tepat waktu = `--data-ret`, kritis = `--sev-ungu`) + garis target tinta. Status dibaca dari **tanda** ✓ tercapai (`--success`) / ! belum tercapai dan warna angka — bukan dari isi batang. Gaya berongga (`.bg-late`) hanya tersisa untuk kategori "terlambat" di batang sebaran modal. Sampel terlalu kecil = pudar.
 - **Header lengket** (≥ 900 px) wajib berlatar `--bg`.
 - **Tooltip** ditutup saat klik, gulir, dan masuk presentasi; `.term` bisa diketuk (layar sentuh).
 
@@ -425,4 +425,12 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - Setiap kolom/segmen bisa diklik → daftar AWB minggu itu (spec `wk`, sudah ada di detail tren); tooltip memuat AWB + Rp. Klik angka/label kartu tetap membuka total. Grafik mini `aria-hidden` (jalur keyboard = kartu).
 - **Panah alur** kecil Terkirim → Sudah balik → Tepat waktu (disembunyikan ≤ 860 px).
 - Gerak: kolom tumbuh dari bawah (`m-gy`). Tanpa token baru.
+
+## v40 — Arti, bukan nama warna · nada warna · pemisah bagian (14 Des 2026)
+Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks harus menyebut **arti** warna, bukan warnanya; tinjau konsistensi nada warna.
+- **Nama status umur = arti**: Aman (0–3 HK) · Mendekati SLA (4–5) · Lewat SLA (6–9) · Kritis (≥ 10) untuk SLA 6 HK (+1 untuk SLA 7). Kunci data tetap `hitam/oranye/merah/ungu` (config `aging_colors.*.name`). Semua teks, legenda, tooltip, Excel ("Status umur") dan diagram memakai nama arti. "warna = umur" hanya dipakai untuk menjelaskan cara baca.
+- **Nada warna**: (1) `--sev-hitam` (Aman) `#475569` → `#64748b` (terang) dan `#cbd5e1` → `#94a3b8` (gelap) — sebelumnya sama persis dengan teks abu `--muted` di terang dan hampir sama dengan tinta di gelap. (2) `--sev-oranye` `#f59e0b` → `#d97706` agar satu tingkat dengan biru/merah/ungu (keluarga 600). (3) Batang target tidak lagi hijau/berongga (lihat §Target). (4) Tren Terkirim = **garis tinta** (bukan kolom abu yang mirip "Aman").
+- **Pemisah**: tiap bagian 1–5 = kartu bergaris (radius 14, jarak 24 px), kepala bagian = pita di atas kartu. Sub-bagian dipisah garis tipis + jarak; keterangan selalu satu baris di bawah judulnya, rata dengan teks judul (indent 30 px), tanpa garis kiri. Di HP kartu tanpa padding samping (target sentuh peta tetap ≥ 24 px); di presentasi kartu dilepas.
+- **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
+- Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
