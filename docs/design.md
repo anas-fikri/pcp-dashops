@@ -201,7 +201,7 @@ Dipensiunkan: papan status v19 (`.sb-*`, `.ss-*`), band header biru, navigasi ba
 
 ## v21 — penegasan aturan warna & detail (26 Nov 2026)
 - **Warna umur (hitam/oranye/merah/ungu) hanya untuk POD belum balik.** POD sudah balik dinilai *tepat waktu* vs *terlambat*, tidak pernah diberi warna umur (layar maupun kolom "Warna umur" di Excel).
-- **Target (v40):** batang selalu berwarna **hal yang diukur** (sudah balik / tepat waktu = `--data-ret`, kritis = `--sev-ungu`) + garis target tinta. Status dibaca dari **tanda** ✓ tercapai (`--success`) / ! belum tercapai dan warna angka — bukan dari isi batang. Gaya berongga (`.bg-late`) hanya tersisa untuk kategori "terlambat" di batang sebaran modal. Sampel terlalu kecil = pudar.
+- **Target (v40):** batang selalu berwarna **hal yang diukur** (sudah balik / tepat waktu = `--data-ret`, kritis = `--sev-ungu`) + garis target tinta. Status dibaca dari **tanda** ✓ tercapai (`--success`) / ! belum tercapai dan warna angka — bukan dari isi batang. Gaya berongga (`.bg-late`) hanya tersisa untuk kategori "terlambat" di batang sebaran modal. Sampel terlalu kecil = pudar; minggu yang belum final = arsir (v42).
 - **Header lengket** (≥ 900 px) wajib berlatar `--bg`.
 - **Tooltip** ditutup saat klik, gulir, dan masuk presentasi; `.term` bisa diketuk (layar sentuh).
 
@@ -433,6 +433,14 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Pemisah**: tiap bagian 1–5 = kartu bergaris (radius 14, jarak 24 px), kepala bagian = pita di atas kartu. Sub-bagian dipisah garis tipis + jarak; keterangan selalu satu baris di bawah judulnya, rata dengan teks judul (indent 30 px), tanpa garis kiri. Di HP kartu tanpa padding samping (target sentuh peta tetap ≥ 24 px); di presentasi kartu dilepas.
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
+
+## v42 — tinjauan modal "Tepat waktu" (14 Des 2026)
+- **Warna tren mingguan**: batang = `--data-ret` (warna "sudah balik / tepat waktu", sama dengan sparkline KPI & batang target). Dulu hijau = tercapai & berongga = di bawah target, padahal tepat di bawahnya berongga = kategori "Terlambat" (satu tampilan, dua arti). Status kini dari tanda ✓ (`--success`) / ! di atas tiap batang + garis target; legenda di bawah grafik. Segmen "Tepat waktu" di batang sebaran modal juga `--data-ret` (hijau hanya = target tercapai).
+- **Minggu sementara**: minggu yang masih punya POD belum balik dan belum lewat SLA ditandai **arsir** + label "sementara" dan tanpa ✓/!. Alasannya, minggu terbaru hanya berisi POD yang cepat balik (contoh data: 07 Des 15/15 = 100% padahal 244 POD belum balik), jadi angkanya terlihat bagus padahal belum final. Hal yang sama dipudarkan di sparkline KPI Tepat waktu.
+- **Angka utama** di modal tepat waktu/terlambat = **Tingkat tepat waktu** (tepat waktu ÷ sudah balik, sama dengan kotak KPI) + "n dari m sudah balik" + selisih ke target. Dulu tertulis "Porsi 49,1% dari POD Balik" (penyebut termasuk yang belum balik), jadi tidak cocok dengan KPI 56,4%. Nilai (Rp) juga dibandingkan dengan nilai yang sudah balik.
+- **Judul & keterangan** menyebut "Tepat waktu"/"Terlambat" dan definisinya (umur saat kembali ≤ SLA; target ≥ 80%).
+- **Penyumbang** di mode ini = cabang utama & customer dengan **tingkat tepat waktu terendah** (min. 10 POD balik), bukan yang terbanyak (yang hanya mencerminkan volume).
+- Chip "Rincian" berisi 0 AWB disembunyikan (mis. "Balik di M+2 (0 · Rp 0)"). Kolom teks tabel modal boleh turun baris (sebelumnya tabel bisa melebar 7 px di 1440).
 
 ## v41 — 3.1 kolom akhir rapi & terhubung · tinjauan modal (14 Des 2026)
 - **3.1 diagram alir, kolom terakhir**: dua kelompok berjudul kecil ("SUDAH BALIK · KAPAN", "BELUM BALIK · STATUS UMUR") dengan jarak antarkelompok. Node kecil diberi tinggi minimum 20 px; pita **melebar** dari lebarnya di sumber (∝ AWB) ke tinggi node, sehingga setiap label tepat di tengah node & ujung pitanya (dulu label terdorong ke bawah node 2–6 px dan tidak jelas milik pita mana). Ruang label 262 px — tidak ada teks terpotong.

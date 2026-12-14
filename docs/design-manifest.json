@@ -75,9 +75,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v41: 3.1 kolom akhir berkelompok & sejajar; modal — Jatuh tempo vs Lewat SLA, judul HP; detail AWB — perbaikan kunci a.pos ganda",
+        "reason": "v42: modal Tepat waktu — batang tren warna sudah balik + tanda ✓/!, minggu sementara (arsir), angka utama = tingkat tepat waktu, penyumbang = tingkat terendah, chip 0 disembunyikan",
         "conformance": "pass",
-        "e2e": "159/159 (suite v41)",
+        "e2e": "163/163 (suite v42)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -121,15 +121,18 @@
         "paging": true,
         "loading": false,
         "api_error": false,
-        "weekly_trend_on_time": true
+        "weekly_trend_on_time": true,
+        "on_time_rate_headline": true,
+        "provisional_weeks": true,
+        "lowest_rate_contributors": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v41: 3.1 kolom akhir berkelompok & sejajar; modal — Jatuh tempo vs Lewat SLA, judul HP; detail AWB — perbaikan kunci a.pos ganda",
+        "reason": "v42: modal Tepat waktu — batang tren warna sudah balik + tanda ✓/!, minggu sementara (arsir), angka utama = tingkat tepat waktu, penyumbang = tingkat terendah, chip 0 disembunyikan",
         "conformance": "pass",
-        "e2e": "159/159 (suite v41)",
+        "e2e": "163/163 (suite v42)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
@@ -152,9 +155,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v41: 3.1 kolom akhir berkelompok & sejajar; modal — Jatuh tempo vs Lewat SLA, judul HP; detail AWB — perbaikan kunci a.pos ganda",
+        "reason": "v42: modal Tepat waktu — batang tren warna sudah balik + tanda ✓/!, minggu sementara (arsir), angka utama = tingkat tepat waktu, penyumbang = tingkat terendah, chip 0 disembunyikan",
         "conformance": "pass",
-        "e2e": "159/159 (suite v41)",
+        "e2e": "163/163 (suite v42)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

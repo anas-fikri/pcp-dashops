@@ -197,6 +197,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v42 — tinjauan modal Tepat waktu (14 Des 2026).** Permintaan user: "lanjut review modal tren tepat waktu juga". Lihat `design.md` v42. *Verifikasi:*
+- E2E v42 **163/163**. Cek baru: batang tren = warna sudah balik (tanpa hijau/berongga); minggu dengan POD belum balik dalam SLA = sementara (tanpa ✓/!); angka utama = porsi tepat waktu di batang sebaran; chip rincian 0 AWB tidak tampil; penyumbang = tingkat terendah, urut naik; tabel tanpa geser samping. Kelima cek baru + cek tabel **gagal di v41** dan lulus di v42.
+- axe 0 pelanggaran (6 kondisi). ESLint 0. `php artisan test` 11/11, pint lulus.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

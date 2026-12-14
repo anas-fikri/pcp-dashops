@@ -377,11 +377,19 @@ h2 { font-size: 17px; letter-spacing: -.015em; }
 .wt-col { display: grid; gap: 4px; justify-items: center; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; padding: 4px 2px; border-radius: 8px; }
 .wt-col:hover, .wt-col.on { background: var(--hi); }
 .wt-col.on { outline: 2px solid var(--accent); }
-.wt-v { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wt-v { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wt-plot { position: relative; width: 100%; max-width: 34px; height: 110px; background: var(--soft); border-radius: 4px; overflow: hidden; }
-.wt-bar { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 4px 4px 0 0; box-sizing: border-box; }
-.wt-col.hit .wt-bar { background: var(--success); border-color: var(--success); }
-.wt-col.few .wt-bar { background: var(--line); border-color: var(--line); }
+.wt-bar { position: absolute; left: 0; right: 0; bottom: 0; background: var(--data-ret); border-radius: 4px 4px 0 0; }
+.wt-col.few .wt-bar { background: var(--muted); opacity: .3; }
+.wt-col.prov .wt-bar { background: repeating-linear-gradient(135deg, var(--data-ret) 0 3px, transparent 3px 6px); border: 1px solid var(--data-ret); border-bottom: 0; box-sizing: border-box; }
+.wt-col.prov .wt-v { color: var(--muted); }
+.wt-m { margin-right: 3px; vertical-align: 1px; }
+.wt-lg .ln { display: inline-block; width: 12px; border-top: 2px solid var(--ink); vertical-align: 3px; margin-right: 4px; }
+.wt-tag { font-size: 10.5px; color: var(--muted); font-style: italic; }
+.wt-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.wt-lg .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; background: var(--data-ret); }
+.wt-lg .sw.prov { background: repeating-linear-gradient(135deg, var(--data-ret) 0 2px, transparent 2px 4px); border: 1px solid var(--data-ret); box-sizing: border-box; }
+.ks-c.prov > .ks-b { opacity: .45; }
 .wt-tgt { position: absolute; left: -2px; right: -2px; bottom: 80%; border-top: 2px solid var(--ink); }
 .wt-x { font-size: 11px; color: var(--muted); white-space: nowrap; }
 .wt-n { font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; line-height: 1.25; }
@@ -636,7 +644,8 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
 .th-b:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .th-b .arr { margin-left: 4px; }
 .mtable td { vertical-align: top; }
-.mtable .desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+.mtable td.l { white-space: normal; }
+.mtable .desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
 .mtable td .age { min-width: 30px; }
 .awb-col h3 { font-size: 14px; margin-bottom: 10px; }
 .awb-grid { gap: 24px; } .awb-grid > .awb-col + .awb-col { border-left: 1px solid var(--line); padding-left: 24px; }
@@ -1429,7 +1438,17 @@ const T = {
   'rk.sort': ['Sort by', 'Urut'], 'rk.s.n': ['AWB', 'AWB'], 'rk.s.v': ['Rp', 'Rp'], 'rk.s.u': ['Critical', 'Kritis'],
   'f.title': ['Filters', 'Filter'],
   'wt.title': ['On-time return per week', 'Tepat waktu per minggu'],
-  'wt.sub': ['Bar = % of returned POD back within SLA · line = target 80% · green = target met, outlined = below. Click a week for its AWB.', 'Batang = % POD sudah balik yang kembali sesuai SLA · garis = target 80% · hijau = tercapai, berongga = di bawah. Klik minggu untuk AWB-nya.'],
+  'wt.sub': ['Of the POD sent that week and already returned, the share back within SLA. Click a week for its AWB.', 'Dari POD yang dikirim minggu itu dan sudah balik, porsi yang kembali sesuai SLA. Klik minggu untuk AWB-nya.'],
+  'wt.lg.bar': ['bar = % on time', 'batang = % tepat waktu'], 'wt.lg.line': ['line = target {p}%', 'garis = target {p}%'],
+  'wt.lg.prov': ['striped = provisional: some POD are not back yet and still within SLA', 'arsir = sementara: sebagian POD belum balik dan masih dalam SLA'],
+  'wt.prov': ['provisional', 'sementara'], 'wt.prov.tip': ['provisional: {n} POD from this week are not back yet and still within SLA, so the rate can still change', 'sementara: {n} POD minggu ini belum balik dan masih dalam SLA, jadi angkanya masih bisa berubah'],
+  'm.rate': ['On-time rate', 'Tingkat tepat waktu'], 'm.rateLate': ['Late share', 'Porsi terlambat'],
+  'm.rate.tip': ['On time ÷ returned, with the same filters. Same number as the "On time" tile.', 'Tepat waktu ÷ sudah balik, dengan saringan yang sama. Sama dengan angka di kotak "Tepat waktu".'],
+  'm.rateOf': ['{n} of {s} returned', '{n} dari {s} sudah balik'], 'm.gap': ['{p} pts below target {t}%', 'kurang {p} poin dari target {t}%'], 'm.gapOk': ['target {t}% met', 'target {t}% tercapai'],
+  'm.d.ot': ['Returned within the customer SLA (age at return ≤ SLA). Rate = on time ÷ returned; target ≥ {t}%.', 'Kembali dalam SLA customer (umur saat kembali ≤ SLA). Tingkat = tepat waktu ÷ sudah balik; target ≥ {t}%.'],
+  'm.d.late': ['Returned after the customer SLA (age at return > SLA).', 'Kembali setelah lewat SLA customer (umur saat kembali > SLA).'],
+  'm.lowBr': ['Main branches · lowest on-time rate', 'Cabang utama · tepat waktu terendah'], 'm.lowCu': ['Customers · lowest on-time rate', 'Customer · tepat waktu terendah'],
+  'm.lowTip': ['{x}: {n} of {s} on time ({p}). Click to filter.', '{x}: {n} dari {s} tepat waktu ({p}). Klik untuk menyaring.'],
   'wt.info': ['Weeks follow the POS date. Weeks with fewer than 10 returned POD show a light bar (too few to compare). Number under each bar = on time / returned and the on-time value.', 'Minggu mengikuti tanggal POS. Minggu dengan POD kembali kurang dari 10 tampil pucat (terlalu sedikit untuk dibandingkan). Angka di bawah batang = tepat waktu / sudah balik dan nilai tepat waktu.'],
   'wt.tip': ['Week of {d}: {n} of {s} returned on time ({p}) · {v}', 'Minggu {d}: {n} dari {s} kembali tepat waktu ({p}) · {v}'],
   'wt.few': ['too few to compare', 'terlalu sedikit'],
@@ -1971,8 +1990,9 @@ function renderNow() {
   const kPts = kW.map((x, i) => `${kX(i).toFixed(2)},${kY(x).toFixed(2)}`), kPart = kW.length > 1 && kW[kW.length - 1].part;
   const kLine = `<svg class="ks-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${(kPart ? kPts.slice(0, -1) : kPts).join(' ')}"/>${kPart ? `<polyline class="ks-dash" points="${kPts.slice(-2).join(' ')}"/>` : ''}</svg>`;
   const sparkKirim = spark(kW.map(x => `<span class="ks-c${x.part ? ' part' : ''}" data-n="${x.rows.length}" data-open="${spec({ node: 'kirim', wk: x.w })}" data-tip="${esc(t('ks.kirim', { d: fd(x.w), n: fmt(x.rows.length), v: rp(sumV(x.rows), true) }) + pt(x))}"><span class="ks-dot" style="bottom:${(100 - kY(x)).toFixed(1)}%"></span></span>`).join(''), kLine, wAxis, ' ks-k');
-  const oW = byWk({ node: 'sudah' }).map(x => { const on = x.rows.filter(r => !r.over); return { ...x, on, p: x.rows.length >= MIN_OT ? pct(on.length, x.rows.length) : null }; });
-  const sparkOt = spark(oW.map(x => `<span class="ks-c ${x.p == null ? 'few' : r1(x.p) >= TARGET.ot ? 'hit' : 'miss'}${x.part ? ' part' : ''}" data-n="${x.on.length}" data-open="${spec({ node: 'sudah', ot: true, wk: x.w })}" data-tip="${esc(t('wt.tip', { d: fd(x.w), n: fmt(x.on.length), s: fmt(x.rows.length), v: rp(sumV(x.on), true), p: x.p == null ? t('wt.few') : fp(x.p) }) + pt(x))}"><span class="ks-b c-ret" style="height:${x.rows.length ? pct(x.on.length, x.rows.length) : 0}%"></span></span>`).join(''), `<span class="ks-t" style="bottom:${TARGET.ot}%"></span>`, wAxis, ' ks-ot');
+  const oW = byWk({ node: 'sudah' }).map(x => { const on = x.rows.filter(r => !r.over), pend = F.filter(testOf({ node: 'belum', wk: x.w })).filter(r => !r.over).length;
+    return { ...x, on, pend, p: x.rows.length >= MIN_OT ? pct(on.length, x.rows.length) : null }; });
+  const sparkOt = spark(oW.map(x => `<span class="ks-c ${x.p == null ? 'few' : r1(x.p) >= TARGET.ot ? 'hit' : 'miss'}${x.part ? ' part' : x.pend && x.p != null ? ' prov' : ''}" data-n="${x.on.length}" data-open="${spec({ node: 'sudah', ot: true, wk: x.w })}" data-tip="${esc(t('wt.tip', { d: fd(x.w), n: fmt(x.on.length), s: fmt(x.rows.length), v: rp(sumV(x.on), true), p: x.p == null ? t('wt.few') : fp(x.p) }) + (x.part ? pt(x) : x.pend && x.p != null ? ' · ' + t('wt.prov.tip', { n: fmt(x.pend) }) : ''))}"><span class="ks-b c-ret" style="height:${x.rows.length ? pct(x.on.length, x.rows.length) : 0}%"></span></span>`).join(''), `<span class="ks-t" style="bottom:${TARGET.ot}%"></span>`, wAxis, ' ks-ot');
   const bW = byWk({ node: 'belum' }), bMax = Math.max(1, ...bW.map(x => x.rows.length));
   const sparkNot = spark(bW.map(x => `<span class="ks-c${x.part ? ' part' : ''}" data-n="${x.rows.length}" data-open="${spec({ node: 'belum', wk: x.w })}" data-tip="${esc(t('ks.not', { d: fd(x.w), n: fmt(x.rows.length), v: rp(sumV(x.rows), true) }) + pt(x))}"><span class="ks-st" style="height:${pct(x.rows.length, bMax)}%">${ageSegs(x.rows, { node: 'belum', wk: x.w })}</span></span>`).join(''));
   const rW = [0, 1, 2, 3].map(k => ({ k, rows: F.filter(testOf({ node: 'r' + k })) })), rMax = Math.max(1, ...rW.map(x => x.rows.length)), mLbl = k => (k < 3 ? `M+${k}` : '>M+2');
@@ -2365,15 +2385,20 @@ function renderModal(focus) {
   const ctxRows = id => pool({ ...ctx, node: id });
   const nv = rr => ({ n: fmt(rr.length), v: rp(sumV(rr)) });
   const isRet = inRet(node.id), mixed = ['all', 'balik'].includes(node.id);
+  const rateMode = isRet && !!(sp.ot || sp.over), retAll = isRet ? pool({ ...rowBase, node: sp.node }) : [];
   const crumbs = pathOf(sp.node).map((id, i, a) => { if (i === a.length - 1) return `<b>${esc(nl(id))}</b>`; const x = nv(ctxRows(id));
     return `<button type="button" data-mup="${id}" data-tip="${esc(L(NODE[id].short))}">${esc(nl(id))} (${x.n} · ${x.v})</button>`; }).join(' › ');
-  const kids = NODES.filter(n => n.p === sp.node).map(n => { const x = nv(pool({ ...sp, node: n.id }));
+  const kids = NODES.filter(n => n.p === sp.node).map(n => ({ n, rr: pool({ ...sp, node: n.id }) })).filter(o => o.rr.length).map(({ n, rr }) => { const x = nv(rr);
     return `<button type="button" class="chip" data-mnode="${n.id}" data-tip="${esc(L(n.short))}">${esc(t('drill', { x: nl(n.id), n: x.n, v: x.v }))}</button>`; }).join('');
   const contrib = (key, title) => `<div><h3>${title}</h3>${groupCount(rows, key).slice(0, 4).map(([id, n]) => `
     <button type="button" data-mrefine='${esc(JSON.stringify({ [key]: id }))}' data-tip="${esc(t('m.refine', { x: nameOf(key, id) }))}"><span>${esc(nameOf(key, id))}<span class="rpm"> · ${rp(sumV(rows.filter(r => r[key] === id)))}</span></span><b>${fmt(n)}</b><span class="p">${fp(pct(n, rows.length))}</span></button>`).join('')}</div>`;
+  const lowRate = (key, title) => { const m = new Map(); retAll.forEach(r => { let o = m.get(r[key]); if (!o) m.set(r[key], o = { id: r[key], s: 0, n: 0, v: 0 }); o.s++; if (!r.over) { o.n++; o.v += r.val; } });
+    const top = [...m.values()].filter(o => o.s >= MIN_OT).map(o => ({ ...o, p: pct(o.n, o.s) })).sort((a, b) => a.p - b.p || b.s - a.s).slice(0, 4);
+    return top.length ? `<div><h3>${title}</h3>${top.map(o => `
+    <button type="button" data-mrefine='${esc(JSON.stringify({ [key]: o.id }))}' data-tip="${esc(t('m.lowTip', { x: nameOf(key, o.id), n: fmt(o.n), s: fmt(o.s), p: fp(o.p) }))}"><span>${esc(nameOf(key, o.id))}<span class="rpm"> · ${rp(o.v)}</span></span><b>${fp(o.p)}</b><span class="p">${fmt(o.n)}/${fmt(o.s)}</span></button>`).join('')}</div>` : ''; };
   const why = [];
-  if (!sp.br) why.push(contrib('br', t('m.topBr')));
-  if (!sp.cust) why.push(contrib('cust', t('m.topCu')));
+  if (!sp.br) why.push(rateMode ? lowRate('br', t('m.lowBr')) : contrib('br', t('m.topBr')));
+  if (!sp.cust) why.push(rateMode ? lowRate('cust', t('m.lowCu')) : contrib('cust', t('m.topCu')));
   if (!STATUS[sp.node] && !['tidak', 'ND'].includes(sp.node)) why.push(`<div><h3>${t('m.topSt')}</h3>${groupCount(rows, 'st').slice(0, 4).map(([id, n]) => `
     <button type="button" ${NODE[id] ? `data-mnode="${id}"` : `data-mrefine='${esc(JSON.stringify({ st: id }))}'`} data-tip="${esc(L(STATUS[id].short))}"><span>${esc(L(STATUS[id].label))}<span class="rpm"> · ${rp(sumV(rows.filter(r => r.st === id)))}</span></span><b>${fmt(n)}</b><span class="p">${fp(pct(n, rows.length))}</span></button>`).join('')}</div>`);
 
@@ -2383,10 +2408,13 @@ function renderModal(focus) {
   const avg = ageRows.length ? ageRows.reduce((s2, r) => s2 + r.age, 0) / ageRows.length : null, over = ageRows.filter(r => r.over).length;
   const I = rows.filter(r => r.scope === 'INTRACITY'), D = rows.filter(r => r.scope !== 'INTRACITY');
   const stat = (k, lbl, tip, val, hint, valTip) => `<div class="mstat" data-k="${k}"><div class="lbl">${tip ? term(lbl, tip) : lbl}</div><div class="val"${valTip ? ` data-tip="${esc(valTip)}"` : ''}>${val}</div><div class="hint">${hint || '&nbsp;'}</div></div>`;
+  const rateP = retAll.length ? pct(rows.length, retAll.length) : null, otP = rateP == null ? null : sp.ot ? rateP : 100 - rateP, otMet = otP != null && r1(otP) >= TARGET.ot;
   const stats = [
+    rateMode ? stat('share', t(sp.ot ? 'm.rate' : 'm.rateLate'), t('m.rate.tip'), rateP == null ? '–' : `<span class="${sp.ot && otMet ? 't-ok' : ''}">${fp(rateP)}</span>`,
+      esc(t('m.rateOf', { n: fmt(rows.length), s: fmt(retAll.length) })) + (otP == null ? '' : `<br>${otMet ? `<b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('m.gapOk', { t: TARGET.ot }))}` : `<b class="lg-m" aria-hidden="true">!</b>${esc(t('m.gap', { p: fp(TARGET.ot - otP).replace('%', ''), t: TARGET.ot }))}`}`)) :
     stat('share', t('m.part'), t('m.part.tip'), par ? fp(pct(rows.length, par.length)) : '100%',
       par ? esc(t('m.ofParent', { x: nl(node.p), n: fmt(par.length), v: rp(sumV(par)) })) + (bal ? `<br>${esc(t('m.ofBalik', { p: fp(pct(rows.length, bal.length)) }))}` : '') : esc(t('m.ofAll'))),
-    stat('val', t('m.val'), t('m.val.tip'), rp(vRows), par ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(par))), x: nl(node.p) })) : '', rp(vRows, true)),
+    stat('val', t('m.val'), t('m.val.tip'), rp(vRows), rateMode ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(retAll))), x: nl(sp.node) })) : par ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(par))), x: nl(node.p) })) : '', rp(vRows, true)),
     stat('age', t(isRet ? 'm.avgRet' : mixed ? 'm.avgOpen' : 'm.avgAge'), t(isRet ? 'm.avgRet.tip' : 'm.avgAge.tip'), `${fday(avg)} <small>${U()}</small>`,
       ageRows.length && !(isRet && (sp.ot || sp.over)) ? `${t(isRet ? 'm.late' : 'm.past')}: <b>${fmt(over)}</b> (${fp(pct(over, ageRows.length))})` : ''),
     stat('scope', `${t('sc.INTRACITY')} · ${t('sc.DOMESTIK')}`, '', `${fmt(I.length)} · ${fmt(D.length)}`, `${rp(sumV(I))} · ${rp(sumV(D))}`),
@@ -2395,9 +2423,9 @@ function renderModal(focus) {
   // satu batang sebaran: belum balik = warna umur; sudah balik = tepat waktu vs terlambat
   let dist = '';
   if (isRet) {
-    const all = pool({ ...rowBase, node: sp.node }), on = all.filter(r => !r.over), late = all.filter(r => r.over);
+    const all = retAll, on = all.filter(r => !r.over), late = all.filter(r => r.over);
     dist = mDist(t('m.dRet'), all.length, [
-      { attr: 'data-mset="ot"', on: !!sp.ot, cls: 'bg-ok', lbl: t('m.ontime'), rr: on },
+      { attr: 'data-mset="ot"', on: !!sp.ot, cls: 'c-ret', lbl: t('m.ontime'), rr: on },
       { attr: 'data-mset="over"', on: !!sp.over, cls: 'bg-late', lbl: t('m.late'), rr: late }]);
   } else {
     const open = pool({ ...rowBase, node: sp.node }).filter(isOpen);
@@ -2413,7 +2441,7 @@ function renderModal(focus) {
   M.page = Math.min(M.page, pages - 1);
   const pageRows = list.slice(M.page * per, M.page * per + per);
   const title = sp.podp ? t('sp.podp', { x: sp.podp }) : sp.stpod ? t('sp.stpod', { x: sp.stpod }) : nl(node.id);
-  const desc = sp.podp ? L(STATUS.PODP.def) : sp.stpod ? L(STATUS.STPOD.def) : L(node.def);
+  const desc = sp.podp ? L(STATUS.PODP.def) : sp.stpod ? L(STATUS.STPOD.def) : rateMode ? t(sp.ot ? 'm.d.ot' : 'm.d.late', { t: TARGET.ot }) : L(node.def);
   const ageCell = r => {
     if (!r.req) return '<span class="muted">–</span>';
     if (r.grp === 'N') return `<span data-tip="${esc(t('a.ndAge'))}">${r.age}</span><span class="desc">${esc(t('a.fromPos'))}</span>`;
@@ -2425,7 +2453,7 @@ function renderModal(focus) {
     r.note != null ? esc(L(REDOC_REASON[r.note])) : ''].filter(Boolean).join(' · ');
 
   $('#dialog').innerHTML = `
-    <div class="dlg-head"><div><div class="crumbs">${crumbs}</div><h2 class="dlg-title" id="dlg-title"><span class="nw">${fmt(rows.length)} AWB</span> · <span class="nw">${rp(vRows)}</span> · ${sp.podp || sp.stpod ? '' : fm(node.id)}${esc(sp.podp || sp.stpod ? title : nl(node.id))}</h2>
+    <div class="dlg-head"><div><div class="crumbs">${crumbs}</div><h2 class="dlg-title" id="dlg-title"><span class="nw">${fmt(rows.length)} AWB</span> · <span class="nw">${rp(vRows)}</span> · ${sp.podp || sp.stpod ? '' : fm(node.id)}${esc(sp.podp || sp.stpod ? title : nl(node.id))}${rateMode ? ` · <span class="nw">${esc(t(sp.ot ? 'm.ontime' : 'm.late'))}</span>` : ''}</h2>
       <div class="dlg-desc">${esc(desc)}</div></div>
       <button type="button" class="x-btn" id="dlg-close" aria-label="${t('close')}">×</button></div>
     <div class="mbar-row">${specLabel(sp).map(([k, v]) => `<button type="button" class="chip on" data-munset="${k}" data-tip="${esc(t('rm'))}">${esc(v)} <span class="x" aria-hidden="true">×</span></button>`).join('')}
@@ -2465,18 +2493,22 @@ function mDist(label, tot, parts) {
 function otTrend(sp) {
   const base = { ...sp, node: 'sudah' }; delete base.ot; delete base.wk; delete base.sev; delete base.bk; delete base.over;
   const m = new Map();
-  pool(base).forEach(r => { const w = weekOf(r.pos); let o = m.get(w); if (!o) m.set(w, o = { w, s: 0, ot: 0, v: 0 }); o.s++; if (!r.over) { o.ot++; o.v += r.val; } });
+  pool(base).forEach(r => { const w = weekOf(r.pos); let o = m.get(w); if (!o) m.set(w, o = { w, s: 0, ot: 0, v: 0, pend: 0 }); o.s++; if (!r.over) { o.ot++; o.v += r.val; } });
+  // minggu "sementara": masih ada POD belum balik yang belum lewat SLA → tingkatnya masih bisa berubah
+  pool({ ...base, node: 'belum' }).forEach(r => { if (r.over) return; const o = m.get(weekOf(r.pos)); if (o) o.pend++; });
   const W = [...m.values()].sort((a, b) => a.w - b.w);
   if (!W.length) return '';
   const cols = W.map(x => {
-    const p = x.s >= MIN_OT ? pct(x.ot, x.s) : null, on = sp.wk === x.w;
-    return `<button type="button" class="wt-col${on ? ' on' : ''}${p == null ? ' few' : p >= TARGET.ot ? ' hit' : ''}" data-wk="${x.w}" data-n="${x.ot}" data-mrefine='${esc(JSON.stringify({ wk: x.w }))}'
-      data-tip="${esc(t('wt.tip', { d: fd(x.w), n: fmt(x.ot), s: fmt(x.s), v: rp(x.v, true), p: p == null ? t('wt.few') : fp(p) }))}">
-      <span class="wt-v">${p == null ? '–' : fp(p)}</span><span class="wt-plot"><span class="wt-bar" style="height:${p || 0}%"></span><span class="wt-tgt"></span></span>
-      <span class="wt-x">${fd(x.w)}</span><span class="wt-n">${fmt(x.ot)}/${fmt(x.s)}<small>${rp(x.v)}</small></span></button>`;
+    const p = x.s >= MIN_OT ? pct(x.ot, x.s) : null, on = sp.wk === x.w, prov = p != null && x.pend > 0, met = p != null && r1(p) >= TARGET.ot;
+    const mark = p == null || prov ? '' : met ? '<b class="lg-m wt-m t-ok" aria-hidden="true">✓</b>' : '<b class="lg-m wt-m" aria-hidden="true">!</b>';
+    return `<button type="button" class="wt-col${on ? ' on' : ''}${p == null ? ' few' : prov ? ' prov' : met ? ' hit' : ' miss'}" data-wk="${x.w}" data-n="${x.ot}" data-mrefine='${esc(JSON.stringify({ wk: x.w }))}'
+      data-tip="${esc(t('wt.tip', { d: fd(x.w), n: fmt(x.ot), s: fmt(x.s), v: rp(x.v, true), p: p == null ? t('wt.few') : fp(p) }) + (prov ? ' · ' + t('wt.prov.tip', { n: fmt(x.pend) }) : p == null ? '' : ' · ' + t(met ? 'lg.met' : 'lg.below')))}">
+      <span class="wt-v">${mark}${p == null ? '–' : fp(p)}</span><span class="wt-plot"><span class="wt-bar" style="height:${p || 0}%"></span><span class="wt-tgt"></span></span>
+      <span class="wt-x">${fd(x.w)}</span><span class="wt-n">${fmt(x.ot)}/${fmt(x.s)}<small>${rp(x.v)}</small>${prov ? `<span class="wt-tag">${esc(t('wt.prov'))}</span>` : ''}</span></button>`;
   }).join('');
   return `<div class="wtrend"><div class="wt-h"><b>${term(t('wt.title'), t('wt.info'))}</b><span class="muted">${t('wt.sub')}</span></div>
-    <div class="wt-scroll"><div class="wt-grid" style="grid-template-columns:repeat(${W.length},minmax(62px,1fr))">${cols}</div></div></div>`;
+    <div class="wt-scroll"><div class="wt-grid" style="grid-template-columns:repeat(${W.length},minmax(70px,1fr))">${cols}</div></div>
+    <div class="wt-lg"><span><span class="sw"></span>${esc(t('wt.lg.bar'))}</span><span><span class="ln" aria-hidden="true"></span>${esc(t('wt.lg.line', { p: TARGET.ot }))}</span><span><b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('lg.met'))}</span><span><b class="lg-m" aria-hidden="true">!</b>${esc(t('lg.below'))}</span>${W.some(x => x.pend > 0 && x.s >= MIN_OT) ? `<span><span class="sw prov"></span>${esc(t('wt.lg.prov'))}</span>` : ''}</div></div>`;
 }
 
 function renderAwb(focus) {
