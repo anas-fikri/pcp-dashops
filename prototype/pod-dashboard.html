@@ -2422,8 +2422,8 @@ function renderModal(focus) {
     <button type="button" data-mrefine='${esc(JSON.stringify({ [key]: o.id, sev: 'ungu' }))}' data-tip="${esc(t('m.critTip', { x: key === 'st' ? L(STATUS[o.id].label) : nameOf(key, o.id), n: fmt(o.n), s: fmt(o.s), p: fp(o.p), v: rp(o.v, true) }))}"><span>${esc(key === 'st' ? L(STATUS[o.id].label) : nameOf(key, o.id))}<span class="rpm"> · ${rp(o.v)}</span></span><b class="t-ungu">${fmt(o.n)}</b><span class="p">${fp(o.p)}</span></button>`).join('')}</div>` : ''; };
   const critWhy = openMode && !sp.sev && critRows.length;
   const why = [];
-  if (!sp.br) why.push(rateMode ? lowRate('br', t('m.lowBr')) : critWhy ? critRank('br', t('m.critBr')) : contrib('br', t('m.topBr')));
-  if (!sp.cust) why.push(rateMode ? lowRate('cust', t('m.lowCu')) : critWhy ? critRank('cust', t('m.critCu')) : contrib('cust', t('m.topCu')));
+  if (!sp.br) why.push(isRet ? lowRate('br', t('m.lowBr')) : critWhy ? critRank('br', t('m.critBr')) : contrib('br', t('m.topBr')));
+  if (!sp.cust) why.push(isRet ? lowRate('cust', t('m.lowCu')) : critWhy ? critRank('cust', t('m.critCu')) : contrib('cust', t('m.topCu')));
   if (critWhy && !STATUS[sp.node]) why.push(critRank('st', t('m.critSt')));
   else if (!STATUS[sp.node] && !['tidak', 'ND'].includes(sp.node)) why.push(`<div><h3>${t('m.topSt')}</h3>${groupCount(rows, 'st').slice(0, 4).map(([id, n]) => `
     <button type="button" ${NODE[id] ? `data-mnode="${id}"` : `data-mrefine='${esc(JSON.stringify({ st: id }))}'`} data-tip="${esc(L(STATUS[id].short))}"><span>${esc(L(STATUS[id].label))}<span class="rpm"> · ${rp(sumV(rows.filter(r => r.st === id)))}</span></span><b>${fmt(n)}</b><span class="p">${fp(pct(n, rows.length))}</span></button>`).join('')}</div>`);
@@ -2434,6 +2434,7 @@ function renderModal(focus) {
   const avg = ageRows.length ? ageRows.reduce((s2, r) => s2 + r.age, 0) / ageRows.length : null, over = ageRows.filter(r => r.over).length;
   const I = rows.filter(r => r.scope === 'INTRACITY'), D = rows.filter(r => r.scope !== 'INTRACITY');
   const stat = (k, lbl, tip, val, hint, valTip) => `<div class="mstat" data-k="${k}"><div class="lbl">${tip ? term(lbl, tip) : lbl}</div><div class="val"${valTip ? ` data-tip="${esc(valTip)}"` : ''}>${val}</div><div class="hint">${hint || '&nbsp;'}</div></div>`;
+  const otAll = retAll.length ? pct(retAll.filter(r => !r.over).length, retAll.length) : null, otAllMet = otAll != null && r1(otAll) >= TARGET.ot;
   const rateP = retAll.length ? pct(rows.length, retAll.length) : null, otP = rateP == null ? null : sp.ot ? rateP : 100 - rateP, otMet = otP != null && r1(otP) >= TARGET.ot;
   const stats = [
     rateMode ? stat('share', t(sp.ot ? 'm.rate' : 'm.rateLate'), t('m.rate.tip'), rateP == null ? '–' : `<span class="${sp.ot && otMet ? 't-ok' : ''}">${fp(rateP)}</span>`,
@@ -2445,6 +2446,8 @@ function renderModal(focus) {
       ageRows.length && !(isRet && (sp.ot || sp.over)) ? `<span${isRet ? '' : ` data-tip="${esc(t('m.past.tip', { n: fmt(ageRows.filter(r => !r.over && r.sev === 'merah').length) }))}"`}>${t(isRet ? 'm.late' : 'm.past')}: <b>${fmt(over)}</b> (${fp(pct(over, ageRows.length))})</span>` : ''),
     openMode ? stat('crit', L(SEVK.ungu.label), `${L(SEVK.ungu.def)} ${t('m.crit.tip', { m: TARGET.purpleMax })}`, `<span class="t-ungu">${critP == null ? '–' : fp(critP)}</span>`,
       `${esc(t('m.critOf', { n: fmt(critRows.length), v: rp(sumV(critRows)), s: fmt(openAll.length) }))}<br>${critP != null && r1(critP) <= TARGET.purpleMax ? `<b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('m.critOk', { m: TARGET.purpleMax }))}` : `<b class="lg-m" aria-hidden="true">!</b>${esc(t('m.critOver', { p: fp(critP - TARGET.purpleMax).replace('%', ''), m: TARGET.purpleMax }))}`}`) :
+    isRet && !rateMode ? stat('ot', t('m.rate'), t('m.rate.tip'), otAll == null ? '–' : `<span class="${otAllMet ? 't-ok' : ''}">${fp(otAll)}</span>`,
+      esc(t('m.rateOf', { n: fmt(retAll.filter(r => !r.over).length), s: fmt(retAll.length) })) + (otAll == null ? '' : `<br>${otAllMet ? `<b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('m.gapOk', { t: TARGET.ot }))}` : `<b class="lg-m" aria-hidden="true">!</b>${esc(t('m.gap', { p: fp(TARGET.ot - otAll).replace('%', ''), t: TARGET.ot }))}`}`)) :
     stat('scope', `${t('sc.INTRACITY')} · ${t('sc.DOMESTIK')}`, '', `${fmt(I.length)} · ${fmt(D.length)}`, `${rp(sumV(I))} · ${rp(sumV(D))}`),
   ].join('');
 
@@ -2488,7 +2491,7 @@ function renderModal(focus) {
       ${kids ? `<span class="mlbl">${t('m.kids')}</span>${kids}` : ''}
       ${docMode(sp) ? '' : `<button type="button" class="chip m-apply" id="m-apply" data-tip="${esc(t('apply.tip'))}">${t('apply')}</button>`}</div>
     <div class="mstats">${stats}</div>
-    ${sp.ot ? otTrend(sp) : ''}
+    ${isRet && !sp.over ? otTrend(sp) : ''}
     ${dist}
     ${rows.length && why.length ? `<details class="mwhy"${M.why ? ' open' : ''}><summary>${t('m.contrib')}</summary><div class="why">${why.join('')}</div>${critWhy ? `<p class="why-n muted">${esc(t('m.critNote'))}</p>` : ''}</details>` : ''}
     <div class="tools"><input type="search" id="m-q" placeholder="${esc(t('m.search'))}" value="${esc(M.q)}" aria-label="${esc(t('m.search'))}">
@@ -2519,7 +2522,7 @@ function mDist(label, tot, parts) {
 }
 
 function otTrend(sp) {
-  const base = { ...sp, node: 'sudah' }; delete base.ot; delete base.wk; delete base.sev; delete base.bk; delete base.over;
+  const base = { ...sp, node: inRet(sp.node) ? sp.node : 'sudah' }; delete base.ot; delete base.wk; delete base.sev; delete base.bk; delete base.over;
   const m = new Map();
   pool(base).forEach(r => { const w = weekOf(r.pos); let o = m.get(w); if (!o) m.set(w, o = { w, s: 0, ot: 0, v: 0, pend: 0 }); o.s++; if (!r.over) { o.ot++; o.v += r.val; } });
   // minggu "sementara": masih ada POD belum balik yang belum lewat SLA → tingkatnya masih bisa berubah

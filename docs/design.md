@@ -434,6 +434,11 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v46 — tinjauan modal "Sudah Balik" (14 Des 2026)
+- Statistik ke-4 (Intracity · Domestik) diganti **Tingkat tepat waktu 56,4%** + "2.230 dari 3.956 sudah balik" + ✓/! terhadap target 80% (sama dengan KPI). Pola sama dengan modal Belum Balik (Kritis vs batas).
+- **Tren tepat waktu per minggu** (v42: batang biru, ✓/!, minggu sementara diarsir) kini tampil di semua modal Sudah Balik & rinciannya (Balik di M+0…>M+2), bukan hanya saat saringan Tepat waktu aktif. Disembunyikan saat saringan Terlambat.
+- **Penyumbang** = cabang utama & customer dengan **tingkat tepat waktu terendah** (min. 10 POD balik), seperti modal Tepat waktu — dulu urut volume.
+
 ## v45 — penyumbang Belum Balik diurut menurut Kritis (14 Des 2026)
 - Di modal Belum Balik (dan rinciannya), "Penyumbang terbesar" = **Cabang utama · kritis terbanyak**, **Customer · kritis terbanyak**, **Status · kritis terbanyak**. Angka (warna `--sev-ungu`) = jumlah AWB Kritis; % = porsi Kritis dari POD belum balik di baris itu; Rp = nilai yang Kritis. Urut: jumlah Kritis turun, lalu porsi. Baris tanpa Kritis tidak tampil.
 - Klik baris = daftar AWB **Kritis** baris itu (saringan cabang/customer/status + status umur Kritis) — langsung daftar yang perlu dieskalasi.

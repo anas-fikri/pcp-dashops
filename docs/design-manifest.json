@@ -76,9 +76,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v45: penyumbang modal Belum Balik diurut menurut jumlah Kritis; klik = AWB kritis",
+        "reason": "v46: modal Sudah Balik — tingkat tepat waktu vs target, tren mingguan, penyumbang tepat waktu terendah",
         "conformance": "pass",
-        "e2e": "166/166 (suite v45)",
+        "e2e": "167/167 (suite v46)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -128,15 +128,16 @@
         "lowest_rate_contributors": true,
         "critical_vs_limit_headline": true,
         "status_since": true,
-        "critical_contributors": true
+        "critical_contributors": true,
+        "returned_rate_trend": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v45: penyumbang modal Belum Balik diurut menurut jumlah Kritis; klik = AWB kritis",
+        "reason": "v46: modal Sudah Balik — tingkat tepat waktu vs target, tren mingguan, penyumbang tepat waktu terendah",
         "conformance": "pass",
-        "e2e": "166/166 (suite v45)",
+        "e2e": "167/167 (suite v46)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
@@ -159,9 +160,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v45: penyumbang modal Belum Balik diurut menurut jumlah Kritis; klik = AWB kritis",
+        "reason": "v46: modal Sudah Balik — tingkat tepat waktu vs target, tren mingguan, penyumbang tepat waktu terendah",
         "conformance": "pass",
-        "e2e": "166/166 (suite v45)",
+        "e2e": "167/167 (suite v46)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
