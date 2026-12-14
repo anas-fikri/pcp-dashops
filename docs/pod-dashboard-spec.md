@@ -113,7 +113,7 @@ Implikasi data: tabel kanonik perlu kolom `stpod_no` dan `podp_no` supaya satu r
 | Target pengembalian ≥ 2 bulan | Kohort = POD Balik dengan `pos_date` ≤ akhir bulan ke-2 sebelumnya. Wajib 100%: sisa harus 0 |
 
 **SLA kembali POD ✅:** ditentukan **per pelanggan**, 6 atau 7 hari kerja sejak delivered.
-Perlu kolom `sla_days` di master customer. "Lewat SLA" = POD delivered yang belum kembali dengan umur > SLA pelanggan.
+Perlu kolom `sla_days` di master customer. "Melewati SLA (total)" (KPI 4) = POD delivered yang belum kembali dengan umur > SLA pelanggan.
 Catatan: aplikasi Laravel saat ini masih memakai SLA per scope (5/10 hari kalender); akan disesuaikan setelah UX prototype disetujui.
 
 ### Target bertingkat per bulan kirim (30 Nov 2026)
@@ -221,7 +221,7 @@ Angka tetap bisa diklik untuk membuka detail saat presentasi.
 ### Tanggal POS, basis umur, dan nilai Rupiah (v7)
 
 - **Periode & date picker = tanggal POS** (transaksi dicatat). Tanggal kirim/manifest tetap disimpan untuk perjalanan dokumen.
-- **"Umur dihitung dari": Delivered | POS** (default Delivered). Berlaku konsisten untuk umur, aging, warna, rata-rata umur, Lewat SLA, dan Tepat Waktu.
+- **"Umur dihitung dari": Delivered | POS** (default Delivered). Berlaku konsisten untuk umur, aging, warna, rata-rata umur, Melewati SLA (total), dan Tepat Waktu.
   Paket yang belum terkirim selalu dihitung dari POS. [ASUMSI] Saat basis POS dipilih, SLA 6/7 HK juga dihitung dari POS.
 - **Setiap jumlah AWB didampingi nominal Rupiah** (ongkos kirim/freight; simulasi di prototype). Ringkas di ringkasan, lengkap di tooltip, tabel AWB, dan Excel.
 - **Total kiriman** tampil paling atas: total AWB + Rp, dipecah menjadi POD Balik dan Tidak Balik (jumlah, %, Rp).
