@@ -144,6 +144,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v28 **116/116**. 11 cek baru: opsi Tier = nilai data; dropdown per Region; tanpa istilah cabang utama/usulan; urutan 1.1 = 5.1; tooltip per tier; filter Tier 2 ikut ke peta (titik + belum di peta = Belum balik Tier 2); keterangan M di 2.1/3.3/legenda; M di daftar & detail AWB; Excel peta per tier menjumlah ke total; Excel "Kapan balik" diakhiri keterangan M.
 - axe 0 pelanggaran (6 kondisi). Bawah peta di 1366×768 = 766 px.
 
+**v29 — sub-cabang ikut cabang utama, Tier di peta (14 Des 2026).** Masukan user: grouping v28 belum sesuai; sub-cabang harus ikut induknya, cabang utama sekitar 34, peta diberi filter tier. Daftar 34 tidak ada di data, jadi sesuai pilihan user dipakai 49 cabang utama sementara (mayoritas area Office_Type Cabang); sub-cabang ke cabang utama terdekat di region yang sama. Lihat `design.md` v29. *Verifikasi:*
+- E2E v29 **119/119**. Cek baru: setiap AWB belum balik di Excel memakai cabang utama sesuai master dan hanya cabang utama yang muncul; filter Cabang utama ≤ 49 opsi; tombol Tier di peta = filter Tier dan angka peta ikut; tooltip berisi cabang anggota + tier; detail AWB menyebut cabang utama.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

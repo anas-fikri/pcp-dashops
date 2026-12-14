@@ -43,20 +43,21 @@
         "family_colour_markers": true,
         "neutral_section_bands": true,
         "flow_question_steps": true,
-        "map_by_main_branch": false,
+        "map_by_main_branch": true,
         "group_colour_line_markers": true,
         "text_roles": true,
-        "map_by_branch_code": true,
+        "map_by_branch_code": false,
         "tier_filter_data_values": true,
-        "month_key_on_m_plus": true
+        "month_key_on_m_plus": true,
+        "map_tier_shortcut": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v28: cabang dikelompokkan sesuai master coverage (kode CityCode per Region) di semua widget termasuk peta; filter Tier dengan nilai data; keterangan M = month di setiap M+x",
+        "reason": "v29: sub-cabang ikut cabang utama (49 sementara, mayoritas area Office_Type Cabang) di semua widget; tombol Tier di peta",
         "conformance": "pass",
-        "e2e": "116/116 (suite v28)",
+        "e2e": "119/119 (suite v29)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [

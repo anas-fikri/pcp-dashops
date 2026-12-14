@@ -54,7 +54,7 @@ Error validasi: `422 {"message": "...", "errors": {field: [..]}}` (default Larav
 | `region` | string ≤20 | dari master |
 | `office_group` | enum | INTERNAL\|AGENT |
 | `level` | enum | BRANCH\|SUB\|SITE (label UI: Tier 1 · kota utama / Tier 2 · kota lanjutan / Remote Area) |
-| `branch` | string 3 | kode cabang tujuan |
+| `branch` | string 3 | kode **cabang utama** (v29: semua sub-cabangnya ikut) |
 | `workweek` | enum | `mon_sat` (default) \| `mon_fri` |
 
 ### Endpoint
@@ -69,7 +69,7 @@ Error validasi: `422 {"message": "...", "errors": {field: [..]}}` (default Larav
 | `GET /api/pod/awb?node=&colour=&bucket=&week=&podp=&stpod=&q=&sort=&dir=&page=` | SCR-DSH-002 | paginated `items[{awb, customer, origin, dest_branch, level, office_type, region, scope, status, pos_date, delivered_at, returned_at, age_wd, colour, sla_days, past_sla, freight_amount, stpod_no, podp_no, note}]` + `stats{n, v, avg_wd, past{n,v}, contributors{branch[],customer[],status[]}}` |
 | `GET /api/pod/awb/{awb}` | SCR-DSH-003 | AWB lengkap + `journey[]` + `related{podp{n,v}, stpod{n,v}, branch_outstanding{n,v}, customer_outstanding{n,v}}` |
 | `GET /api/pod/export?…` | SCR-DSH-005 | XLSX streaming (Summary, Aging, Aging (Rp), Branch, Customer, AWB); `throttle:10,1` |
-| `GET /api/pod/map` | SCR-DSH-001 | `branches[{code, name, region, lat, lon, belum{n,v}, colours{…}, tiers{BRANCH,SUB,SITE}}]` + `off{n,v}` (belum di peta); dikelompokkan per `dest_branch_code` (3 huruf CityCode), urut AWB ↓, Rp ↓, kode (v28; menggantikan `mains[]` per `main_branch_code`) |
+| `GET /api/pod/map` | SCR-DSH-001 | `mains[{code, name, region, lat, lon, members, belum{n,v}, colours{…}, tiers{BRANCH,SUB,SITE}, top_members[{code,n}], source}]` + `off{n,v}` (belum di peta / belum ditentukan); dikelompokkan per `main_branch_code` (sub-cabang ikut induknya), urut AWB ↓, Rp ↓, kode (v29) |
 | `GET /api/pod/options` | filter | customers (dengan SLA), regions, branches (dengan level & office group) |
 
 **Invarian (wajib diuji):** setiap `n` di summary/tree/aging/ranking/trend = `total` dari `/api/pod/awb` dengan saringan yang sama; setiap `v` = Σ `freight_amount` baris yang sama.

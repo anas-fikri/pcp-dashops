@@ -1,10 +1,12 @@
 """Tetapkan CABANG UTAMA untuk setiap kode cabang tujuan (untuk ringkasan peta).
 
 Pakai (setelah build_branch_master.py dan build_geo.py):
-    python3 -I prototype/tools/build_main_branch.py
+    python3 -I prototype/tools/build_main_branch.py [coverage_area.xlsx]
 
-Aturan:
-- Cabang utama = kode cabang yang punya area Tier 1 (kota utama) di master coverage. Induknya diri sendiri.
+Aturan (v29, SEMENTARA sampai daftar resmi diterima):
+- Cabang utama = kode cabang yang MAYORITAS area kecamatannya ber-Office_Type "Cabang" di master coverage
+  (49 kode pada coverage_area_20260123.xlsx). Induknya diri sendiri. Tanda `mk: 1` disimpan di master,
+  jadi xlsx hanya perlu diberikan sekali; tanpa xlsx dipakai tanda yang sudah ada.
 - DAFTAR RESMI diutamakan: prototype/data/cabang-utama.csv dengan kolom `kode_cabang,kode_cabang_utama`
   (baris lain diabaikan). Kode cabang utama di daftar resmi harus termasuk cabang utama di atas.
 - Tanpa daftar resmi: cabang utama TERDEKAT (jarak garis lurus antar titik kabupaten) di region yang sama;
@@ -39,10 +41,32 @@ def km(a, b):
     return 6371 * 2 * math.asin(math.sqrt(h))
 
 
+def majority_cabang(xlsx):
+    import openpyxl  # hanya dibutuhkan bila xlsx diberikan
+    off = collections.defaultdict(collections.Counter)
+    ws = openpyxl.load_workbook(xlsx, read_only=True)["Data"]
+    rows = ws.iter_rows(values_only=True)
+    head = next(rows)
+    ci, oi = head.index("CityCode"), head.index("Office_Type")
+    for row in rows:
+        cc = row[ci]
+        if cc and len(cc) == 10:   # baris kecamatan saja (lihat build_branch_master.py)
+            off[cc[:3]][(row[oi] or "").strip().title()] += 1
+    return {k for k, c in off.items() if c.most_common(1)[0][0] == "Cabang"}
+
+
 def main():
     master = json.loads(MASTER.read_text())
     by = {b["c"]: b for b in master}
-    mains = [b for b in master if b["a"][0] > 0]
+    if len(sys.argv) > 1:
+        keep = majority_cabang(sys.argv[1])
+        for b in master:
+            b.pop("mk", None)
+            if b["c"] in keep:
+                b["mk"] = 1
+    mains = [b for b in master if b.get("mk")]
+    if not mains:
+        sys.exit("Belum ada tanda cabang utama (mk): jalankan sekali dengan path coverage_area.xlsx")
     main_codes = {b["c"] for b in mains}
 
     official = {}
@@ -71,10 +95,10 @@ def main():
             b["m"], b["ms"] = "?", "belum"
 
     MASTER.write_text("[\n" + ",\n".join(json.dumps(m, ensure_ascii=False) for m in master) + "\n]\n")   # format sama dgn build_geo.py
-    lvl = lambda b: "utama" if b["a"][0] else "lanjutan" if b["a"][1] else "site"
+    lvl = lambda b: "utama" if b.get("mk") else "anggota"
     with TEMPLATE.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["kode_cabang", "nama_cabang", "region", "level_kota", "kode_cabang_utama_usulan", "nama_cabang_utama_usulan", "cara", "jarak_km", "kode_cabang_utama_resmi"])
+        w.writerow(["kode_cabang", "nama_cabang", "region", "jenis", "kode_cabang_utama_usulan", "nama_cabang_utama_usulan", "cara", "jarak_km", "kode_cabang_utama_resmi"])
         for b in sorted(master, key=lambda x: (x["r"], x["m"], x["c"])):
             m = by.get(b["m"])
             w.writerow([b["c"], b["n"], b["r"], lvl(b), b["m"], m["n"] if m else "", b["ms"], dist.get(b["c"], ""), official.get(b["c"], "")])

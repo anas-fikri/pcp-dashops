@@ -341,3 +341,11 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
   - menampilkan pengelompokan cabang yang tidak ada di data sumber;
   - menulis M+x tanpa keterangan M di bagian yang sama.
 
+## v29 — sub-cabang ikut cabang utama, Tier di peta (14 Des 2026)
+- Menggantikan pengelompokan cabang v28. Semua widget cabang (peta, 1.1, tooltip, 5.1, filter, Excel) dihitung per **cabang utama**; sub-cabang tidak tampil sendiri.
+- Sementara 49 cabang utama (lihat spesifikasi v29). `#map-note` menulis "Pengelompokan sementara: 49 cabang utama"; tooltip-nya menjelaskan aturannya.
+- Tooltip peta: nama (kode), peringkat, angka, batang umur, jumlah per warna, lalu `REGION · n cabang` dengan 3 cabang anggota teratas, lalu per tier.
+- `.map-tf`: tombol segmen Semua · Tier 1 · Tier 2 · Remote Area di atas 1.1, lebar penuh panel, tinggi 30 px. Ini pintasan filter Tier (bukan pengalih tampilan) dan memakai gaya `.seg` yang sama dengan filter.
+- Daftar 1.1 di peta = 6 baris supaya bawah peta tetap 766 px di 1366×768. 5.1 tetap 10 baris dan memuat baris "Cabang utama belum ditentukan" bila ada.
+- Daftar AWB: kolom Cabang tujuan berisi cabang sebenarnya, deskripsinya "ikut KODE" bila berbeda. Detail AWB: cabang tujuan tebal, deskripsi "cabang utama <tautan>".
+

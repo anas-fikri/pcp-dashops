@@ -145,7 +145,7 @@ Catatan: aplikasi Laravel saat ini masih memakai SLA per scope (5/10 hari kalend
 
 - Bahasa default **English**, bisa pindah ke Bahasa Indonesia.
 - Tidak ada kata/logo perusahaan di UI.
-- Filter: Tanggal kirim (**preset** *atau* **rentang tanggal**), Customer, Scope, **Internal / Perwakilan**, **Tier** (Tier 1 · kota utama, Tier 2 · kota lanjutan, Remote Area; sebelum v28 bernama Branch level) › **Cabang tujuan** (bertingkat, dikelompokkan per Region).
+- Filter: Tanggal kirim (**preset** *atau* **rentang tanggal**), Customer, Scope, **Internal / Perwakilan**, **Tier** (Tier 1 · kota utama, Tier 2 · kota lanjutan, Remote Area; sebelum v28 bernama Branch level) › **Cabang utama** (v29: hanya cabang utama, dikelompokkan per Region; sub-cabang ikut terhitung).
 - Semua angka cabang = **cabang tujuan** (yang mengantar & wajib mengembalikan POD). Cabang asal tampil di daftar AWB.
 - Angka hari selalu bulat (tanpa desimal); persentase 1 desimal.
 - Banner kondisi hanya menyebut alasan pemicu; latarnya mengikuti warna alasan utama (ungu bila penyebabnya POD kritis/ungu).
@@ -175,7 +175,16 @@ Temuan kualitas data:
 - Ada kolom tanpa judul (kolom ke-12) berisi angka pada 4 baris; diabaikan.
 - 233 baris INTERNATIONAL dikecualikan.
 
-### Cabang sesuai master coverage + filter Tier (v28, 14 Des 2026)
+### Sub-cabang ikut cabang utama + Tier di peta (v29, 14 Des 2026)
+Masukan user: sub-cabang harus ikut cabang induknya, bukan berdiri sendiri; cabang utama "kalau tidak salah 34"; peta diberi filter Tier.
+- **Daftar 34 cabang utama tidak ada di `coverage_area_20260123.xlsx`.** Tidak satu pun aturan dari kolom data menghasilkan 34 (Tier 1 = 78 kode, punya area Cabang = 111, Tier 1 + Cabang = 66, mayoritas Cabang = 49, semua area Cabang = 42). Keputusan user: **sementara 49** = kode yang mayoritas area kecamatannya ber-`Office_Type` Cabang.
+- Sub-cabang ikut **cabang utama terdekat di region yang sama** (jarak garis lurus; median 149 km, maks 1.384 km untuk region tanpa cabang utama seperti KALSTRA). 47 kode tanpa lokasi = *Cabang utama belum ditentukan* (masuk "Belum di peta" dan tetap tampil di 5.1 agar jumlahnya utuh). Cabang utama DRI belum punya titik lokasi.
+- Semua widget memakai cabang utama: peta, 1.1, tooltip (3 cabang anggota teratas + per tier), 5.1, filter **Cabang utama**, Excel. Daftar & detail AWB tetap menampilkan cabang tujuan sebenarnya dan menyebut cabang utamanya; Excel Detail AWB punya kolom Cabang tujuan + Cabang utama.
+- **Tier di peta:** tombol Semua · Tier 1 · Tier 2 · Remote Area di atas daftar 1.1 = pintasan filter Tier yang sama (satu sumber, angka seluruh halaman ikut).
+- Bangun ulang: `python3 -I prototype/tools/build_main_branch.py <coverage.xlsx>` (sekali, menulis tanda `mk`), selanjutnya tanpa argumen. Daftar resmi `prototype/data/cabang-utama.csv` (`kode_cabang,kode_cabang_utama`) tetap diutamakan bila ada; template: `cabang-utama-usulan.csv`.
+- Laravel: kolom `main_branch_code` + `main_branch_source` (resmi/sendiri/usulan/belum) di master cabang; `/api/pod/map` dan peringkat dikelompokkan per `main_branch_code`.
+
+### Cabang sesuai master coverage + filter Tier (v28, 14 Des 2026) — pengelompokan cabang digantikan v29
 Masukan user: semua widget yang menampilkan cabang (termasuk peta) dikelompokkan **sesuai contoh data**, ditambah filter tier sesuai contoh data, dan setiap M+x diberi keterangan M = month (bulan).
 - **Cabang = kode CityCode 3 huruf** (461 kode) di bawah **RegionName**; area (kecamatan) dan tier-nya ikut kode itu, persis seperti `coverage_area_20260123.xlsx`. Peta, daftar 1.1, tooltip, 5.1, dropdown Cabang tujuan, dan Excel memakai pengelompokan yang sama. Dropdown dikelompokkan per Region (`optgroup`).
 - **Pengelompokan "cabang utama" v25 tidak dipakai lagi** di layar. Pengelompokan itu bukan bagian dari data contoh: induknya diusulkan dari jarak terdekat. Field `m`/`ms` di master dan `build_main_branch.py`/`cabang-utama-usulan.csv` tetap disimpan bila nanti ada daftar resmi roll-up.
@@ -255,4 +264,4 @@ Driver yang didukung oleh ekspresi umur: SQLite (dev/test), SQL Server, MySQL/Ma
 5. Siapa saja pengguna dashboard, dan scope akses masing-masing (pusat, cabang, perwakilan, customer?).
 6. Target pengembalian kiriman bulan lalu (berapa persen). Kohort target = bulan POS dan penyebut = POD balik yang sudah terkirim (keputusan user 30 Nov 2026).
 7. Definisi dan urutan checkpoint PODR, PODS (dan apakah STPOD menjadi checkpoint).
-8. ~~Daftar resmi sub-cabang/site → cabang utama~~ — tidak diperlukan sejak v28 (layar memakai kode cabang sesuai data). Hanya perlu bila nanti ingin roll-up ke cabang utama.
+8. **Daftar resmi cabang utama (user: ±34) dan induk setiap sub-cabang** (`prototype/data/cabang-utama.csv`). Sementara: 49 cabang utama (mayoritas area Cabang), sub-cabang ke yang terdekat di region-nya.
