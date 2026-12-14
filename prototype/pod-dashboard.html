@@ -1040,6 +1040,26 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .pv.ch1 { fill: color-mix(in srgb, var(--ink) 8%, var(--soft)); } .pv.ch2 { fill: color-mix(in srgb, var(--ink) 16%, var(--soft)); } .pv.ch3 { fill: color-mix(in srgb, var(--ink) 25%, var(--soft)); }
 .pv.ch4 { fill: color-mix(in srgb, var(--ink) 35%, var(--soft)); } .pv.ch5 { fill: color-mix(in srgb, var(--ink) 46%, var(--soft)); }
 .pv[data-open]:hover { fill: color-mix(in srgb, var(--accent) 30%, var(--soft)); }
+/* v39: bagian 2 — tren mini per minggu POS, kolom "balik di", panah alur */
+#kpis .kpi { position: relative; }
+.k-sp { display: grid; gap: 3px; margin-top: 4px; }
+.kspark { position: relative; display: block; height: 40px; }
+.ks-g { display: flex; align-items: flex-end; gap: 2px; height: 100%; }
+.ks-ret .ks-g { gap: 10px; }
+.ks-c { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 2px; cursor: pointer; }
+.ks-c:hover { background: var(--soft); }
+.ks-b { display: block; width: 100%; min-height: 1px; border-radius: 2px 2px 0 0; }
+.ks-ink { background: var(--ink); opacity: .45; } .ks-c:last-child .ks-ink { opacity: .85; }
+.ks-c.hit .ks-b { background: var(--success); } .ks-c.few .ks-b { background: var(--muted); opacity: .3; }
+.ks-c .ks-b.bg-late { border-width: 1px; border-bottom: 0; }
+.ks-st { display: flex; flex-direction: column-reverse; width: 100%; gap: 1px; } .ks-st > span { display: block; min-height: 1px; }
+.ks-t { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--ink); pointer-events: none; }
+.ks-x { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ks-x.ks-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; text-align: center; }
+#kpis .kpi[data-k="kirim"]::after, #kpis .kpi[data-k="ret"]::after { content: '→'; position: absolute; right: -11px; top: 4px; width: 20px; height: 20px; display: grid; place-items: center; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 50%; }
+@media (max-width: 860px) { #kpis .kpi[data-k]::after { display: none; } .ks-x:not(.ks-4) > :nth-child(2) { display: none; } }
+.ks-x > span { white-space: nowrap; }
+.motion .in .ks-c > :is(.ks-b, .ks-st) { transform-origin: center bottom; animation: m-gy 700ms var(--ease) backwards; animation-delay: 260ms; }
 .mz-n { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; } .map-z button[aria-pressed="true"] .mz-n { color: inherit; opacity: .8; }
 .map-lg { position: absolute; bottom: 0; right: 6%; display: grid; gap: 3px; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--bg) 80%, transparent); font-size: 11px; color: var(--muted); pointer-events: none; }
 .ml-r { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; } .ml-k { color: var(--ink); font-weight: 600; } .ml-ag { display: inline-flex; gap: 1px; } .ml-ag .sq { display: inline-block; width: 7px; height: 9px; }
@@ -1386,7 +1406,9 @@ const T = {
   'wt.tip': ['Week of {d}: {n} of {s} returned on time ({p}) · {v}', 'Minggu {d}: {n} dari {s} kembali tepat waktu ({p}) · {v}'],
   'wt.few': ['too few to compare', 'terlalu sedikit'],
   'rk.tip': ['Open the AWB list not returned for {x}', 'Buka daftar AWB belum balik untuk {x}'],
-  'kl.ot': ['On time', 'Tepat waktu'], 
+  'kl.ot': ['On time', 'Tepat waktu'], 'ks.wk': ['per POS week', 'per minggu POS'], 'ks.when': ['returned in', 'balik di'],
+  'ks.kirim': ['Week of {d}: {n} delivered · {v}', 'Minggu {d}: {n} terkirim · {v}'], 'ks.not': ['Week of {d}: {n} not returned yet · {v}', 'Minggu {d}: {n} belum balik · {v}'],
+  'ks.ret': ['Returned in {m}: {n} ({p}) · {v}', 'Balik di {m}: {n} ({p}) · {v}'], 
   'kx.ret': ['{n} of {b} POD to return', '{n} dari {b} POD balik'],
   'kx.ot': ['{n} of {s} returned · target ≥ {t}%', '{n} dari {s} yang sudah balik · target ≥ {t}%'],
   'lg.age': ['Age of POD not returned', 'Umur POD belum balik'], 'lg.sla': ['days for SLA 6 WD; SLA 7 WD +1', 'hari untuk SLA 6 HK; SLA 7 HK +1'],
@@ -1905,17 +1927,32 @@ function renderNow() {
   const tile = o => `<button type="button" class="kpi" data-k="${o.k}" data-n="${o.n}" data-open="${spec(o.sp)}">
     <span class="k-l" data-tip="${esc(o.tip)}">${o.code ? fm(o.code) : ''}${esc(o.lbl)}</span>
     <span class="k-v">${o.big}<small class="kv" data-tip="${esc(t('v.tip') + ' ' + rp(o.v, true))}">${rp(o.v)}</small></span>
-    <span class="k-bar">${o.bar}</span><span class="k-c">${o.ctx}</span></button>`;
+    <span class="k-bar">${o.bar}</span>${o.spark ? `<span class="k-sp" aria-hidden="true">${o.spark}</span>` : ''}<span class="k-c">${o.ctx}</span></button>`;
+  // v39: tren mini per minggu POS (12 minggu terakhir) — kolom = AWB minggu itu, klik = daftar AWB
+  const WK = [...new Set(F.map(r => weekOf(r.pos)))].sort((a, b) => a - b).slice(-12);
+  const fdm = d => dDate(d).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const wAxis = WK.length ? `<span class="ks-x"><span>${fdm(WK[0])}</span><span>${esc(t('ks.wk'))}</span><span>${fdm(WK[WK.length - 1])}</span></span>` : '';
+  const byWk = sp => WK.map(w => ({ w, rows: F.filter(testOf({ ...sp, wk: w })) }));
+  const spark = (cols, extra = '', axis = wAxis, cls = '') => `<span class="kspark${cls}"><span class="ks-g">${cols}</span>${extra}</span>${axis}`;
+  const kW = byWk({ node: 'kirim' }), kMax = Math.max(1, ...kW.map(x => x.rows.length));
+  const sparkKirim = spark(kW.map(x => `<span class="ks-c" data-n="${x.rows.length}" data-open="${spec({ node: 'kirim', wk: x.w })}" data-tip="${esc(t('ks.kirim', { d: fd(x.w), n: fmt(x.rows.length), v: rp(sumV(x.rows), true) }))}"><span class="ks-b ks-ink" style="height:${pct(x.rows.length, kMax)}%"></span></span>`).join(''));
+  const oW = byWk({ node: 'sudah' }).map(x => { const on = x.rows.filter(r => !r.over); return { ...x, on, p: x.rows.length >= MIN_OT ? pct(on.length, x.rows.length) : null }; });
+  const sparkOt = spark(oW.map(x => `<span class="ks-c ${x.p == null ? 'few' : r1(x.p) >= TARGET.ot ? 'hit' : 'miss'}" data-n="${x.on.length}" data-open="${spec({ node: 'sudah', ot: true, wk: x.w })}" data-tip="${esc(t('wt.tip', { d: fd(x.w), n: fmt(x.on.length), s: fmt(x.rows.length), v: rp(sumV(x.on), true), p: x.p == null ? t('wt.few') : fp(x.p) }))}"><span class="ks-b${x.p != null && r1(x.p) < TARGET.ot ? ' bg-late' : ''}" style="height:${x.rows.length ? pct(x.on.length, x.rows.length) : 0}%"></span></span>`).join(''), `<span class="ks-t" style="bottom:${TARGET.ot}%"></span>`);
+  const bW = byWk({ node: 'belum' }), bMax = Math.max(1, ...bW.map(x => x.rows.length));
+  const sparkNot = spark(bW.map(x => `<span class="ks-c" data-n="${x.rows.length}" data-open="${spec({ node: 'belum', wk: x.w })}" data-tip="${esc(t('ks.not', { d: fd(x.w), n: fmt(x.rows.length), v: rp(sumV(x.rows), true) }))}"><span class="ks-st" style="height:${pct(x.rows.length, bMax)}%">${ageSegs(x.rows, { node: 'belum', wk: x.w })}</span></span>`).join(''));
+  const rW = [0, 1, 2, 3].map(k => ({ k, rows: F.filter(testOf({ node: 'r' + k })) })), rMax = Math.max(1, ...rW.map(x => x.rows.length)), mLbl = k => (k < 3 ? `M+${k}` : '>M+2');
+  const sparkRet = spark(rW.map(x => `<span class="ks-c" data-n="${x.rows.length}" data-open="${spec({ node: 'r' + x.k })}" data-tip="${esc(t('ks.ret', { m: mLbl(x.k), n: fmt(x.rows.length), p: fp(pct(x.rows.length, c.sudah)), v: rp(sumV(x.rows), true) }))}"><span class="ks-b c-ret c-r${x.k}" style="height:${pct(x.rows.length, rMax)}%"></span></span>`).join(''), '',
+    `<span class="ks-x ks-4">${rW.map(x => `<span>${mLbl(x.k)}</span>`).join('')}</span>`, ' ks-ret');
   $('#kpis').innerHTML = [
     tile({ k: 'kirim', code: 'kirim', n: c.kirim, sp: { node: 'kirim' }, lbl: nl('kirim'), tip: L(NODE.kirim.def), big: `<b>${fmt(c.kirim)}</b>`, v: c.vKirim,
       bar: `<span class="trk stack"><span class="c-ret" style="flex:${c.sudah} 0 0"></span><span class="agestack" style="flex:${c.belum} 0 0">${ageSegs(c.belumRows)}</span><span class="c-none" style="flex:${c.kirim - c.balik} 0 0"></span><span class="c-nd" style="flex:${c.nd} 0 0"></span></span>`,
-      ctx: esc(t('kx.kirim', { p: fp(pct(c.kirim, c.all)), n: fmt(c.all), x: fmt(c.nd) })) }),
+      ctx: esc(t('kx.kirim', { p: fp(pct(c.kirim, c.all)), n: fmt(c.all), x: fmt(c.nd) })), spark: sparkKirim }),
     tile({ k: 'ret', code: 'sudah', n: c.sudah, sp: { node: 'sudah' }, lbl: nl('sudah'), tip: L(NODE.sudah.def), big: `<b>${fp(pct(c.sudah, c.balik))}</b>`, v: c.vSudah,
-      bar: track(pct(c.sudah, c.balik), 'var(--data-ret)'), ctx: esc(t('kx.ret', { n: fmt(c.sudah), b: fmt(c.balik) })) }),
+      bar: track(pct(c.sudah, c.balik), 'var(--data-ret)'), ctx: esc(t('kx.ret', { n: fmt(c.sudah), b: fmt(c.balik) })), spark: sparkRet }),
     tile({ k: 'ot', n: c.ontime, sp: { node: 'sudah', ot: true }, lbl: t('kl.ot'), tip: t('k5.tip'), big: `<b class="${okOt ? 't-ok' : ''}">${fp(ot)}</b>`, v: c.vOntime,
-      bar: track(ot, okOt ? 'var(--success)' : 'hollow', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${deltaHtml(ot, pct(cp.ontime, cp.sudah), 'p', true)}` }),
+      bar: track(ot, okOt ? 'var(--success)' : 'hollow', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${deltaHtml(ot, pct(cp.ontime, cp.sudah), 'p', true)}`, spark: sparkOt }),
     tile({ k: 'not', code: 'belum', n: c.belum, sp: { node: 'belum' }, lbl: nl('belum'), tip: L(NODE.belum.def), big: `<b>${fmt(c.belum)}</b>`, v: c.vBelum,
-      bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>` }),
+      bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>`, spark: sparkNot }),
   ].join('');
   // target bertingkat per bulan kirim: 1 bulan lalu >= TARGET.m1 %, >= 2 bulan lalu wajib 100%
   const tg = (k, S2) => {

@@ -185,6 +185,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v38 **147/147**. Cek baru: jumlah arsiran = titik di peta & tingkat monoton; klik 3 provinsi terbesar = modal; Semua = belum balik, jumlah pulau = titik; legenda 2 baris di dalam peta; presentasi 1366×768, 1920×1080, 1280×720: lebar peta ≥ layar − 60, tinggi ≥ layar − 260, kartu 1.1/legenda tidak menutup titik atau label, tidak menabrak navigasi.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0. Catatan: 34 wilayah provinsi hanya bisa diklik dengan mouse (sama seperti segmen batang); dari keyboard lewat titik cabang.
 
+**v39 — Bagian 2 visual (14 Des 2026).** Masukan user: "lanjut bikin bagian 2 lebih visual". 4 angka utama diberi grafik mini: tren per minggu POS (Terkirim, Tepat waktu + garis target, Belum balik bertumpuk umur) dan kolom "balik di" M+0…>M+2 (Sudah balik). Panah alur antar kartu. Lihat `design.md` v39. *Verifikasi:*
+- E2E v39 **149/149**. Cek baru: ≤ 12 minggu berurutan, 4 kolom "balik di" berjumlah = Sudah balik, garis target 80%, tumpukan umur ada; klik kolom (minggu terakhir & tengah, 4 kartu) = modal.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

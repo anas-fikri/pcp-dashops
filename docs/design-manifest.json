@@ -65,15 +65,17 @@
         "rank_sort": true,
         "map_choropleth": true,
         "map_legend": true,
-        "present_map_full": true
+        "present_map_full": true,
+        "kpi_week_spark": true,
+        "kpi_return_month": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v38: peta — arsiran provinsi, angka pulau, legenda di peta; presentasi slide 1 peta penuh",
+        "reason": "v39: bagian 2 — tren mini per minggu POS di angka utama, kolom balik di M+0…>M+2, panah alur",
         "conformance": "pass",
-        "e2e": "147/147 (suite v38)",
+        "e2e": "149/149 (suite v39)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [

@@ -417,3 +417,12 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - **Presentasi slide 1 = peta penuh layar**: lebar halaman dilepas (`.wrap:has(#s-map.active)`), tinggi peta = `100vh − 225px`, daftar 1.1 menjadi kartu ringkas melayang di kiri bawah (laut Hindia; Tier & catatan disembunyikan), legenda di kiri atas. Layar ≤ 800 px tinggi: kartu 230 px, 4 baris; ≤ 740 px: 3 baris — agar tidak menutup titik Jawa. Peta digambar ulang saat slide berganti.
 - Tanpa token baru.
 
+## v39 — Bagian 2 visual: tren mini di 4 angka utama (14 Des 2026)
+- **Terkirim**: kolom AWB terkirim per minggu POS (12 minggu terakhir, `--ink` pudar; minggu terakhir lebih tegas).
+- **Sudah balik**: 4 kolom "balik di" M+0 · M+1 · M+2 · >M+2 (warna `--data-ret` makin pudar, sama seperti legenda). Sengaja **bukan** tren mingguan: % balik per minggu kirim selalu turun di minggu terakhir karena POD-nya belum sempat balik — grafik itu akan menyesatkan.
+- **Tepat waktu**: % tepat waktu per minggu dengan garis putus target 80%; tercapai = `--success`, di bawah = kotak kosong (`bg-late`), minggu dengan < 10 POD balik = pudar (sama seperti tren di detail).
+- **Belum balik**: kolom per minggu POS ditumpuk warna umur (hitam bawah → ungu atas) — terlihat di minggu mana tumpukan berada.
+- Setiap kolom/segmen bisa diklik → daftar AWB minggu itu (spec `wk`, sudah ada di detail tren); tooltip memuat AWB + Rp. Klik angka/label kartu tetap membuka total. Grafik mini `aria-hidden` (jalur keyboard = kartu).
+- **Panah alur** kecil Terkirim → Sudah balik → Tepat waktu (disembunyikan ≤ 860 px).
+- Gerak: kolom tumbuh dari bawah (`m-gy`). Tanpa token baru.
+
