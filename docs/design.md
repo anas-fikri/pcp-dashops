@@ -434,6 +434,9 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v47 — kolom "Lama kembali" di modal Sudah Balik (14 Des 2026)
+- Di modal Sudah Balik & rinciannya, header kolom umur = **Lama kembali HK** (EN "Time to return WD"), tooltip: hari kerja dari tanggal "Umur dihitung dari" sampai POD kembali; "terlambat n HK" = hari lewat SLA. Modal lain tetap "Umur HK". Header boleh dua baris agar tabel tidak melebar. Ekspor Excel tetap satu kolom "Umur HK" (berlaku untuk semua baris).
+
 ## v46 — tinjauan modal "Sudah Balik" (14 Des 2026)
 - Statistik ke-4 (Intracity · Domestik) diganti **Tingkat tepat waktu 56,4%** + "2.230 dari 3.956 sudah balik" + ✓/! terhadap target 80% (sama dengan KPI). Pola sama dengan modal Belum Balik (Kritis vs batas).
 - **Tren tepat waktu per minggu** (v42: batang biru, ✓/!, minggu sementara diarsir) kini tampil di semua modal Sudah Balik & rinciannya (Balik di M+0…>M+2), bukan hanya saat saringan Tepat waktu aktif. Disembunyikan saat saringan Terlambat.
