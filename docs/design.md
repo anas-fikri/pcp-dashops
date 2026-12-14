@@ -82,18 +82,25 @@ design_provenance:
 
 ## 4. Motion
 
-| Efek | Token | Kapan |
-|---|---|---|
-| Kilau band header | 14s alternate | Selalu (mati saat reduced motion) |
-| Masuk kartu (naik 12px) | `--dur-slow`, `--ease`, stagger 60ms | Load & re-render |
-| Bar tumbuh dari kiri | `--dur-slow` | Meter, sevbar, bar total |
-| Count-up angka | 650ms ease-out cubic | KPI & total saat filter berubah |
-| Angkat + sorotan kursor | `--dur` | Hover kotak KPI & kartu Focus |
-| Denyut ikon | 2s loop | Banner Action needed saja |
-| Pop modal + blur | `--dur` | Buka modal |
-| Sorotan tertaut | `--dur-fast` | Hover baris status → baris sama di Aging |
+Diamandemen v36 atas keputusan user (14 Des 2026): animasi **boleh dan dianjurkan**, dengan syarat **ringan**. Aturannya:
+- Hanya `transform` dan `opacity` (tanpa reflow, berjalan di GPU). Keyframe bernama `m-*`; e2e memeriksa tidak ada properti lain.
+- Diputar **sekali** saat bagian pertama kali tampil di layar (IntersectionObserver), dan saat filter berganti. Tidak ada loop tanpa henti, kecuali denyut tanda "!" yang hanya 3 kali.
+- Tanpa bayangan dan gradasi dekoratif. Gerak menggantikan ornamen.
 
-**Wajib:** `prefers-reduced-motion: reduce` mematikan semua animasi & transisi; konten selalu lengkap tanpa animasi (tidak ada elemen yang mulai dari opacity 0).
+| Efek | Keyframe / durasi | Di mana |
+|---|---|---|
+| Bagian muncul (naik 16 px + pudar masuk) | `m-up` 560 ms, `--ease` | Setiap `.sec.slide` saat pertama terlihat |
+| Kartu masuk bertahap | `m-up` 480 ms, jeda 55 ms per kartu | Kartu target, KPI, 2.1, kolom 3.2/3.3, kartu rute, kartu warna umur, kolom umur, daftar peringkat |
+| Batang tumbuh dari kiri | `m-gx` 800 ms, jeda 220 ms | Batang target, batang 2.1, 3.4, batang 4.1, batang peringkat |
+| Batang tumbuh dari bawah | `m-gy` 800 ms, bertahap 70 ms per kolom | Corong 3.2, kolom 3.3, kolom umur 4.2, simpul diagram alir |
+| Pita diagram alir memudar masuk | `m-in` 900 ms | 3.1 |
+| Gelembung peta muncul memantul | `m-pop` 520 ms, bertahap 35 ms | Peta 1 |
+| Angka menghitung naik | 750 ms, ease-out kubik, `requestAnimationFrame` | Angka besar (KPI, kartu target, 2.1, 3.2, 3.3, 3.4, 4); nilai akhir = teks asli |
+| Denyut cincin tanda "!" | `m-ring` 1,6 s × 3 | Kartu target yang belum tercapai |
+| Angkat saat disorot | transisi `transform` 180 ms (−2 px) | Kartu dan kolom yang bisa diklik; baris peringkat bergeser 3 px; gelembung peta membesar 1,12× |
+| Pop modal + blur | `--dur` | Buka modal |
+
+**Wajib:** `prefers-reduced-motion: reduce` (atau peramban tanpa IntersectionObserver) mematikan semua animasi & transisi. Kelas `.motion` tidak dipasang, jadi tidak ada elemen yang mulai tersembunyi; saat dicetak semua bagian tampil.
 
 ## 5. Aksesibilitas
 - Teks ≥ 4.5:1; mark grafik ≥ 3:1 atau berlabel. Identitas tidak pernah hanya lewat warna (selalu ada label/legenda/tooltip).
@@ -177,7 +184,7 @@ Pohon kiri→kanan (`.ptree`, `.pnode`) **dipensiunkan**.
 | `--ink` (aksen) | Elemen interaktif | tombol utama, pilihan aktif, fokus |
 
 - Biru **tidak** dipakai untuk UI. Merah/oranye **tidak** dipakai untuk status target (di bawah target = tinta netral + teks).
-- Tanpa ornamen: tanpa bayangan, gradasi (kecuali contoh warna legenda), animasi, count-up, ikon (i); istilah = garis titik-titik + tooltip.
+- Tanpa ornamen: tanpa bayangan, gradasi (kecuali contoh warna legenda), ikon (i); istilah = garis titik-titik + tooltip. Gerak diizinkan sejak v36 (lihat §4: ringan, sekali, mati saat reduced motion).
 - Teks angka memakai tinta; teks merah memakai `--sev-merah-ink`.
 
 **Komponen**
@@ -391,4 +398,9 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
   - **Belum balik** — %, batang warna umur, AWB + Rp, jumlah ungu.
 - Setiap metrik bisa diklik → daftar AWB-nya. HP/≤ 900 px: kartu bertumpuk.
 - Tanpa token baru, tanpa animasi.
+
+## v36 — Bagian 4 visual + gerak ringan (14 Des 2026)
+- **4.1 "Seberapa tua POD yang belum balik?"**: satu batang 100% hitam → ungu (persen di dalam potongan yang cukup lebar) + 4 kartu warna (nama, arti, AWB + Rp, %), median dan umur tertua. Semua bisa diklik → daftar AWB.
+- **4.2 "Sebaran per 5 hari kerja"**: kolom umur seperti sebelumnya; kolom tempat median berada diberi latar lembut dan label "median".
+- **Gerak (amandemen §4)**: user memutuskan aturan "tanpa animasi" dicabut; animasi diperbanyak tapi tetap ringan. Pemati animasi global v20 dihapus; lapisan gerak v36 ditambahkan (lihat tabel §4). Hasil ukur: ganti filter ≈ 50 ms render, frame terburuk ≈ 17 ms (60 fps) di 1440 px.
 

@@ -455,7 +455,6 @@ body.present .totop { display: none; }
   #aging-viz { overflow-x: auto; }
 }
 /* ======================= v20: laporan visual, tanpa ornamen ======================= */
-*, *::before, *::after { animation: none !important; transition-duration: 0s; }
 body { background: var(--bg); font-size: 14px; }
 .wrap { max-width: 1240px; gap: 0; }
 h2 { font-size: 16px; font-weight: 700; letter-spacing: 0; }
@@ -947,6 +946,82 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .sc-mf { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; } .sc-mf .amt { flex-wrap: wrap; }
 @media (max-width: 900px) { .sc-g { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .sc-m { gap: 6px; } .sc-m .go.sc-mt { padding: 6px; } .sc-mv b { font-size: 16px; } .sc-g .sc { padding: 10px; } }
+
+/* v36: bagian 4 — ringkasan warna umur + sebaran */
+.ag-mix { display: grid; gap: 10px; margin-bottom: 18px; }
+.ag-mh { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; } .ag-mh .sub-h { margin: 0; } .ag-mh span { color: var(--muted); font-size: var(--t-meta); }
+.ag-mbar { display: flex; gap: 2px; height: 28px; border-radius: 4px; overflow: hidden; }
+.ag-mbar > span { display: flex; align-items: center; justify-content: center; min-width: 3px; cursor: pointer; }
+.ag-mbar em { font-style: normal; font-size: var(--t-meta); font-weight: 700; color: var(--on-sev); font-variant-numeric: tabular-nums; }
+.ag-mbar .bg-oranye em { color: var(--on-oranye); }
+.ag-ml { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ag-mt { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.ag-mt:hover { background: var(--hi); } .ag-mt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ag-mt .sw-i { width: 12px; height: 12px; border-radius: 3px; } .ag-mn small { color: var(--muted); font-size: var(--t-meta); }
+.ag-mv { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .ag-mv .pc { color: var(--muted); font-size: var(--t-meta); }
+.ag-mt.zero { color: var(--muted); }
+.ag-ch { margin-top: 4px; }
+.ag-md { display: inline-block; margin-top: 3px; padding: 0 6px; border: 1px solid var(--ink); border-radius: 999px; font-size: 11px; font-weight: 600; }
+.ag-col.is-med .ag-plot { background: var(--soft); border-radius: 4px 4px 0 0; }
+@media (max-width: 760px) { .ag-ml { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ======================= v36: gerak ringan ======================= */
+/* hanya transform & opacity (GPU, tanpa reflow), sekali saat bagian tampil atau filter berganti; mati di prefers-reduced-motion */
+@keyframes m-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes m-in { from { opacity: 0; } }
+@keyframes m-gx { from { transform: scaleX(0); } }
+@keyframes m-gy { from { transform: scaleY(0); } }
+@keyframes m-pop { 0% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes m-ring { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2.3); } }
+.motion .sec.slide:not(.in) { opacity: 0; }
+.motion .sec.slide.in { animation: m-up 560ms var(--ease) backwards; }
+.motion .in :is(.vc, .kpi, .tg, .cpc, .sc, .ag-mt, .ag-col, .rk-list li) { animation: m-up 480ms var(--ease) backwards; }
+.motion .in :is(.trk .fill, .tg-trk > .c-ret, .tg-trk > .agestack, .sc-bar > span, .sc-fl, .hb-fill, .ag-mbar > span) { transform-origin: left center; animation: m-gx 800ms var(--ease) backwards; animation-delay: 220ms; }
+.motion .in :is(.cp-fill, .st-fill, .ag-stack) { transform-origin: center bottom; animation: m-gy 800ms var(--ease) backwards; animation-delay: 220ms; }
+.motion .in .sk-rib { animation: m-in 900ms ease backwards; animation-delay: 300ms; }
+.motion .in .sk-n { transform-box: fill-box; transform-origin: center; animation: m-gy 600ms var(--ease) backwards; }
+.motion .in .mb { transform-box: fill-box; transform-origin: center; animation: m-pop 520ms var(--ease) backwards; }
+.motion .vc.is-miss .vc-m { position: relative; }
+.motion .in .vc.is-miss .vc-m::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid var(--ink); animation: m-ring 1.6s ease-out 900ms 3 both; pointer-events: none; }
+.motion :is(.vc, .ag-mt, .sc-mt, .cpr, .stb, .kpi, .rk-row) { transition: transform 180ms var(--ease), background-color 180ms ease; }
+.motion :is(.vc, .ag-mt, .sc-mt, .cpr, .stb, .kpi):hover { transform: translateY(-2px); }
+.motion :is(.vc, .ag-mt, .sc-mt, .cpr, .stb, .kpi):active { transform: translateY(0); }
+.motion .rk-row:hover { transform: translateX(3px); }
+.motion .mb { transform-box: fill-box; transform-origin: center; transition: transform 160ms var(--ease); } .motion .mb:hover { transform: scale(1.12); }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(1) { animation-delay: 55ms; }
+.motion .in .mb:nth-of-type(1) { animation-delay: 185ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(2) { animation-delay: 110ms; }
+.motion .in .mb:nth-of-type(2) { animation-delay: 220ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(3) { animation-delay: 165ms; }
+.motion .in .mb:nth-of-type(3) { animation-delay: 255ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(4) { animation-delay: 220ms; }
+.motion .in .mb:nth-of-type(4) { animation-delay: 290ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(5) { animation-delay: 275ms; }
+.motion .in .mb:nth-of-type(5) { animation-delay: 325ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(6) { animation-delay: 330ms; }
+.motion .in .mb:nth-of-type(6) { animation-delay: 360ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(7) { animation-delay: 385ms; }
+.motion .in .mb:nth-of-type(7) { animation-delay: 395ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(8) { animation-delay: 440ms; }
+.motion .in .mb:nth-of-type(8) { animation-delay: 430ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(9) { animation-delay: 495ms; }
+.motion .in .mb:nth-of-type(9) { animation-delay: 465ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(10) { animation-delay: 550ms; }
+.motion .in .mb:nth-of-type(10) { animation-delay: 500ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(11) { animation-delay: 605ms; }
+.motion .in .mb:nth-of-type(11) { animation-delay: 535ms; }
+.motion .in :is(.vc-grid, .kpis, .cpf, .sc-g, .ag-ml, .ag-chart, .rk-list, .tgts) > :nth-child(12) { animation-delay: 660ms; }
+.motion .in .mb:nth-of-type(12) { animation-delay: 570ms; }
+.motion .in :is(.cpf, .ag-chart) > :nth-child(1) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 250ms; }
+.motion .in :is(.cpf, .ag-chart) > :nth-child(2) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 320ms; }
+.motion .in :is(.cpf, .ag-chart) > :nth-child(3) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 390ms; }
+.motion .in :is(.cpf, .ag-chart) > :nth-child(4) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 460ms; }
+.motion .in :is(.cpf, .ag-chart) > :nth-child(5) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 530ms; }
+.motion .in :is(.cpf, .ag-chart) > :nth-child(6) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 600ms; }
+.motion .in :is(.cpf, .ag-chart) > :nth-child(7) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 670ms; }
+.motion .in :is(.cpf, .ag-chart) > :nth-child(8) :is(.cp-fill, .st-fill, .ag-stack) { animation-delay: 740ms; }
+@media print { .motion .sec.slide:not(.in) { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .motion *, .motion *::before, .motion *::after { animation: none !important; transition: none !important; } }
 </style>
 
 <div class="wrap">
@@ -1277,7 +1352,8 @@ const T = {
   'kx.ot': ['{n} of {s} returned · target ≥ {t}%', '{n} dari {s} yang sudah balik · target ≥ {t}%'],
   'lg.age': ['Age of POD not returned', 'Umur POD belum balik'], 'lg.sla': ['days for SLA 6 WD; SLA 7 WD +1', 'hari untuk SLA 6 HK; SLA 7 HK +1'],
   
-  'ag.sub.c': ['per 5 working days', 'per 5 hari kerja'],
+  'ag.sub.c': ['per 5 working days', 'per 5 hari kerja'], 'ag.mix': ['How old is the POD still out?', 'Seberapa tua POD yang belum balik?'],
+  'ag.med': ['median {m} {u} · oldest {o} {u}', 'median {m} {u} · tertua {o} {u}'], 'ag.per': ['Spread per 5 working days', 'Sebaran per 5 hari kerja'], 'ag.mdk': ['median', 'median'],
   'xp.tip': ['Export this group to Excel (follows the active filters).', 'Export kelompok ini ke Excel (mengikuti filter aktif).'],
   'xp': ['Excel', 'Excel'],
   'flow.of': ['of {x}', 'dari {x}'],
@@ -1607,6 +1683,7 @@ function render() {
   renderFilters(); renderMap(); renderNow(); renderTree(); renderAging(); renderRank();
   renderLegend();
   if (!$('#modal').hidden) renderModal();
+  if (typeof motionAfterRender === 'function') motionAfterRender();
 }
 
 function renderFilters() {
@@ -1828,6 +1905,33 @@ function deltaHtml(cur, prev, kind, goodUp) {
 const f1 = v => (v == null ? '–' : v.toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 /* ================= efek ================= */
 const REDUCED = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+// v36 gerak ringan: hanya transform/opacity; mati bila perangkat minta "kurangi gerakan"
+const MOTION = () => !REDUCED.matches && 'IntersectionObserver' in window && typeof requestAnimationFrame === 'function';
+const NUM_SEL = '.kpi .k-v > b, .vc-v b, .tg-v b, .cp-p, .sc-mv b, .ag-mt .amt b, .ag-v .amt b';
+function countUp(root) {
+  if (!MOTION() || !root) return;
+  const dec = LANG === 'en' ? '.' : ',';
+  const items = [...root.querySelectorAll(NUM_SEL)].map(e => {
+    const s = e.textContent, m = s.match(/^(\D*?)(\d[\d.,]*)(\D*)$/); if (!m) return null;
+    const [ip, fr] = m[2].split(dec), val = parseFloat(ip.replace(/[.,]/g, '') + (fr ? '.' + fr : ''));
+    return isFinite(val) && val > 0 ? { e, pre: m[1], suf: m[3], val, d: fr ? fr.length : 0, s } : null;
+  }).filter(Boolean);
+  if (!items.length) return;
+  const t0 = performance.now(), D = 750;
+  const step = now => { const k = Math.min(1, (now - t0) / D), q = 1 - Math.pow(1 - k, 3);
+    items.forEach(o => { if (!o.e.isConnected) return; o.e.textContent = k >= 1 ? o.s : o.pre + (o.val * q).toLocaleString(LOC(), { minimumFractionDigits: o.d, maximumFractionDigits: o.d }) + o.suf; });
+    if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+let revIO = null;
+function motionInit() {
+  if (!MOTION()) return;
+  document.documentElement.classList.add('motion');
+  revIO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; en.target.classList.add('in'); countUp(en.target); revIO.unobserve(en.target); }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.sec.slide').forEach(el => revIO.observe(el));
+}
+const motionAfterRender = () => { if (revIO) document.querySelectorAll('.sec.slide.in').forEach(countUp); };
+
 // sorotan tertaut: status yang sama di Alur Status & Aging
 let linked = null;
 document.addEventListener('mouseover', e => {
@@ -1993,10 +2097,18 @@ function agingChart() {
   const B = F.filter(NODE.belum.t);
   const cols = BUCKETS.map(b => ({ b, nb: B.filter(r => r.bk === b.i) }));
   const max = Math.max(1, ...cols.map(x => x.nb.length));
-  $('#aging-viz').innerHTML = `<div class="ag-chart">${cols.map(({ b, nb }) => `<div class="ag-col">
+  // ringkasan warna umur: satu batang 100% (hitam → ungu) + 4 kartu warna, lalu median & tertua
+  const ages = B.map(r => r.age).filter(x => x != null).sort((a, b) => a - b), med = ages.length ? ages[Math.floor((ages.length - 1) / 2)] : null, oldest = ages.length ? ages[ages.length - 1] : null;
+  const medB = med == null ? -1 : BUCKETS.findIndex(b => med >= b.min && med <= b.max);
+  const sv = SEV.map(x => ({ x, rows: B.filter(r => r.sev === x.k) }));
+  const svTip = o => esc(`${nl('belum')} · ${L(o.x.label)} (${L(o.x.short)}): ${fmt(o.rows.length)} AWB · ${rp(sumV(o.rows), true)}`);
+  const mix = `<div class="ag-mix"><div class="ag-mh"><h3 class="sub-h"><span class="no">4.1</span>${esc(t('ag.mix'))}</h3><span>${med == null ? '' : esc(t('ag.med', { m: fmt(med), u: U(), o: fmt(oldest) }))}</span></div>
+    <div class="ag-mbar" role="img" aria-label="${esc(t('ag.mix'))}">${sv.filter(o => o.rows.length).map((o, i) => `<span class="bg-${o.x.k}" style="flex:${o.rows.length} 0 0;--i:${i}" data-open="${spec({ node: 'belum', sev: o.x.k })}" data-tip="${svTip(o)}">${pct(o.rows.length, B.length) >= 8 ? `<em>${fp(pct(o.rows.length, B.length))}</em>` : ''}</span>`).join('')}</div>
+    <div class="ag-ml">${sv.map(o => `<button type="button" class="ag-mt${o.rows.length ? '' : ' zero'}" data-sev="${o.x.k}" data-open="${spec({ node: 'belum', sev: o.x.k })}" data-tip="${svTip(o)}"><i class="sw-i bg-${o.x.k}"></i><span class="ag-mn"><b>${esc(L(o.x.label))}</b> <small>${esc(L(o.x.short))}</small></span><span class="ag-mv">${amt(o.rows.length, sumV(o.rows))}<span class="pc">${fp(pct(o.rows.length, B.length))}</span></span></button>`).join('')}</div></div>`;
+  $('#aging-viz').innerHTML = `${mix}<h3 class="sub-h ag-ch"><span class="no">4.2</span>${esc(t('ag.per'))}</h3><div class="ag-chart">${cols.map(({ b, nb }) => `<div class="ag-col${b.i === medB ? ' is-med' : ''}">
       <div class="ag-plot"><div class="ag-bar"><button type="button" class="ag-v" data-open="${spec({ node: 'belum', bk: b.i })}" data-tip="${esc(`${nl('belum')} · ${b.label} ${U()}: ${fmt(nb.length)} AWB · ${rp(sumV(nb), true)}`)}">${amt(nb.length, sumV(nb))}</button>
         <div class="ag-stack" style="height:${(nb.length / max) * 100}%">${AGE(nb).map(o => `<span class="bg-${o.x.k}" style="flex:${o.rows.length} 0 0" data-open="${spec({ node: 'belum', bk: b.i, sev: o.x.k })}" data-tip="${esc(`${nl('belum')} · ${b.label} ${U()} · ${L(o.x.label)}: ${fmt(o.rows.length)} AWB · ${rp(sumV(o.rows), true)}`)}"></span>`).join('')}</div></div></div>
-      <div class="ag-x">${b.label} ${U()}<small>${fp(pct(nb.length, B.length))}</small></div></div>`).join('')}</div>`;
+      <div class="ag-x">${b.label} ${U()}<small>${fp(pct(nb.length, B.length))}</small>${b.i === medB ? `<span class="ag-md">${esc(t('ag.mdk'))}</span>` : ''}</div></div>`).join('')}</div>`;
 }
 function renderAging() { agingChart(); }
 
@@ -2518,7 +2630,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ================= init ================= */
-loadView(); buildCalendar(S.ww); computeAges(); applyStatic(); render();
+loadView(); buildCalendar(S.ww); computeAges(); applyStatic(); render(); motionInit();
 if (window.matchMedia && !matchMedia('(min-width: 861px)').matches) $('#fdet').open = false; // HP: filter dilipat
 addEventListener('scroll', () => { $('#totop').hidden = scrollY < 600; if (scrollY < 120) document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === 's-now')); }, { passive: true });
 document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === 's-now'));

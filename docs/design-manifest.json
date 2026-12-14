@@ -58,15 +58,17 @@
         "cohort_stacked_bar": true,
         "checkpoint_funnel": true,
         "stuck_status_columns": true,
-        "route_cards": true
+        "route_cards": true,
+        "aging_mix": true,
+        "motion_light": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v35: 3.4 jadi dua kartu rute (Intracity | Domestik) dengan 3 metrik visual",
+        "reason": "v36: bagian 4 (4.1 warna umur, 4.2 median) + lapisan gerak ringan sesuai amandemen §4",
         "conformance": "pass",
-        "e2e": "136/136 (suite v35)",
+        "e2e": "139/139 (suite v36)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -82,7 +84,8 @@
           "type": "design-system-amendment",
           "target": "docs/design.md (aturan tanpa animasi)",
           "summary": "User meminta komponen animasi (AnimatedWebs); bertentangan dengan aturan tanpa ornamen/animasi dan \"jangan terlihat buatan AI\". Tidak diterapkan; perlu keputusan user sebelum amandemen.",
-          "status": "proposed"
+          "status": "accepted",
+          "resolution": "2026-12-14: user memutuskan animasi diperbanyak tapi ringan; design.md §4 diamandemen (v36)."
         }
       ]
     },

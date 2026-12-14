@@ -173,6 +173,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v35 **136/136**. Cek baru: 2 rute × 3 metrik, AWB + Rp tiap metrik = daftar AWB, sudah + belum = total rute, tepat waktu bertanda target 80%.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
 
+**v36 — Bagian 4 visual + gerak ringan (14 Des 2026).** Masukan user: "lanjut bikin bagian 4 lebih visual… animasi effect banyakin yang menarik tapi prioritasnya tetap ringan". Bagian 4 diberi ringkasan warna umur (4.1) dan penanda median di sebaran (4.2). Eskalasi animasi diselesaikan: design.md §4 diamandemen (transform/opacity saja, sekali saat tampil, mati di reduced motion). *Verifikasi:*
+- E2E v36 **139/139**. Cek baru: 4.1 (4 kartu ber-Rp, total = belum balik), gerak (bagian muncul saat di-scroll, batang tumbuh, angka berakhir di nilai yang sama), keyframes hanya transform/opacity, ganti filter < 250 ms dan frame terburuk < 50 ms. Mode reduced motion: tanpa animasi.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.
