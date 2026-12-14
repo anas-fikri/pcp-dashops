@@ -325,6 +325,7 @@ h2 { font-size: 17px; letter-spacing: -.015em; }
 .kpi:hover { transform: none; box-shadow: none; background-color: var(--hi); border: 0; }
 .kpi .val b { font-size: 36px; letter-spacing: -.04em; }
 .delta { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.delta .d-vs { font-weight: 400; color: var(--muted); }
 .delta.up-bad, .delta.down-bad { color: var(--sev-merah-ink); } .delta.up-good, .delta.down-good { color: var(--success); } .delta.flat { color: var(--muted); }
 /* sejak kunjungan terakhir */
 .since { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 8px; }
@@ -1460,6 +1461,8 @@ const T = {
   'ks.kirim': ['Week of {d}: {n} delivered · {v}', 'Minggu {d}: {n} terkirim · {v}'], 'ks.not': ['Week of {d}: {n} not returned yet · {v}', 'Minggu {d}: {n} belum balik · {v}'],
   'ks.ret': ['Returned in {m}: {n} ({p}) · {v}', 'Balik di {m}: {n} ({p}) · {v}'], 
   'kx.ret': ['{n} of {b} POD to return', '{n} dari {b} POD balik'],
+  'd.pts': ['pts', 'poin'], 'd.vs': ['vs prev. period', 'vs periode lalu'], 'd.flat': ['steady', 'stabil'],
+  'd.ot.tip': ['vs the previous period ({a}–{b}) seen at the same age, i.e. as of {c}: {p} ({n} of {s} returned). Recent POD that are not back yet are still missing their late returns, so comparing with the finished previous period ({x} today) would always look like an improvement.', 'Dibanding periode sebelumnya ({a}–{b}) pada umur yang sama, yaitu posisi per {c}: {p} ({n} dari {s} sudah balik). POD terbaru yang belum balik belum menyumbang keterlambatannya, jadi membandingkan dengan periode lama yang sudah tuntas ({x} hari ini) akan selalu tampak membaik.'],
   'kx.ot': ['{n} of {s} returned · target ≥ {t}%', '{n} dari {s} yang sudah balik · target ≥ {t}%'],
   'lg.age': ['Age of POD not returned', 'Umur POD belum balik'], 'lg.sla': ['days for SLA 6 WD; SLA 7 WD +1', 'hari untuk SLA 6 HK; SLA 7 HK +1'],
   
@@ -2005,7 +2008,7 @@ function renderNow() {
     tile({ k: 'ret', code: 'sudah', n: c.sudah, sp: { node: 'sudah' }, lbl: nl('sudah'), tip: L(NODE.sudah.def), big: `<b>${fp(pct(c.sudah, c.balik))}</b>`, v: c.vSudah,
       bar: track(pct(c.sudah, c.balik), 'var(--data-ret)'), ctx: esc(t('kx.ret', { n: fmt(c.sudah), b: fmt(c.balik) })), spark: sparkRet }),
     tile({ k: 'ot', n: c.ontime, sp: { node: 'sudah', ot: true }, lbl: t('kl.ot'), tip: t('k5.tip'), big: `<b class="${okOt ? 't-ok' : ''}">${fp(ot)}</b>`, v: c.vOntime,
-      bar: track(ot, 'var(--data-ret)', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${deltaHtml(ot, pct(cp.ontime, cp.sudah), 'p', true)}`, spark: sparkOt }),
+      bar: track(ot, 'var(--data-ret)', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${(() => { const q = prevOtAsOf(); return deltaHtml(ot, q.p, 'p', true, q.p == null ? '' : t('d.ot.tip', { a: fd(q.a), b: fd(q.b), c: fd(q.cut), p: fp(q.p), n: fmt(q.n), s: fmt(q.s), x: fp(pct(cp.ontime, cp.sudah)) })); })()}`, spark: sparkOt }),
     tile({ k: 'not', code: 'belum', n: c.belum, sp: { node: 'belum' }, lbl: nl('belum'), tip: L(NODE.belum.def), big: `<b>${fmt(c.belum)}</b>`, v: c.vBelum,
       bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>`, spark: sparkNot }),
   ].join('');
@@ -2036,12 +2039,17 @@ function renderLegend() {
 }
 
 function prevRows() { const [a, b] = range(), len = b - a + 1; return ROWS.filter(r => r.pos >= a - len && r.pos <= a - 1 && inDims(r)); }
-function deltaHtml(cur, prev, kind, goodUp) {
+// v43: tepat waktu periode sebelumnya dilihat PADA UMUR YANG SAMA (posisi per TODAY − panjang periode).
+// Periode berjalan masih punya POD belum balik (yang lambat belum tercatat) → dibanding periode lama yang sudah matang, tingkatnya selalu tampak naik.
+function prevOtAsOf() { const [a, b] = range(), len = b - a + 1, cut = TODAY - len;
+  const ret = prevRows().filter(r => r.dlv != null && r.req && r.grp === 'S' && r.ret != null && r.ret <= cut), on = ret.filter(r => !r.over).length;
+  return { p: ret.length >= MIN_OT ? pct(on, ret.length) : null, n: on, s: ret.length, a: a - len, b: a - 1, cut }; }
+function deltaHtml(cur, prev, kind, goodUp, tip) {
   if (cur == null || prev == null) return '';
-  const d = cur - prev, flat = Math.abs(d) < (kind === 'p' ? 0.05 : 0.5);
+  const d = cur - prev, flat = Math.abs(d) < (kind === 'p' ? 0.5 : 0.5);   // < 0,5 poin = stabil (selisih kecil bukan tren)
   const cls = flat ? 'flat' : (d > 0) === goodUp ? (d > 0 ? 'up-good' : 'down-good') : (d > 0 ? 'up-bad' : 'down-bad');
-  const txt = flat ? '±0' : `${d > 0 ? '▲' : '▼'} ${kind === 'p' ? f1(Math.abs(d)) + ' pts' : kind === 'rp' ? rp(Math.abs(d)) : fmt(Math.abs(d))}`;
-  return `<span class="delta ${cls}">${txt}</span>`;
+  const txt = flat ? t('d.flat') : `${d > 0 ? '▲' : '▼'} ${kind === 'p' ? f1(Math.abs(d)) + ' ' + t('d.pts') : kind === 'rp' ? rp(Math.abs(d)) : fmt(Math.abs(d))}`;
+  return `<span class="delta ${cls}"${tip ? ` data-tip="${esc(tip)}"` : ''}>${txt}${tip ? ` <span class="d-vs">${esc(t('d.vs'))}</span>` : ''}</span>`;
 }
 const f1 = v => (v == null ? '–' : v.toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 /* ================= efek ================= */

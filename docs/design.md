@@ -434,6 +434,12 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v43 — selisih KPI Tepat waktu dibanding periode lalu pada umur yang sama (14 Des 2026)
+- **Masalah**: "▲ 4,5 pts" membandingkan periode berjalan (masih ada 340 POD belum balik dalam SLA + 247 sudah lewat SLA; keterlambatannya belum tercatat) dengan periode lalu yang sudah tuntas (51,9%). Akibatnya angka selalu tampak membaik, padahal tidak.
+- **Sekarang**: periode lalu dilihat **per tanggal yang sama mundur satu panjang periode** (hari ini − 90 hari): hanya POD yang sudah balik pada tanggal itu yang dihitung. Data contoh 90 hari: 56,4% vs 56,5% → **stabil**, bukan ▲ 4,5. Periode 30/60/120 hari: ▼ 1,4 / ▲ 1,0 / ▼ 4,2 poin.
+- Selisih < 0,5 poin = "stabil". Satuan ikut bahasa (poin/pts). Ditambah keterangan "vs periode lalu" dan tooltip yang menyebut periode pembanding, tanggal posisi, angka pembanding, serta alasannya.
+- Untuk backend: rumus = tepat waktu ÷ sudah balik, dengan baris POS di periode sebelumnya **dan** tanggal kembali ≤ (hari ini − panjang periode). Butuh kolom tanggal kembali (sudah ada: tanggal arsip/kembali).
+
 ## v42 — tinjauan modal "Tepat waktu" (14 Des 2026)
 - **Warna tren mingguan**: batang = `--data-ret` (warna "sudah balik / tepat waktu", sama dengan sparkline KPI & batang target). Dulu hijau = tercapai & berongga = di bawah target, padahal tepat di bawahnya berongga = kategori "Terlambat" (satu tampilan, dua arti). Status kini dari tanda ✓ (`--success`) / ! di atas tiap batang + garis target; legenda di bawah grafik. Segmen "Tepat waktu" di batang sebaran modal juga `--data-ret` (hijau hanya = target tercapai).
 - **Minggu sementara**: minggu yang masih punya POD belum balik dan belum lewat SLA ditandai **arsir** + label "sementara" dan tanpa ✓/!. Alasannya, minggu terbaru hanya berisi POD yang cepat balik (contoh data: 07 Des 15/15 = 100% padahal 244 POD belum balik), jadi angkanya terlihat bagus padahal belum final. Hal yang sama dipudarkan di sparkline KPI Tepat waktu.

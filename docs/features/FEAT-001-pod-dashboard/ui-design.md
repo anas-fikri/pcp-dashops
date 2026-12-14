@@ -197,6 +197,8 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v43 — selisih KPI Tepat waktu (14 Des 2026).** Permintaan user: "lanjut cek angka ▲ 4,5 poin di KPI tepat waktu". Temuan: bias pembanding (periode berjalan belum matang vs periode lalu yang tuntas). Lihat `design.md` v43. *Verifikasi:* E2E v43 **164/164**; cek baru (pembanding pada umur yang sama, angka cocok dengan tooltip, keterangan "vs periode lalu") **gagal di v42**, lulus di v43. axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
+
 **v42 — tinjauan modal Tepat waktu (14 Des 2026).** Permintaan user: "lanjut review modal tren tepat waktu juga". Lihat `design.md` v42. *Verifikasi:*
 - E2E v42 **163/163**. Cek baru: batang tren = warna sudah balik (tanpa hijau/berongga); minggu dengan POD belum balik dalam SLA = sementara (tanpa ✓/!); angka utama = porsi tepat waktu di batang sebaran; chip rincian 0 AWB tidak tampil; penyumbang = tingkat terendah, urut naik; tabel tanpa geser samping. Kelima cek baru + cek tabel **gagal di v41** dan lulus di v42.
 - axe 0 pelanggaran (6 kondisi). ESLint 0. `php artisan test` 11/11, pint lulus.
