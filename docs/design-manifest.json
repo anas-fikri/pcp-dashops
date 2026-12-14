@@ -62,15 +62,18 @@
         "aging_mix": true,
         "motion_light": true,
         "rank_concentration": true,
-        "rank_sort": true
+        "rank_sort": true,
+        "map_choropleth": true,
+        "map_legend": true,
+        "present_map_full": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v37: bagian 5 — konsentrasi 10 teratas, lencana peringkat, porsi ungu, urut AWB/Rp/Ungu",
+        "reason": "v38: peta — arsiran provinsi, angka pulau, legenda di peta; presentasi slide 1 peta penuh",
         "conformance": "pass",
-        "e2e": "141/141 (suite v37)",
+        "e2e": "147/147 (suite v38)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [

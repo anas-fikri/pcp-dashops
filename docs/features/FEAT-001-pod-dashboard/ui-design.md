@@ -181,6 +181,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v37 **141/141**. Cek baru: kepala konsentrasi = jumlah baris = batang umur, lencana 1–3, batang ungu per baris; urut Rp & Ungu menurun dan tombol aktif bertanda `aria-pressed`.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
 
+**v38 — Peta visual + presentasi peta penuh (14 Des 2026).** Masukan user: "bikin bagian 1 peta lebih visual … presentasi halaman satu (peta) usahakan bisa full". Arsiran provinsi 5 tingkat (bisa diklik), angka di tombol pulau, legenda di dalam peta, slide 1 peta penuh layar dengan kartu 1.1 ringkas. Lihat `design.md` v38. *Verifikasi:*
+- E2E v38 **147/147**. Cek baru: jumlah arsiran = titik di peta & tingkat monoton; klik 3 provinsi terbesar = modal; Semua = belum balik, jumlah pulau = titik; legenda 2 baris di dalam peta; presentasi 1366×768, 1920×1080, 1280×720: lebar peta ≥ layar − 60, tinggi ≥ layar − 260, kartu 1.1/legenda tidak menutup titik atau label, tidak menabrak navigasi.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0. Catatan: 34 wilayah provinsi hanya bisa diklik dengan mouse (sama seperti segmen batang); dari keyboard lewat titik cabang.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

@@ -1035,6 +1035,31 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .rk-u { display: grid; gap: 3px; justify-items: end; } .rk-ub { display: block; width: 56px; height: 5px; background: var(--soft); border-radius: 3px; overflow: hidden; } .rk-ub > span { display: block; height: 100%; background: var(--sev-ungu); }
 .motion .in .rk-ub > span, .motion .in .rk-cf { transform-origin: left center; animation: m-gx 800ms var(--ease) backwards; animation-delay: 260ms; }
 @media (max-width: 640px) { .rk-u { justify-items: start; grid-template-columns: auto 1fr; align-items: center; gap: 8px; } }
+
+/* v38: peta — arsiran provinsi, legenda di peta, jumlah per pulau, presentasi penuh */
+.pv.ch1 { fill: color-mix(in srgb, var(--ink) 8%, var(--soft)); } .pv.ch2 { fill: color-mix(in srgb, var(--ink) 16%, var(--soft)); } .pv.ch3 { fill: color-mix(in srgb, var(--ink) 25%, var(--soft)); }
+.pv.ch4 { fill: color-mix(in srgb, var(--ink) 35%, var(--soft)); } .pv.ch5 { fill: color-mix(in srgb, var(--ink) 46%, var(--soft)); }
+.pv[data-open]:hover { fill: color-mix(in srgb, var(--accent) 30%, var(--soft)); }
+.mz-n { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; } .map-z button[aria-pressed="true"] .mz-n { color: inherit; opacity: .8; }
+.map-lg { position: absolute; bottom: 0; right: 6%; display: grid; gap: 3px; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--bg) 80%, transparent); font-size: 11px; color: var(--muted); pointer-events: none; }
+.ml-r { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; } .ml-k { color: var(--ink); font-weight: 600; } .ml-ag { display: inline-flex; gap: 1px; } .ml-ag .sq { display: inline-block; width: 7px; height: 9px; }
+@media (max-width: 860px) { .map-lg { position: static; margin-top: 6px; background: none; padding: 0; } }
+.ml-s { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.ml-s i { display: inline-block; border-radius: 50%; background: var(--sev-hitam); opacity: .75; } .ml-s i.sq { width: 9px; height: 9px; border-radius: 2px; opacity: 1; }
+.ml-ramp { display: inline-flex; gap: 1px; } .pv-sw { display: inline-block; width: 14px; height: 9px; background: var(--soft); border: 1px solid var(--line); box-sizing: border-box; }
+.pv-sw.ch1 { background: color-mix(in srgb, var(--ink) 8%, var(--soft)); } .pv-sw.ch2 { background: color-mix(in srgb, var(--ink) 16%, var(--soft)); } .pv-sw.ch3 { background: color-mix(in srgb, var(--ink) 25%, var(--soft)); }
+.pv-sw.ch4 { background: color-mix(in srgb, var(--ink) 35%, var(--soft)); } .pv-sw.ch5 { background: color-mix(in srgb, var(--ink) 46%, var(--soft)); }
+body.present #s-map.slide.active { min-height: 0; }
+body.present #s-map .map-wrap { display: block; position: relative; }
+body.present #s-map .map-box { height: calc(100vh - 225px); min-height: 380px; }
+body.present #s-map .map-box svg { width: 100%; height: 100%; display: block; }
+body.present #s-map .map-side { position: absolute; left: 0; bottom: 0; z-index: 2; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--card) 92%, transparent); }
+body.present #s-map .map-side .map-note, body.present #s-map .map-side .map-tf { display: none; }
+body.present #s-map .map-side { width: 270px; padding: 8px 10px; } body.present #s-map .map-side .rk-row { padding-block: 2px; }
+@media (max-height: 800px) { body.present #s-map .map-side { width: 230px; } body.present #s-map .map-side #map-list li:nth-child(n+5) { display: none; } body.present #s-map .map-side .rk-row { padding-block: 0; } }
+@media (max-height: 740px) { body.present #s-map .map-side #map-list li:nth-child(n+4) { display: none; } }
+body.present #s-map .map-lg { bottom: auto; right: auto; top: 2px; left: 12%; }
+body.present .wrap:has(#s-map.active) { max-width: none; }
 </style>
 
 <div class="wrap">
@@ -1077,7 +1102,7 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 
   <section class="sec slide" id="s-map" aria-labelledby="map-title">
     <div class="sec-h"><h2 id="map-title"><span class="no">1</span><span class="term" data-t="map.title" data-tt="map.tip"></span></h2><span class="sec-m" data-t="map.sub"></span><button type="button" class="xbtn" data-xport="map" data-tt="xp.tip"><span data-t="xp"></span></button></div>
-    <div class="map-wrap"><div class="map-boxw"><div class="seg map-z" role="group" id="map-z" data-tt="isl.tip"></div><div class="map-box" id="map"></div></div>
+    <div class="map-wrap"><div class="map-boxw"><div class="seg map-z" role="group" id="map-z" data-tt="isl.tip"></div><div class="map-box" id="map"></div><div class="map-lg" id="map-lg" aria-hidden="true"></div></div>
       <div class="map-side"><div class="map-tf"><span class="seg" role="group" id="map-tier" aria-label="Tier" data-tt="f.level.tip"></span></div><h3 class="sub-h"><span class="no">1.1</span><span id="map-top"></span></h3><ol class="rk-list" id="map-list"></ol><p class="map-note" id="map-note"></p></div></div>
   </section>
 
@@ -1275,7 +1300,7 @@ const T = {
   'top': ['Back to top', 'Kembali ke atas'],
   'map.title': ['Where POD not returned are · per main branch', 'Sebaran POD belum balik · per cabang utama'],
   'map.tip': ['Each circle = POD not returned. Without a Tier: one main branch, its sub-branches included. With a Tier selected: one branch code (CityCode), as in the coverage master. Size = AWB, colours = age. Zoom with the island buttons. Click a circle for its AWB list.', 'Setiap lingkaran = POD belum balik. Tanpa Tier: satu cabang utama, termasuk sub-cabangnya. Saat Tier dipilih: satu kode cabang (CityCode), seperti master coverage. Ukuran = AWB, warna = umur. Perbesar per pulau dengan tombol pulau. Klik lingkaran untuk daftar AWB-nya.'],
-  'map.sub': ['dot = main branch (or branch code when a Tier is selected) · size = AWB · colour = age', 'titik = cabang utama (kode cabang saat Tier dipilih) · ukuran = AWB · warna = umur'],
+  'map.sub': ['dot = main branch (or branch code when a Tier is selected) · size = AWB · colour = age · province shade = AWB per province', 'titik = cabang utama (kode cabang saat Tier dipilih) · ukuran = AWB · warna = umur · arsiran provinsi = AWB per provinsi'],
   'map.sug': ['Provisional grouping: {n} main branches', 'Pengelompokan sementara: {n} cabang utama'],
   'n.kids': ['{n} branches', '{n} cabang'],
   'tp.kids': ['{n} branches · top with POD outstanding', '{n} cabang · teratas dengan POD belum balik'],
@@ -1294,7 +1319,7 @@ const T = {
   'tp.areas': ['areas T1/T2/Remote {a}', 'area T1/T2/Remote {a}'],
   'map.code': ['{x} selected: per branch code, as in the coverage master ({n} branches have this tier)', '{x} dipilih: per kode cabang seperti master coverage ({n} cabang punya tier ini)'],
   'xl.byCode': ['Per branch (code)', 'Per cabang (kode)'],
-  'isl.all': ['All', 'Semua'],
+  'isl.all': ['All', 'Semua'], 'mlg.size': ['Dot = AWB · colour = age', 'Titik = AWB · warna = umur'], 'mlg.age': ['Colour = age', 'Warna = umur'], 'mlg.prov': ['Shade = AWB per province', 'Arsiran = AWB per provinsi'],
   'isl.sum': ['Sumatra', 'Sumatera'],
   'isl.jaw': ['Java–Bali', 'Jawa–Bali'],
   'isl.kal': ['Kalimantan', 'Kalimantan'],
@@ -1800,10 +1825,15 @@ function renderMap() {
     vb = [cx - w / 2, cy - h / 2, w, h];
   }
   const z = GEO.w / vb[2];
-  const box = $('#map'), wpx = box.clientWidth || 900, sc = Math.max(.35, wpx / GEO.w) * z;
+  const box = $('#map'), wpx = Math.min(box.clientWidth || 900, document.body.classList.contains('present') && box.clientHeight > 50 ? box.clientHeight * vb[2] / vb[3] : Infinity), sc = Math.max(.35, wpx / GEO.w) * z;
   const fs = Math.min(34, 11.5 / sc), lh = fs * 1.15, bs = Math.min(1.9, 1 / Math.max(sc / z, .5)) / z;   // HP: huruf & lingkaran diperbesar
   const tipOf = o => `${brLabel(o.m)} · ${BR[o.m].reg} · ${code ? t('m.under', { x: BR[o.m].m }) : t('n.kids', { n: KIDS[o.m].length })}: ${fmt(o.rows.length)} AWB · ${rp(sumV(o.rows), true)} — ${AGE(o.rows).map(x => `${L(x.x.label)} ${fmt(x.rows.length)}`).join(', ')}`;
-  const land = GEO.prov.map(pv => `<path class="pv" d="${pv.d}"/>`).join('');
+  // arsiran provinsi = AWB belum balik di provinsi tujuan (5 tingkat, netral); klik = daftar AWB provinsi itu
+  const bel = F.filter(NODE.belum.t), byP = new Map(); bel.forEach(r => { if (!byP.has(r.prov)) byP.set(r.prov, []); byP.get(r.prov).push(r); });
+  const pMax = Math.max(1, ...[...byP.values()].map(x => x.length));
+  const land = GEO.prov.map(pv => { const rr = byP.get(pv.n) || [], s = rr.length ? Math.max(1, Math.ceil(rr.length / pMax * 5)) : 0;
+    return `<path class="pv${s ? ' ch' + s : ''}" d="${pv.d}"${rr.length ? ` data-prov="${esc(pv.n)}" data-n="${rr.length}" data-open="${spec({ node: 'belum', prov: pv.n })}" data-tip="${esc(`${pv.n}: ${fmt(rr.length)} AWB · ${rp(sumV(rr), true)} — ${AGE(rr).map(x => `${L(x.x.label)} ${fmt(x.rows.length)}`).join(', ')}`)}"` : ''}/>`; }).join('');
+  MAP.pMax = pMax;
   const placed = [], dots = [], labels = [];
   const hit = bx => placed.some(q => bx.x < q.x + q.w && bx.x + bx.w > q.x && bx.y < q.y + q.h && bx.y + bx.h > q.y);
   drawn.forEach(o => { const [x, y] = P(o.ll), rad = (3 + 13 * Math.sqrt(o.rows.length / max)) * bs; o.x = x; o.y = y; o.r = rad; placed.push({ x: x - rad, y: y - rad, w: rad * 2, h: rad * 2 }); });
@@ -1832,7 +1862,12 @@ function renderMap() {
   $('#map-note').innerHTML = (offRows.length ? go(code ? { node: 'belum', nomapc: 1 } : { node: 'belum', nomap: 1 }, esc(t('map.none', { n: fmt(offRows.length), v: rp(sumV(offRows)) }))) : '')
     + `<span class="map-sug" data-tip="${esc(t('ru.br.d'))}">${esc(code ? t('map.code', { x: t('lv.' + S.lv), n: fmt(BRANCHES.filter(b => b.areas[LEVELS.indexOf(S.lv)] > 0).length) }) : t('map.sug', { n: MAINS.length }))}</span>`;
   $('#map-top').textContent = `${t(code ? 'map.topc' : 'map.top')}${MAPZ ? ' · ' + t('isl.' + MAPZ) : ''}`;
-  $('#map-z').innerHTML = ISL.map(([k]) => `<button type="button" data-zoom="${k}" aria-pressed="${MAPZ === k}">${esc(t(k ? 'isl.' + k : 'isl.all'))}</button>`).join('');
+  const islN = k => (k ? F.filter(NODE.belum.t).filter(r => ISL_PROV[k].includes(r.prov)) : F.filter(NODE.belum.t)).length;
+  $('#map-z').innerHTML = ISL.map(([k]) => `<button type="button" data-zoom="${k}" aria-pressed="${MAPZ === k}">${esc(t(k ? 'isl.' + k : 'isl.all'))} <small class="mz-n">${fmt(islN(k))}</small></button>`).join('');
+  // legenda dibaca langsung di peta: ukuran titik (AWB), warna (umur), arsiran provinsi (AWB per provinsi)
+  const ppu = wpx / vb[2], rPx = f => Math.max(2.5, (3 + 13 * Math.sqrt(f)) * bs * ppu), sizes = [1, .25, .04].map(f => ({ f, n: Math.max(1, Math.round(max * f)) })).filter((x, i, a) => !i || x.n < a[i - 1].n);
+  $('#map-lg').innerHTML = `<div class="ml-r"><span class="ml-k">${esc(t('mlg.size'))}</span><span class="ml-ag">${SEV.map(x => `<i class="sq bg-${x.k}" title="${esc(L(x.label))}"></i>`).join('')}</span>${sizes.map(x => `<span class="ml-s"><i style="width:${(rPx(x.n / max) * 2).toFixed(1)}px;height:${(rPx(x.n / max) * 2).toFixed(1)}px"></i>${fmt(x.n)}</span>`).join('')}</div>
+    <div class="ml-r"><span class="ml-k">${esc(t('mlg.prov'))}</span><span class="ml-ramp">${[0, 1, 2, 3, 4, 5].map(s => `<i class="pv-sw${s ? ' ch' + s : ''}"></i>`).join('')}</span><span class="ml-mm">0–${fmt(pMax)}</span></div>`;
   $('#map-tier').innerHTML = [''].concat(LEVELS).map(x => `<button type="button" data-lvset="${x}" aria-pressed="${S.lv === x}">${esc(x ? t('lvs.' + x) : t('all'))}</button>`).join('');
 }
 let mapW = 0;
@@ -1974,6 +2009,7 @@ function showSlide() {
   const extra = '';
   $('#p-title').textContent = t('p.slide', { i: P.i + 1, n: SLIDES.length, x: t(SLIDES[P.i][1]) + extra });
   window.scrollTo({ top: 0 });
+  if (SLIDES[P.i][0] === 's-map') requestAnimationFrame(() => renderMap());
 }
 function enterPresent() {
   hideTip();
@@ -1986,6 +2022,7 @@ function exitPresent() {
   SLIDES.forEach(([id]) => $('#' + id).classList.remove('active'));
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
   P.fs = false;
+  requestAnimationFrame(() => renderMap());
 }
 const moveSlide = d => { P.i = Math.max(0, Math.min(SLIDES.length - 1, P.i + d)); showSlide(); };
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && P.on && P.fs) exitPresent(); });

@@ -268,7 +268,7 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 ## v25 — peta per cabang utama (30 Nov 2026)
 - Titik peta `g.mb[data-mb]` = satu cabang utama (lokasi cabang utama, bukan rata-rata provinsi). Ukuran = AWB belum balik, isi = pie warna umur, label = jumlah + kode + Rp.
 - Titik kecil digambar terakhir agar tetap bisa diklik di atas titik besar.
-- Wilayah provinsi `.pv` = latar netral, tidak interaktif.
+- Wilayah provinsi `.pv` = arsiran netral 5 tingkat `.ch1…ch5` (campuran `--ink` 8/16/25/35/46% di atas `--soft`) sesuai AWB belum balik per provinsi; sejak v38 bisa diklik → daftar AWB provinsi itu (mouse; jalur keyboard tetap lewat titik cabang).
 - Kartu tooltip: nama (kode), peringkat, angka, batang umur, jumlah per warna, 3 cabang anggota teratas, catatan "Pengelompokan sementara" bila ada anggota *usulan*.
 - `#map-note`: "Belum di peta" (cabang utama belum ditentukan / tanpa titik) + catatan jumlah cabang usulan.
 
@@ -409,4 +409,11 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - **Lencana peringkat**: 1–3 terisi tinta, 4–10 bergaris. Tiap baris punya **batang porsi ungu** (`--sev-ungu`) di atas teks "n ungu".
 - **Urut: AWB · Rp · Ungu** per daftar (default AWB). Ini hanya mengubah urutan; isi tetap sama, jadi tidak dianggap pengalih tampilan (pengecualian dicatat di e2e). Excel tetap memakai urutan AWB.
 - Gerak: batang konsentrasi & porsi ungu ikut tumbuh (m-gx). Tanpa token baru.
+
+## v38 — Bagian 1 peta visual + presentasi peta penuh (14 Des 2026)
+- **Arsiran provinsi** (choropleth netral, bukan warna baru): 5 tingkat tinta di atas `--soft`, makin gelap = makin banyak AWB belum balik. Jumlah arsiran = jumlah titik di peta. Klik provinsi → daftar AWB; tooltip kartu sama seperti titik.
+- **Tombol pulau memuat angka**: "Semua 587 · Sumatera 147 · …". Semua = belum balik (termasuk yang belum di peta); jumlah per pulau = titik di peta.
+- **Legenda di dalam peta** (`#map-lg`, kanan bawah di laut): baris 1 "Titik = AWB · warna = umur" + 4 kotak warna + 3 lingkaran ukuran (maks, ¼, 1/25); baris 2 "Arsiran = AWB per provinsi" + tangga 5 tingkat + rentang 0–maks. Di ≤ 860 px legenda turun ke bawah peta.
+- **Presentasi slide 1 = peta penuh layar**: lebar halaman dilepas (`.wrap:has(#s-map.active)`), tinggi peta = `100vh − 225px`, daftar 1.1 menjadi kartu ringkas melayang di kiri bawah (laut Hindia; Tier & catatan disembunyikan), legenda di kiri atas. Layar ≤ 800 px tinggi: kartu 230 px, 4 baris; ≤ 740 px: 3 baris — agar tidak menutup titik Jawa. Peta digambar ulang saat slide berganti.
+- Tanpa token baru.
 
