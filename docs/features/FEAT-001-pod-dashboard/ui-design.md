@@ -161,6 +161,10 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v32 **134/134**. Cek baru: 4 kartu dengan tanda sesuai status, garis target = config (90/80/15/100), angka kartu = daftar AWB; batang 2.1 menjumlah ke penyebut, potongan umur = daftar AWB, setiap AWB ber-Rp.
 - axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
 
+**v33 — 3.2 corong tahap (14 Des 2026).** Masukan user: "lanjut bikin bagian 3.2 lebih visual". 3.2 jadi corong tahap: kolom per checkpoint, batang tegak % sudah sampai, jumlah AWB + Rp yang berhenti di tiap tahap (klik = daftar). Lihat `design.md` v33. *Verifikasi:*
+- E2E v33 **135/135**. Cek baru: 1 kolom per tahap, tinggi batang = % sudah balik, AWB berhenti per tahap = daftar AWB, total berhenti = sudah balik, setiap kolom ber-Rp.
+- axe 0 pelanggaran (6 kondisi). Bawah peta 766 px di 1366×768. ESLint 0.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.

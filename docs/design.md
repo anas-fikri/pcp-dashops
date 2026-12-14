@@ -371,3 +371,10 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
 - HP: kartu 2 kolom; teks membungkus tanpa geser samping.
 - Tidak ada animasi; tidak ada token baru.
 
+## v33 — 3.2 sebagai corong tahap (14 Des 2026)
+- **3.2 Sudah balik: sampai tahap mana?** diganti dari baris batang mendatar menjadi **corong tahap**: satu kolom per checkpoint (urutan = config, tetap bisa diatur), batang tegak `--data-ret` = % sudah balik yang sudah sampai tahap itu, latar pudar = yang tidak sampai. Di bawah batang: % besar, AWB + Rp.
+- Di bawah tiap kolom: **"↘ n AWB berhenti di sini" + Rp** (status terakhirnya tahap itu; klik = daftar AWB). Kolom terakhir: **"✓ n AWB selesai"** (`--success`). Jumlah semua yang berhenti = total sudah balik.
+- Keterangan baca di bawah corong: "Batang = sudah sampai tahap ini · pudar = tidak sampai". Subjudul 3.2/3.3 kini menyebut Rp dari 100%.
+- HP (≤ 640 px): kolom berubah menjadi baris (batang mendatar), tanpa geser samping.
+- Tidak ada warna/token baru, tanpa animasi.
+

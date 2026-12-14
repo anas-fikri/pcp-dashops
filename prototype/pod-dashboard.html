@@ -893,6 +893,28 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .map-tf .seg button { flex: 1 1 auto; min-height: 30px; padding: 4px 6px; }
 .tp-bn small { color: var(--muted); font-size: var(--t-foot); }
 .st-mk { margin-left: auto; font-size: var(--t-foot); color: var(--muted); }
+
+/* v33: 3.2 corong tahap */
+.cpf { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 8px; }
+.cpc { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.cpr { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 6px; padding: 6px; border-radius: 6px; min-width: 0; }
+.cpr:hover { background: var(--hi); } .cpr:focus-visible, .cp-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp-h { display: flex; gap: 6px; align-items: baseline; font-size: var(--t-body); } .cp-h .cd { color: var(--muted); font-size: var(--t-meta); }
+.cp-t { position: relative; display: block; height: 120px; background: var(--soft); border-radius: 3px; }
+.cp-fill { position: absolute; left: 0; right: 0; bottom: 0; height: var(--p); border-radius: 3px 3px 0 0; min-height: 2px; }
+.cp-p { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.cpr .amt { justify-content: flex-start; flex-wrap: wrap; }
+.cpc .go.cp-stop, .cp-stop { display: flex; gap: 4px; align-items: flex-start; min-height: 24px; padding: 2px 6px; font-size: var(--t-meta); color: var(--muted); text-align: left; font-weight: 400; text-decoration: none; }
+.cp-stop b, .cp-stop span { color: var(--ink); } .cp-stop small { color: var(--muted); white-space: nowrap; } .cp-stop.is-zero { color: var(--muted); }
+.cp-stop.is-done .cp-sm { color: var(--success); font-weight: 700; }
+.cp-leg { display: flex; gap: 6px; align-items: center; margin: 8px 0 0; font-size: var(--t-meta); color: var(--muted); } .cp-leg .sw-i { width: 10px; height: 10px; border-radius: 2px; }
+@media (max-width: 640px) {
+  .cpf { grid-template-columns: 1fr; gap: 2px; }
+  .cpc { grid-template-columns: 1fr; }
+  .cpr { grid-template-columns: minmax(70px, auto) minmax(60px, 1fr) 54px; grid-template-areas: "h t p" "a a a"; align-items: center; gap: 4px 10px; }
+  .cp-h { grid-area: h; } .cp-t { grid-area: t; height: 14px; } .cp-p { grid-area: p; font-size: 15px; text-align: right; } .cpr .amt { grid-area: a; }
+  .cp-fill { top: 0; right: auto; height: 100%; width: var(--p); border-radius: 0 3px 3px 0; }
+}
 </style>
 
 <div class="wrap">
@@ -1199,7 +1221,7 @@ const T = {
   'fl.when': ['When the POD came back · per shipment month', 'Kapan POD balik · per bulan kirim'], 'fl.when.s': ['Darker blue = back sooner (M+0 → after M+2); colours at the end = not back yet. Line = target {t}% by M+1; 100% by M+2.', 'Biru makin tua = makin cepat balik (M+0 → > M+2); warna di ujung = belum balik. Garis = target {t}% sampai M+1; 100% sampai M+2.'],
   'fl.cp': ['Checkpoints passed', 'Checkpoint yang sudah dilewati'], 'fl.cp.s': ['Out of {x} Returned. Order and list are set in one place and can be changed.', 'Dari {x} Sudah Balik. Urutan & daftar diatur di satu tempat dan bisa diubah.'],
   'wb.run': ['current month', 'bulan berjalan'], 'wb.m1': ['by M+1: {p} (target {t}%)', 'sampai M+1: {p} (target {t}%)'], 'wb.m2': ['by M+2: {p} (must be 100%)', 'sampai M+2: {p} (wajib 100%)'],
-  'wb.part': ['partial', 'sebagian'], 'wb.tick': ['Target {t}% back by M+1', 'Target {t}% balik sampai M+1'], 'cp.stop': ['{n} stopped here', '{n} berhenti di sini'],
+  'wb.part': ['partial', 'sebagian'], 'wb.tick': ['Target {t}% back by M+1', 'Target {t}% balik sampai M+1'], 'cp.stop': ['{n} stopped here', '{n} berhenti di sini'], 'cp.stopn': ['{n} AWB stopped here', '{n} AWB berhenti di sini'], 'cp.done': ['{n} AWB complete', '{n} AWB selesai'], 'cp.stop0': ['none stopped here', 'tidak ada yang berhenti'], 'cp.leg': ['Bar = reached this checkpoint · faded = did not reach it', 'Batang = sudah sampai tahap ini · pudar = tidak sampai'],
   'sp.cp': ['Passed {x}', 'Sudah melewati {x}'], 'sp.st': ['Last status {x}', 'Status terakhir {x}'], 'sp.mon': ['Shipped {x}', 'Kiriman {x}'],
   'fl.code': ['Code', 'Kode'], 'xl.when': ['When back', 'Kapan balik'], 'xl.ndOut': ['POD to return not delivered yet (outside the target)', 'POD balik belum terkirim (di luar target)'], 'xl.mon': ['POS month', 'Bulan POS'], 'xl.c1': ['% back by M+1', '% balik sampai M+1'], 'xl.c2': ['% back by M+2', '% balik sampai M+2'], 'xl.back': ['Back in (M = shipment month)', 'Balik di (M = month/bulan kirim)'], 'xl.podp': ['PODP no.', 'No. PODP'],
   'ru.h': ['Hierarchy', 'Hierarki'], 'ru.h.d': ['Delivered (POD to return: returned or not returned yet; no POD return) and not delivered yet. The coloured line on the left marks the group: blue = returned, age colours = not returned, grey = no POD return, dashed = not delivered.', 'Terkirim (POD balik: sudah balik atau belum balik; bukan POD balik) dan belum terkirim. Garis warna di kiri menandai kelompoknya: biru = sudah balik, warna umur = belum balik, abu = bukan POD balik, putus-putus = belum terkirim.'],
@@ -1851,12 +1873,17 @@ function renderFlow(cnt) {
   FLOWCNT = cnt;
   // 3.4 sudah balik: sampai tahap mana (checkpoint dinamis) · 3.5 belum balik: tertahan di status apa
   const sud = cnt.sudah, tot = sud.length || 1;
-  const cps = CHECKPOINTS.map((c, i) => { const rr = sud.filter(r => r.cp[c.code] != null), stop = sud.filter(r => r.st === c.code);
-    return `<button type="button" class="hb cpr f-ret" data-cp="${c.code}" data-n="${rr.length}" data-open="${spec({ node: 'sudah', cp: c.code })}" data-tip="${esc(`${L(c.label)} — ${L(c.short)}: ${fmt(rr.length)} AWB · ${rp(sumV(rr), true)} (${fp(pct(rr.length, tot))} ${t('flow.of', { x: nl('sudah') })}) · ${t('cp.stop', { n: fmt(stop.length) })}`)}"><span class="hb-l"><span class="cd">${i + 1}</span>${esc(L(c.label))}</span><span class="hb-t"><span class="hb-fill c-ret" style="width:${pct(rr.length, tot)}%"></span></span>${amt(rr.length, sumV(rr))}<span class="pc">${fp(pct(rr.length, tot))}</span></button>`; }).join('');
+  // 3.2 corong tahap: batang tegak = sudah sampai tahap ini (% dari sudah balik); bayangan = yang tidak sampai; di bawahnya yang berhenti di tahap ini
+  const cps = `<div class="cpf" role="list" style="--n:${CHECKPOINTS.length}">${CHECKPOINTS.map((c, i) => { const rr = sud.filter(r => r.cp[c.code] != null), stop = sud.filter(r => r.st === c.code), w = pct(rr.length, tot), last = i === CHECKPOINTS.length - 1;
+    return `<div class="cpc" role="listitem"><button type="button" class="cpr" data-cp="${c.code}" data-n="${rr.length}" data-open="${spec({ node: 'sudah', cp: c.code })}" data-tip="${esc(`${L(c.label)} — ${L(c.short)}: ${fmt(rr.length)} AWB · ${rp(sumV(rr), true)} (${fp(w)} ${t('flow.of', { x: nl('sudah') })}) · ${t('cp.stop', { n: fmt(stop.length) })}`)}">
+      <span class="cp-h"><span class="cd">${i + 1}</span><b>${esc(L(c.label))}</b></span>
+      <span class="cp-t" aria-hidden="true"><span class="cp-fill c-ret" style="--p:${w}%"></span></span>
+      <span class="cp-p">${fp(w)}</span>${amt(rr.length, sumV(rr))}</button>
+      ${stop.length ? go({ node: 'sudah', st: c.code }, `<span class="cp-sm" aria-hidden="true">${last ? '✓' : '↘'}</span><span>${esc(t(last ? 'cp.done' : 'cp.stopn', { n: fmt(stop.length) }))} <small>${rp(sumV(stop))}</small></span>`, 'cp-stop' + (last ? ' is-done' : ''), rp(sumV(stop), true)) : `<span class="cp-stop is-zero">${esc(t('cp.stop0'))}</span>`}</div>`; }).join('')}</div>`;
   const bl = N('belum') || 1;
   const sts = ['MDP', 'PODC', 'REDOC', 'UPLOAD'].map(id => { const rr = cnt[id], w = pct(rr.length, bl);
     return `<button type="button" class="hb f-open${rr.length ? '' : ' zero'}" ${at(id, 'belum')}><span class="hb-l">${fm(id)}${esc(nl(id))}</span><span class="hb-t"><span class="hb-fill agestack" style="width:${w}%">${ageSegs(rr)}</span></span>${amt(rr.length, sumV(rr))}<span class="pc">${fp(w)}</span></button>`; }).join('');
-  const panel = (no, q, from, body) => `<div class="fd-col tree"><h3 class="sub-h"><span class="no">${no}</span>${esc(t(q))}</h3><p class="fd-sub sub-d">${t('st.from')} ${fm(from)}${esc(nl(from))} · ${fmt(N(from))} AWB = 100%</p>${body}</div>`;
+  const panel = (no, q, from, body) => `<div class="fd-col tree"><h3 class="sub-h"><span class="no">${no}</span>${esc(t(q))}</h3><p class="fd-sub sub-d">${t('st.from')} ${fm(from)}${esc(nl(from))} · ${fmt(N(from))} AWB · ${rp(V(from))} = 100%</p>${body}</div>`;
   // 3.6 Intracity / Domestik (POD balik terkirim per rute)
   const sc = scope => {
     const b2 = cnt.balik.filter(r => r.scope === scope), sd = b2.filter(r => r.grp === 'S'), blr = b2.filter(r => r.grp === 'D'), otn = sd.filter(r => !r.over);
@@ -1866,7 +1893,7 @@ function renderFlow(cnt) {
       <span class="sc-v">${go({ node: 'sudah', scope }, esc(t('sc.ret', { p: fp(pct(sd.length, b2.length)) })))}<span class="sep">·</span>${go({ node: 'sudah', ot: true, scope }, esc(t('sc.ot', { p: fp(pct(otn.length, sd.length)) })))}</span></div>`;
   };
   $('#flow').innerHTML = `${steps}
-    <div class="fd">${panel('3.2', 'st.q4', 'sudah', cps)}${panel('3.3', 'st.q5', 'belum', sts)}</div>
+    <div class="fd">${panel('3.2', 'st.q4', 'sudah', cps + `<p class="cp-leg"><i class="sw-i c-ret"></i>${esc(t('cp.leg'))}</p>`)}${panel('3.3', 'st.q5', 'belum', sts)}</div>
     <div class="scs"><h3 class="sub-h"><span class="no">3.4</span>${t('fl.sc')}</h3>${sc('INTRACITY')}${sc('DOMESTIK')}</div>`;
 }
 

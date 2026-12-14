@@ -55,15 +55,16 @@
         "flow_sankey": true,
         "flow_mobile_stacked": true,
         "verdict_target_cards": true,
-        "cohort_stacked_bar": true
+        "cohort_stacked_bar": true,
+        "checkpoint_funnel": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v32: \"Perlu tindakan\" jadi 4 kartu target visual; 2.1 batang bertumpuk sudah balik + sisa per umur dengan garis target",
+        "reason": "v33: 3.2 jadi corong tahap (kolom per checkpoint, AWB + Rp yang berhenti per tahap)",
         "conformance": "pass",
-        "e2e": "134/134 (suite v32)",
+        "e2e": "135/135 (suite v33)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
