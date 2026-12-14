@@ -10,7 +10,7 @@
 | Filter tanggal = `shipment_date` | Ganti ke **`pos_date`** |
 | Umur dari delivered, hari kalender | Hari kerja + pilihan basis **Delivered / POS** |
 | SLA per scope (5/10) | SLA **per customer** (6/7 HK), warna relatif SLA |
-| `dest_city_tier` | `dest_branch_level` (BRANCH/SUB/SITE) dari master coverage |
+| `dest_city_tier` | `dest_branch_level` (BRANCH/SUB/SITE = Tier 1 / Tier 2 / Remote Area, kolom `Tier` area tujuan) dari master coverage |
 | `dest_branch_type` PCP/PERWAKILAN | `dest_office_type` (Cabang/Satelit/Agen/Perwakilan) → grup INTERNAL/AGENT |
 | Tanpa nilai | `freight_amount` per AWB; setiap agregat jumlah juga mengembalikan Rp |
 | Halaman Blade | JSON API untuk UI interaktif (Blade lama tetap sampai UI baru siap) |
@@ -53,7 +53,7 @@ Error validasi: `422 {"message": "...", "errors": {field: [..]}}` (default Larav
 | `scope` | enum | INTRACITY\|DOMESTIK |
 | `region` | string ≤20 | dari master |
 | `office_group` | enum | INTERNAL\|AGENT |
-| `level` | enum | BRANCH\|SUB\|SITE |
+| `level` | enum | BRANCH\|SUB\|SITE (label UI: Tier 1 · kota utama / Tier 2 · kota lanjutan / Remote Area) |
 | `branch` | string 3 | kode cabang tujuan |
 | `workweek` | enum | `mon_sat` (default) \| `mon_fri` |
 
@@ -69,7 +69,7 @@ Error validasi: `422 {"message": "...", "errors": {field: [..]}}` (default Larav
 | `GET /api/pod/awb?node=&colour=&bucket=&week=&podp=&stpod=&q=&sort=&dir=&page=` | SCR-DSH-002 | paginated `items[{awb, customer, origin, dest_branch, level, office_type, region, scope, status, pos_date, delivered_at, returned_at, age_wd, colour, sla_days, past_sla, freight_amount, stpod_no, podp_no, note}]` + `stats{n, v, avg_wd, past{n,v}, contributors{branch[],customer[],status[]}}` |
 | `GET /api/pod/awb/{awb}` | SCR-DSH-003 | AWB lengkap + `journey[]` + `related{podp{n,v}, stpod{n,v}, branch_outstanding{n,v}, customer_outstanding{n,v}}` |
 | `GET /api/pod/export?…` | SCR-DSH-005 | XLSX streaming (Summary, Aging, Aging (Rp), Branch, Customer, AWB); `throttle:10,1` |
-| `GET /api/pod/map` | SCR-DSH-001 | `mains[{code, name, region, lat, lon, members, belum{n,v}, colours{…}, source}]` + `off{n,v}` (belum di peta); dikelompokkan per `main_branch_code` |
+| `GET /api/pod/map` | SCR-DSH-001 | `branches[{code, name, region, lat, lon, belum{n,v}, colours{…}, tiers{BRANCH,SUB,SITE}}]` + `off{n,v}` (belum di peta); dikelompokkan per `dest_branch_code` (3 huruf CityCode), urut AWB ↓, Rp ↓, kode (v28; menggantikan `mains[]` per `main_branch_code`) |
 | `GET /api/pod/options` | filter | customers (dengan SLA), regions, branches (dengan level & office group) |
 
 **Invarian (wajib diuji):** setiap `n` di summary/tree/aging/ranking/trend = `total` dari `/api/pod/awb` dengan saringan yang sama; setiap `v` = Σ `freight_amount` baris yang sama.

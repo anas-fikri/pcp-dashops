@@ -322,3 +322,22 @@ Dipensiunkan: `.sevbar`, `info()` di detail (ikon (i)), kolom Asal/Scope/SLA/Ref
   - menaruh deskripsi sebaris dengan judul;
   - memberi subjudul gaya lain;
   - menaruh legenda di tengah isi.
+
+## v28 — cabang sesuai data, filter Tier, keterangan M (14 Des 2026)
+- **Satu pengelompokan cabang di semua widget:** kode CityCode 3 huruf di bawah Region, seperti master coverage. Peta, daftar 1.1, tooltip, 5.1, dropdown, dan Excel tidak lagi memakai "cabang utama (usulan)".
+- Titik peta `g.mb[data-mb]` = satu kode cabang di lokasinya. Daftar 1.1 menampilkan `Nama KODE` (kode di `.mp-c`, keterangan muted), urutannya sama dengan 5.1.
+- Kartu tooltip: nama (kode), peringkat, angka, batang umur, jumlah per warna, lalu `REGION · Per tier area tujuan` dengan tiga baris Tier 1 / Tier 2 / Remote Area. Tier yang kosong memakai `.tp-bn.z` (muted).
+- `#map-note`: "Belum di peta" lalu keterangan tier aktif ("Semua tier · …" atau "Hanya Tier 2 · kota lanjutan").
+- Dropdown Cabang tujuan: `optgroup` per Region, opsi `Nama (KODE)`.
+- Filter **Tier**: label = nilai data (Tier 1 · kota utama, Tier 2 · kota lanjutan, Remote Area).
+- **Keterangan M:** setiap M+x punya keterangan "M = month (bulan) kirim/POS" di dekatnya:
+  - deskripsi 2.1;
+  - `.st-mk` di baris chip 3.3 (kanan, kaki, muted);
+  - `.lg-n` di grup legenda "Balik di";
+  - tooltip M+n di daftar AWB;
+  - kalimat bulan kirim → bulan balik di detail AWB.
+  Keterangan memakai peran `foot`/`meta`, tidak ada warna baru.
+- **Jangan:**
+  - menampilkan pengelompokan cabang yang tidak ada di data sumber;
+  - menulis M+x tanpa keterangan M di bagian yang sama.
+

@@ -20,7 +20,7 @@ Semua kiriman
 ├── Terkirim                          delivered_at terisi
 │   ├── POD Balik                     pod_required = true   ← dasar semua persentase & target POD
 │   │   ├── Sudah Balik               POD fisik kembali
-│   │   │   ├── Balik di M+0          bulan kembali = bulan POS
+│   │   │   ├── Balik di M+0          M = month (bulan) kirim/POS; bulan kembali = bulan POS
 │   │   │   ├── Balik di M+1
 │   │   │   ├── Balik di M+2
 │   │   │   └── Balik > M+2
@@ -145,7 +145,7 @@ Catatan: aplikasi Laravel saat ini masih memakai SLA per scope (5/10 hari kalend
 
 - Bahasa default **English**, bisa pindah ke Bahasa Indonesia.
 - Tidak ada kata/logo perusahaan di UI.
-- Filter: Tanggal kirim (**preset** *atau* **rentang tanggal**), Customer, Scope, **Internal / Perwakilan**, **Branch level** (Branch, Sub Branch, Site) › **Cabang tujuan** (bertingkat).
+- Filter: Tanggal kirim (**preset** *atau* **rentang tanggal**), Customer, Scope, **Internal / Perwakilan**, **Tier** (Tier 1 · kota utama, Tier 2 · kota lanjutan, Remote Area; sebelum v28 bernama Branch level) › **Cabang tujuan** (bertingkat, dikelompokkan per Region).
 - Semua angka cabang = **cabang tujuan** (yang mengantar & wajib mengembalikan POD). Cabang asal tampil di daftar AWB.
 - Angka hari selalu bulat (tanpa desimal); persentase 1 desimal.
 - Banner kondisi hanya menyebut alasan pemicu; latarnya mengikuti warna alasan utama (ungu bila penyebabnya POD kritis/ungu).
@@ -159,13 +159,13 @@ dibangun dengan `python3 -I prototype/tools/build_branch_master.py <file.xlsx>` 
 | Kolom sumber | Dipakai sebagai |
 |---|---|
 | 3 huruf awal `CityCode` | Kode cabang tujuan (461 cabang domestik) |
-| `Tier`: Tier 1 / Tier 2 / Remote Area (= `Tipe tujuan` KOTA UTAMA / KOTA LANJUTAN) | Branch level: **Branch (kota utama) / Sub Branch (kota lanjutan) / Site (remote area)** — 892 / 6.475 / 210 area kecamatan |
+| `Tier`: Tier 1 / Tier 2 / Remote Area (= `Tipe tujuan` KOTA UTAMA / KOTA LANJUTAN) | Filter **Tier** (v28, label = nilai data): **Tier 1 · kota utama / Tier 2 · kota lanjutan / Remote Area** — 892 / 6.475 / 210 area kecamatan. Kode internal tetap BRANCH/SUB/SITE |
 | `Office_Type` | Cabang, Satelit → **Internal**; Agen, Perwakilan → **Perwakilan** [ASUMSI untuk Satelit & Agen] |
 | `RegionName` | Region rinci dari baris kecamatan (SUMATERA, KALIMANTAN, JATIMBARA, JABATENG, DKI JAKARTA, SUMAPA, …) |
 
 Temuan kualitas data:
 - **Koreksi v13 — hanya baris kecamatan yang dipakai.** 82.774 baris kelurahan (CityCode 12 karakter) selalu bernilai default `Tier 2 / Agen` dan memakai region induk. Versi sebelumnya ikut menghitungnya sehingga, misalnya, Bandung tampak punya 431 area Sub Branch/Agen (seharusnya 66 area Branch/Cabang saja) dan ~18% kiriman ke cabang utama salah tercatat sebagai Sub Branch/Perwakilan. Kelurahan hanya dipakai bila kode tidak punya baris kecamatan (BHR, ERT, MHU, PND → nama diambil dari kecamatan terbanyak; perlu nama resmi).
-- **Tier melekat pada area, bukan cabang.** Pola per kode: 333 hanya Sub Branch, 42 hanya Branch, 50 Sub+Site, 23 Branch+Sub, 9 Branch+Sub+Site, 4 Branch+Site (mis. Jakarta: 43 area T1 Cabang + 3 area T2 Agen; Semarang: 17 T1 Cabang + 20 T2 Agen). Filter "Branch level" berlaku pada area tujuan kiriman.
+- **Tier melekat pada area, bukan cabang.** Pola per kode: 333 hanya Sub Branch, 42 hanya Branch, 50 Sub+Site, 23 Branch+Sub, 9 Branch+Sub+Site, 4 Branch+Site (mis. Jakarta: 43 area T1 Cabang + 3 area T2 Agen; Semarang: 17 T1 Cabang + 20 T2 Agen). Filter "Tier" berlaku pada area tujuan kiriman.
 - **Office tidak mengikuti tier:** Remote Area kebanyakan dilayani Cabang (161 vs 49 Agen); 127 area Tier 2 dilayani Cabang (mis. Bogor, Depok).
 - **Region campuran** pada 10 kode (AGM, BLG, BOG, BYL, NNX, PSN, SRI, SXK, TDP, TGO) → dipakai region terbanyak.
 - **Region rinci vs induk:** DKI JAKARTA mencakup Banten (Cilegon, Serang, Pandeglang, Lebak); JABASRA dan KALSTRA muncul juga sebagai region rinci untuk 9 dan 3 kode (Cirebon, Indramayu, Kuningan, Bogor, Tangerang, …; Pesawaran, BHR, MHU).
@@ -175,7 +175,17 @@ Temuan kualitas data:
 - Ada kolom tanpa judul (kolom ke-12) berisi angka pada 4 baris; diabaikan.
 - 233 baris INTERNATIONAL dikecualikan.
 
-### Peta per cabang utama (v25, 30 Nov 2026)
+### Cabang sesuai master coverage + filter Tier (v28, 14 Des 2026)
+Masukan user: semua widget yang menampilkan cabang (termasuk peta) dikelompokkan **sesuai contoh data**, ditambah filter tier sesuai contoh data, dan setiap M+x diberi keterangan M = month (bulan).
+- **Cabang = kode CityCode 3 huruf** (461 kode) di bawah **RegionName**; area (kecamatan) dan tier-nya ikut kode itu, persis seperti `coverage_area_20260123.xlsx`. Peta, daftar 1.1, tooltip, 5.1, dropdown Cabang tujuan, dan Excel memakai pengelompokan yang sama. Dropdown dikelompokkan per Region (`optgroup`).
+- **Pengelompokan "cabang utama" v25 tidak dipakai lagi** di layar. Pengelompokan itu bukan bagian dari data contoh: induknya diusulkan dari jarak terdekat. Field `m`/`ms` di master dan `build_main_branch.py`/`cabang-utama-usulan.csv` tetap disimpan bila nanti ada daftar resmi roll-up.
+- **Filter Tier** memakai nilai kolom `Tier`: Tier 1 (= KOTA UTAMA), Tier 2 (= KOTA LANJUTAN), Remote Area. Tier melekat pada **area tujuan** kiriman, jadi satu kode cabang bisa punya AWB di lebih dari satu tier. Tooltip peta dan Excel peta merinci AWB per tier.
+- **Urutan cabang** di peta (1.1) = urutan 5.1: AWB terbanyak, lalu Rp terbesar, lalu kode.
+- **M = month (bulan) kirim/POS**; M+1 = 1 bulan setelahnya. Keterangan tampil di 2.1, di bawah chip 3.3, di legenda "Balik di", di daftar AWB (tooltip M+n), di detail AWB (bulan kirim & bulan balik), di Aturan, dan di Excel "Kapan balik".
+- Excel peta: sheet **Per cabang** (kode, nama, region, AWB per tier, AWB, Rp, %, warna umur, di peta) + **Master cabang & tier** (jumlah area per tier, Office_Type, di peta).
+- Untuk Laravel: `/api/pod/map` mengembalikan per `dest_branch_code` (+ `region`, `tiers{T1,T2,REMOTE}`); tidak perlu kolom `main_branch_code`.
+
+### Peta per cabang utama (v25, 30 Nov 2026) — digantikan v28
 Ringkasan peta dihitung **per cabang utama**, bukan per provinsi: satu titik per cabang utama di lokasi cabang utama itu; POD belum balik milik sub-cabang & site ikut cabang utamanya.
 - **Cabang utama** = kode cabang yang punya area Tier 1 (kota utama) di master coverage: **78 cabang**.
 - **Induk sub-cabang/site** mengikuti **daftar resmi** `prototype/data/cabang-utama.csv` (kolom `kode_cabang,kode_cabang_utama`). Daftar resmi **belum diterima**; sementara dipakai cabang utama **terdekat di region yang sama** (jarak garis lurus; 337 cabang, median 92 km, maks 512 km) dan ditandai *usulan* di layar & Excel. 46 cabang tanpa titik lokasi = *belum ditentukan* ("Belum di peta").
@@ -245,4 +255,4 @@ Driver yang didukung oleh ekspresi umur: SQLite (dev/test), SQL Server, MySQL/Ma
 5. Siapa saja pengguna dashboard, dan scope akses masing-masing (pusat, cabang, perwakilan, customer?).
 6. Target pengembalian kiriman bulan lalu (berapa persen). Kohort target = bulan POS dan penyebut = POD balik yang sudah terkirim (keputusan user 30 Nov 2026).
 7. Definisi dan urutan checkpoint PODR, PODS (dan apakah STPOD menjadi checkpoint).
-8. Daftar resmi sub-cabang/site → cabang utama (`prototype/data/cabang-utama.csv`); sementara memakai cabang utama terdekat.
+8. ~~Daftar resmi sub-cabang/site → cabang utama~~ — tidak diperlukan sejak v28 (layar memakai kode cabang sesuai data). Hanya perlu bila nanti ingin roll-up ke cabang utama.

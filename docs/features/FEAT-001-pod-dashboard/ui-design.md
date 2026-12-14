@@ -135,6 +135,15 @@ Lihat `design.md` v27. *Verifikasi:*
 - axe 0 pelanggaran (6 kondisi).
 - Target sentuh < 24 px di HP turun dari 5 menjadi 1. Yang tersisa ikon (i) 17 px, yang area kliknya 33 px.
 
+**v28 — cabang sesuai data, filter Tier, keterangan M (14 Des 2026).** Masukan user: semua widget yang menampilkan cabang, termasuk peta, dikelompokkan sesuai contoh data, ditambah filter tier sesuai contoh data; setiap M+x diberi keterangan M = month (bulan). Perubahannya:
+- Peta, 1.1, tooltip, 5.1, dropdown, dan Excel memakai kode CityCode per Region. Pengelompokan cabang utama v25 dilepas karena bukan bagian dari data.
+- Filter "Level cabang" (Branch/Sub Branch/Site) menjadi **Tier** dengan nilai data. Tooltip dan Excel peta merinci per tier.
+- Keterangan M = month tampil di 2.1, 3.3, legenda, daftar dan detail AWB, Aturan, serta Excel "Kapan balik".
+
+Lihat `design.md` v28. *Verifikasi:*
+- E2E v28 **116/116**. 11 cek baru: opsi Tier = nilai data; dropdown per Region; tanpa istilah cabang utama/usulan; urutan 1.1 = 5.1; tooltip per tier; filter Tier 2 ikut ke peta (titik + belum di peta = Belum balik Tier 2); keterangan M di 2.1/3.3/legenda; M di daftar & detail AWB; Excel peta per tier menjumlah ke total; Excel "Kapan balik" diakhiri keterangan M.
+- axe 0 pelanggaran (6 kondisi). Bawah peta di 1366×768 = 766 px.
+
 ## SCR-DSH-002 · Daftar AWB (modal)
 - **Komposisi:** breadcrumb (jumlah + Rp per level), chip saringan aktif, chip rinci, "Lihat posisinya di dashboard", 5 statistik, batang & chip warna, penyumbang terbesar, cari, export, tabel 13 kolom (urut), paging.
 - **Kontrak:** `/api/pod/awb`. **States:** default ✓, cari kosong ✓, dokumen PODP/STPOD ✓, paging ✓, loading/error ✗ *gap (T9)*.
