@@ -29,7 +29,7 @@ return [
     'aging_colors' => [
         'hitam' => ['min' => 0,  'max' => 3,    'label' => '0–3 hari',  'name' => 'Aman',  'hex' => '1F2328'],
         'oranye' => ['min' => 4,  'max' => 5,    'label' => '4–5 hari',  'name' => 'Mendekati SLA',  'hex' => 'D9730D'],
-        'merah' => ['min' => 6,  'max' => 9,    'label' => '6–9 hari',  'name' => 'Jatuh tempo',  'hex' => 'C62828'],
+        'merah' => ['min' => 6,  'max' => 9,    'label' => '6–9 hari',  'name' => 'Lewat SLA',  'hex' => 'C62828'],
         'ungu' => ['min' => 10, 'max' => null, 'label' => '≥10 hari',  'name' => 'Kritis',  'hex' => '7B1FA2'],
     ],
 
@@ -54,11 +54,11 @@ return [
 
     // Checkpoint POD yang sudah balik, BERURUTAN. "Sudah melewati X" dihitung per kode (ada tanggalnya),
     // jadi menukar urutan di sini tidak mengubah jumlah, hanya urutan tampil & status terakhir.
-    // [ASUMSI] definisi PODR & PODS menunggu tim POD.
+    // PODR = Proof of Delivery Receive, PODS = Proof of Delivery Send (dikonfirmasi 14 Des 2026).
     'checkpoints' => [
         ['code' => 'POD', 'label' => 'POD fisik diterima kembali'],
-        ['code' => 'PODR', 'label' => 'PODR (definisi menyusul)'],
-        ['code' => 'PODS', 'label' => 'PODS (definisi menyusul)'],
+        ['code' => 'PODR', 'label' => 'PODR · Proof of Delivery Receive'],
+        ['code' => 'PODS', 'label' => 'PODS · Proof of Delivery Send'],
         ['code' => 'PODP', 'label' => 'POD dikirim ke customer (1 resi berisi banyak POD)'],
         ['code' => 'ARSIP', 'label' => 'POD selesai & diarsipkan'],
     ],

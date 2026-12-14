@@ -35,7 +35,7 @@ Semua kiriman
 ```
 
 - **M+n** = selisih bulan kalender antara tanggal POD kembali dan tanggal POS.
-- **Checkpoint** (`config/pod.php` → `checkpoints`) bersifat dinamis: daftar & urutan diatur di satu tempat; "sudah melewati X" = AWB punya tanggal checkpoint X. Menukar urutan tidak mengubah jumlah. **[ASUMSI]** definisi PODR dan PODS menunggu tim POD; STPOD tetap disimpan sebagai nomor dokumen dan bisa dijadikan checkpoint dengan menambah satu baris config.
+- **Checkpoint** (`config/pod.php` → `checkpoints`) bersifat dinamis: daftar & urutan diatur di satu tempat; "sudah melewati X" = AWB punya tanggal checkpoint X. Menukar urutan tidak mengubah jumlah. PODR = **Proof of Delivery Receive**, PODS = **Proof of Delivery Send** (dikonfirmasi 14 Des 2026); STPOD tetap disimpan sebagai nomor dokumen dan bisa dijadikan checkpoint dengan menambah satu baris config.
 - Warna umur hanya untuk **Belum Balik**. Belum terkirim menampilkan umur sejak POS tanpa warna.
 - Implikasi data: tanggal per checkpoint per AWB (tabel `pod_checkpoints(awb, code, at)` atau kolom per kode) — entitas baru, perlu keputusan arsitektur.
 
@@ -93,7 +93,7 @@ Implikasi data: tabel kanonik perlu kolom `stpod_no` dan `podp_no` supaya satu r
 |---|---|---|---|---|
 | Hitam | Aman | 0 … s−3 | 0–3 | 0–4 |
 | Oranye | Mendekati SLA | s−2 … s−1 | 4–5 | 5–6 |
-| Merah | Jatuh tempo / lewat SLA | s … s+3 | 6–9 | 7–10 |
+| Merah | Lewat SLA | s … s+3 | 6–9 | 7–10 |
 | Ungu | Kritis, eskalasi (= overdue) | ≥ s+4 | ≥10 | ≥11 |
 
   Untuk SLA 6 HK hasilnya sama dengan catatan asli (gap hari ke-9 masuk merah).
@@ -269,5 +269,5 @@ Driver yang didukung oleh ekspresi umur: SQLite (dev/test), SQL Server, MySQL/Ma
 4. Definisi Intracity vs Domestik di sistem sumber.
 5. Siapa saja pengguna dashboard, dan scope akses masing-masing (pusat, cabang, perwakilan, customer?).
 6. Target pengembalian kiriman bulan lalu (berapa persen). Kohort target = bulan POS dan penyebut = POD balik yang sudah terkirim (keputusan user 30 Nov 2026).
-7. Definisi dan urutan checkpoint PODR, PODS (dan apakah STPOD menjadi checkpoint).
+7. ~~Definisi PODR, PODS~~ — dijawab 14 Des 2026 (Receive / Send). Masih terbuka: urutan checkpoint dan apakah STPOD menjadi checkpoint.
 8. **Daftar resmi cabang utama (user: ±34) dan induk setiap sub-cabang** (`prototype/data/cabang-utama.csv`). Sementara: 49 cabang utama (mayoritas area Cabang), sub-cabang ke yang terdekat di region-nya.

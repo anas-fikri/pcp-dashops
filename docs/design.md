@@ -434,6 +434,11 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v52 — keputusan nama (14 Des 2026)
+- **PODR = Proof of Delivery Receive**, **PODS = Proof of Delivery Send** (dikonfirmasi pemilik produk). Tampil di linimasa detail AWB, status, Excel; `config/pod.php` → `checkpoints`.
+- Status umur ke-3 (6–9 HK untuk SLA 6) kembali bernama **Lewat SLA** atas keputusan pemilik produk (menggantikan "Jatuh tempo" v41). Catatan: angka "Lewat SLA" di KPI 4 / modal (umur > SLA, termasuk Kritis) memakai nama yang sama — lihat pertanyaan terbuka.
+- Daftar resmi cabang utama: menyusul; pemetaan sementara (49 cabang) tetap.
+
 ## v51 — tinjauan ekspor Excel (14 Des 2026)
 - **Bug**: baris "Bukan POD Balik" di sheet Summary (Unduh semua) dan Overview (1 Kondisi POD) berisi 1.442 = Bukan POD Balik 1.105 + **Belum Terkirim 337**. Kini terpisah: Terkirim, Belum Terkirim, Bukan POD Balik, POD Balik … Kritis — sama dengan pohon alur.
 - **% POD Balik** di Summary dulu dihitung dari total kiriman (75,9%), sedangkan pohon alur memakai Terkirim (80,4%). Kini sama (80,4%). Setiap baris % punya kolom **"% dari"** yang menyebut penyebutnya.

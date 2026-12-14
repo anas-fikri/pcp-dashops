@@ -197,6 +197,8 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v52 — keputusan nama (14 Des 2026).** PODR/PODS = Proof of Delivery Receive/Send; status umur 6–9 HK = Lewat SLA. *Verifikasi:* E2E v52 **172/172**, `php artisan test` 11/11, pint lulus.
+
 **v51 — tinjauan ekspor Excel (14 Des 2026).** Lihat `design.md` v51. Diperiksa dengan mengunduh 10 file (Unduh semua, 5 kelompok, 4 modal) dan merekonsiliasi Summary ke sheet AWB: total 5.985, Belum Terkirim 337, Bukan POD Balik 1.105, Sudah balik 3.956, Lewat SLA 247, Kritis 186, Rp 342.384.000 — cocok. *Verifikasi:* E2E v51 **171/171**; cek baru gagal di v50, lulus di v51. axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
 
 **v50 — tinjauan detail AWB (14 Des 2026).** Lihat `design.md` v50. *Verifikasi:* E2E v50 **170/170**; cek baru gagal di v49, lulus di v50. axe 0 (6 kondisi), ESLint 0, `php artisan test` 11/11, pint lulus.
