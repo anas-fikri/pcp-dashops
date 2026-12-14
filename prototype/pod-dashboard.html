@@ -648,6 +648,7 @@ footer { color: var(--muted); font-size: 12px; padding-top: 10px; }
 .mtable td { vertical-align: top; }
 .mtable td.l { white-space: normal; }
 .mtable.no-ret .c-rt { display: none; }
+.mtable.no-dlv :is(th, td):nth-child(3), .mtable.no-dlv :is(th, td):nth-child(5),
 .mtable.no-age :is(th, td):nth-child(3), .mtable.no-age :is(th, td):nth-child(7) { display: none; }
 .mtable th .th-b[data-msort="age"] { white-space: normal; max-width: 9.5em; text-align: right; }
 .mtable .desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
@@ -1467,6 +1468,9 @@ const T = {
   'ks.ret': ['Returned in {m}: {n} ({p}) · {v}', 'Balik di {m}: {n} ({p}) · {v}'], 
   'kx.ret': ['{n} of {b} POD to return', '{n} dari {b} POD balik'],
   'd.pts': ['pts', 'poin'],
+  'm.avgNd': ['Average age since POS', 'Rata-rata umur sejak POS'], 'm.avgNd.tip': ['Working days since the POS date; the parcel has not reached the recipient yet.', 'Hari kerja sejak tanggal POS; paket belum sampai ke penerima.'],
+  'm.ndOld': ['oldest: {a} WD', 'terlama: {a} HK'],
+  'm.ndReq': ['POD return · no return', 'Wajib POD balik · tidak'], 'm.ndReq.tip': ['How many of these will need a POD return once delivered.', 'Berapa yang nanti wajib POD balik setelah terkirim.'],
   'm.ship': ['Average delivery time', 'Rata-rata lama kirim'], 'm.ship.tip': ['Calendar days from POS to delivered. These shipments have no POD return, so there is no POD age.', 'Hari kalender dari POS sampai diterima. Kiriman ini tidak perlu POD balik, jadi tidak ada umur POD.'],
   'm.days': ['days', 'hari'],
   'm.noRetCu': ['Customers · % = share of their deliveries without POD return', 'Customer · % = porsi kirimannya yang bukan POD balik'],
@@ -2440,7 +2444,8 @@ function renderModal(focus) {
 
   // angka ringkas (datar, tanpa kartu)
   const par = node.p ? ctxRows(node.p) : null, bal = node.p && node.p !== 'balik' && pathOf(node.id).includes('balik') ? ctxRows('balik') : null;
-  const ageRows = rows.filter(isRet ? (r => r.req && r.grp === 'S') : isOpen);
+  const ndMode = sp.node === 'ND';
+  const ageRows = rows.filter(isRet ? (r => r.req && r.grp === 'S') : ndMode ? (r => r.age != null) : isOpen);
   const avg = ageRows.length ? ageRows.reduce((s2, r) => s2 + r.age, 0) / ageRows.length : null, over = ageRows.filter(r => r.over).length;
   const I = rows.filter(r => r.scope === 'INTRACITY'), D = rows.filter(r => r.scope !== 'INTRACITY');
   const stat = (k, lbl, tip, val, hint, valTip) => `<div class="mstat" data-k="${k}"><div class="lbl">${tip ? term(lbl, tip) : lbl}</div><div class="val"${valTip ? ` data-tip="${esc(valTip)}"` : ''}>${val}</div><div class="hint">${hint || '&nbsp;'}</div></div>`;
@@ -2453,10 +2458,12 @@ function renderModal(focus) {
       par ? esc(t('m.ofParent', { x: nl(node.p), n: fmt(par.length), v: rp(sumV(par)) })) + (bal ? `<br>${esc(t('m.ofBalik', { p: fp(pct(rows.length, bal.length)) }))}` : '') : esc(t('m.ofAll'))),
     stat('val', t('m.val'), t('m.val.tip'), rp(vRows), rateMode ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(retAll))), x: nl(sp.node) })) : par ? esc(t('m.valOf', { p: fp(pct(vRows, sumV(par))), x: nl(node.p) })) : '', rp(vRows, true)),
     noAge ? stat('age', t('m.ship'), t('m.ship.tip'), `${fday(shipAvg)} <small>${t('m.days')}</small>`) :
+    ndMode ? stat('age', t('m.avgNd'), t('m.avgNd.tip'), `${fday(avg)} <small>${U()}</small>`, ageRows.length ? esc(t('m.ndOld', { a: fmt(Math.max(...ageRows.map(r => r.age))) })) : '') :
     stat('age', t(isRet ? 'm.avgRet' : mixed ? 'm.avgOpen' : 'm.avgAge'), t(isRet ? 'm.avgRet.tip' : 'm.avgAge.tip'), `${fday(avg)} <small>${U()}</small>`,
       ageRows.length && !(isRet && (sp.ot || sp.over)) ? `<span${isRet ? '' : ` data-tip="${esc(t('m.past.tip', { n: fmt(ageRows.filter(r => !r.over && r.sev === 'merah').length) }))}"`}>${t(isRet ? 'm.late' : 'm.past')}: <b>${fmt(over)}</b> (${fp(pct(over, ageRows.length))})</span>` : ''),
     openMode ? stat('crit', L(SEVK.ungu.label), `${L(SEVK.ungu.def)} ${t('m.crit.tip', { m: TARGET.purpleMax })}`, `<span class="t-ungu">${critP == null ? '–' : fp(critP)}</span>`,
       `${esc(t('m.critOf', { n: fmt(critRows.length), v: rp(sumV(critRows)), s: fmt(openAll.length) }))}<br>${critP != null && r1(critP) <= TARGET.purpleMax ? `<b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('m.critOk', { m: TARGET.purpleMax }))}` : `<b class="lg-m" aria-hidden="true">!</b>${esc(t('m.critOver', { p: fp(critP - TARGET.purpleMax).replace('%', ''), m: TARGET.purpleMax }))}`}`) :
+    ndMode ? stat('req', t('m.ndReq'), t('m.ndReq.tip'), `${fmt(rows.filter(r => r.req).length)} · ${fmt(rows.filter(r => !r.req).length)}`, `${rp(sumV(rows.filter(r => r.req)))} · ${rp(sumV(rows.filter(r => !r.req)))}`) :
     isRet && !rateMode ? stat('ot', t('m.rate'), t('m.rate.tip'), otAll == null ? '–' : `<span class="${otAllMet ? 't-ok' : ''}">${fp(otAll)}</span>`,
       esc(t('m.rateOf', { n: fmt(retAll.filter(r => !r.over).length), s: fmt(retAll.length) })) + (otAll == null ? '' : `<br>${otAllMet ? `<b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('m.gapOk', { t: TARGET.ot }))}` : `<b class="lg-m" aria-hidden="true">!</b>${esc(t('m.gap', { p: fp(TARGET.ot - otAll).replace('%', ''), t: TARGET.ot }))}`}`)) :
     stat('scope', `${t('sc.INTRACITY')} · ${t('sc.DOMESTIK')}`, '', `${fmt(I.length)} · ${fmt(D.length)}`, `${rp(sumV(I))} · ${rp(sumV(D))}`),
@@ -2507,7 +2514,7 @@ function renderModal(focus) {
     ${rows.length && why.length ? `<details class="mwhy"${M.why ? ' open' : ''}><summary>${t('m.contrib')}</summary><div class="why">${why.join('')}</div>${critWhy ? `<p class="why-n muted">${esc(t('m.critNote'))}</p>` : ''}</details>` : ''}
     <div class="tools"><input type="search" id="m-q" placeholder="${esc(t('m.search'))}" value="${esc(M.q)}" aria-label="${esc(t('m.search'))}">
       <button type="button" class="btn primary" id="m-export">${t('m.export', { n: fmt(list.length) })}</button></div>
-    <div class="tw"><table class="mtable${rows.every(r => r.ret == null) ? ' no-ret' : ''}${noAge ? ' no-age' : ''}">
+    <div class="tw"><table class="mtable${rows.every(r => r.ret == null) ? ' no-ret' : ''}${noAge ? ' no-age' : ''}${rows.length && rows.every(r => r.dlv == null) ? ' no-dlv' : ''}">
       <thead><tr>${COLS.map(([k, lk, tk, cls]) => `<th class="${['awb', 'br', 'st'].includes(k) ? 'l' : ''} ${cls || ''}" aria-sort="${M.sort === k ? (M.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="th-b" data-msort="${k}"${tk ? ` data-tip="${esc(t(k === 'age' && isRet ? 'col.lead.tip' : tk))}"` : ''}>${t(k === 'age' && isRet ? 'col.lead' : lk)}<span class="arr" aria-hidden="true">${M.sort === k ? (M.dir > 0 ? '▲' : '▼') : ''}</span></button></th>`).join('')}</tr></thead>
       <tbody>${pageRows.map(r => `<tr>
         <td class="l"><button type="button" class="go" data-awb="${r.awb}">${r.awb}</button><span class="desc">${esc(CUST[r.cust].name)}</span></td>

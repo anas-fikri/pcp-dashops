@@ -76,9 +76,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v47–v48: kolom Lama kembali (Sudah Balik); modal Bukan POD Balik — lama kirim, kolom kosong disembunyikan, urut terbaru diterima, % customer",
+        "reason": "v49: modal Belum Terkirim — umur sejak POS (bug '– HK'), wajib POD balik vs tidak, kolom kosong disembunyikan",
         "conformance": "pass",
-        "e2e": "168/168 (suite v48)",
+        "e2e": "169/169 (suite v49)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -130,15 +130,16 @@
         "status_since": true,
         "critical_contributors": true,
         "returned_rate_trend": true,
-        "no_return_view": true
+        "no_return_view": true,
+        "not_delivered_view": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v47–v48: kolom Lama kembali (Sudah Balik); modal Bukan POD Balik — lama kirim, kolom kosong disembunyikan, urut terbaru diterima, % customer",
+        "reason": "v49: modal Belum Terkirim — umur sejak POS (bug '– HK'), wajib POD balik vs tidak, kolom kosong disembunyikan",
         "conformance": "pass",
-        "e2e": "168/168 (suite v48)",
+        "e2e": "169/169 (suite v49)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },
@@ -161,9 +162,9 @@
       "status": "specified",
       "reverified": {
         "date": "2026-12-14",
-        "reason": "v47–v48: kolom Lama kembali (Sudah Balik); modal Bukan POD Balik — lama kirim, kolom kosong disembunyikan, urut terbaru diterima, % customer",
+        "reason": "v49: modal Belum Terkirim — umur sejak POS (bug '– HK'), wajib POD balik vs tidak, kolom kosong disembunyikan",
         "conformance": "pass",
-        "e2e": "168/168 (suite v48)",
+        "e2e": "169/169 (suite v49)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

@@ -434,6 +434,11 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v49 — tinjauan modal "Belum Terkirim" (14 Des 2026)
+- **Bug**: "Rata-rata umur – HK" padahal setiap baris punya umur sejak POS (hingga 76 HK). Penyebab: statistik hanya menghitung POD belum balik. Kini **Rata-rata umur sejak POS** (22 HK) + "terlama: 76 HK".
+- Statistik ke-4 = **Wajib POD balik · tidak** (274 · 63, dengan Rp) — keterangan modal menyebut keduanya, sekarang terlihat berapa yang nanti menambah beban POD balik.
+- Tabel: kolom Status (selalu "Belum Terkirim") dan Delivered (selalu "–") disembunyikan bila semua baris belum terkirim.
+
 ## v48 — tinjauan modal "Bukan POD Balik" (14 Des 2026)
 - Statistik "Rata-rata umur – HK" (selalu kosong: kiriman ini tidak punya umur POD) diganti **Rata-rata lama kirim** (hari kalender POS → diterima).
 - Tabel: kolom **Status** (selalu "Bukan POD Balik") dan **Umur HK** (selalu "–") disembunyikan bila semua baris bukan POD balik; urutan awal = **tanggal diterima terbaru** (dulu urut umur yang kosong semua → urutan acak).
