@@ -909,7 +909,7 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .tp-bn.z { color: var(--muted); }
 .map-boxw { position: relative; min-width: 0; }
 .map-z { position: absolute; top: 0; right: 0; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; background: var(--bg); }
-.map-z button { min-height: 26px; padding: 2px 8px; font-size: var(--t-meta); }
+.map-z button { min-height: 26px; padding: 2px 8px; font-size: var(--t-meta); } .map-z button:disabled { opacity: .4; cursor: default; }
 @media (max-width: 860px) { .map-z { position: static; justify-content: flex-start; margin-bottom: 8px; } }
 .map .pv, .mb path, .mb circle { vector-effect: non-scaling-stroke; }
 .map-tf { margin-bottom: 8px; }
@@ -1390,7 +1390,7 @@ const T = {
   'map.topc': ['Top branches (code)', 'Cabang (kode) terbanyak'],
   'rank.code': ['Branch (CityCode)', 'Cabang (kode CityCode)'],
   'sp.code': ['Branch: {x}', 'Cabang: {x}'],
-  'tp.areas': ['areas T1/T2/Remote {a}', 'area T1/T2/Remote {a}'],
+  'tp.areas': ['coverage areas: {a}', 'area coverage: {a}'],
   'map.code': ['{x} selected: one dot per branch code ({n} codes in this tier)', '{x} dipilih: satu titik per kode cabang ({n} kode di tier ini)'],
   'xl.byCode': ['Per branch (code)', 'Per cabang (kode)'],
   'isl.all': ['All', 'Semua'], 'mlg.size': ['Dot = AWB · colour = age', 'Titik = AWB · warna = umur'], 'mlg.age': ['Colour = age', 'Warna = umur'], 'mlg.prov': ['Shade = AWB per province', 'Arsiran = AWB per provinsi'],
@@ -1899,15 +1899,15 @@ const MAP = { by: new Map(), list: [], max: 1, ver: 0 };
 function brTip(m) {
   const o = MAP.by.get(m), name = brLabel(m);
   if (!o) return `<div class="tp-h"><b>${esc(name)}</b></div><div class="tp-z">${esc(t('map.zero'))}</div>`;
-  const n = o.rows.length, rank = MAP.list.indexOf(o) + 1, kids = groupCount(o.rows, 'dst'), code = brKey() === 'dst', tiers = LEVELS.map(x => [x, o.rows.filter(r => r.lv === x)]), tmax = Math.max(1, ...tiers.map(x => x[1].length));
-  return `<div class="tp-h"><b>${esc(name)}</b>${rank ? `<span class="tp-rk">#${rank} / ${MAP.list.length}</span>` : ''}</div>
+  const n = o.rows.length, rank = (MAP.drawn || []).indexOf(o) + 1, kids = groupCount(o.rows, 'dst'), code = brKey() === 'dst', tiers = LEVELS.map(x => [x, o.rows.filter(r => r.lv === x)]), tmax = Math.max(1, ...tiers.map(x => x[1].length));
+  return `<div class="tp-h"><b>${esc(name)}</b>${rank ? `<span class="tp-rk">#${rank} / ${MAP.drawn.length}</span>` : ''}</div>
     <div class="tp-n"><b>${fmt(n)}</b> AWB <span>${rp(sumV(o.rows))}</span></div>
     <div class="tp-bar"><span class="agestack" style="width:${Math.max(2, (n / MAP.max) * 100)}%">${ageSegs(o.rows)}</span></div>
     <div class="tp-sev">${SEV.map(x => { const k = o.rows.filter(r => r.sev === x.k).length; return `<span class="${k ? '' : 'z'}"><i class="bg-${x.k}"></i>${fmt(k)}</span>`; }).join('')}</div>
-    ${code ? `<div class="tp-bl">${esc(BR[m].reg)} · ${esc(BR[m].main ? t('a.main') : t('m.under', { x: brLabel(BR[m].m) }))} · ${esc(t('tp.areas', { a: BR[m].areas.join(' / ') }))}</div>` : `<div class="tp-bl">${esc(BR[m].reg)} · ${esc(t('tp.kids', { n: fmt(KIDS[m].length), k: fmt(kids.length) }))}</div>
+    ${code ? `<div class="tp-bl">${esc(BR[m].reg)} · ${esc(BR[m].main ? t('a.main') : t('m.under', { x: brLabel(BR[m].m) }))}</div><div class="tp-bl">${esc(t('tp.areas', { a: LEVELS.map((x, i) => [x, BR[m].areas[i]]).filter(x => x[1]).map(([x, k]) => `${fmt(k)} ${t('lvs.' + x)}`).join(' · ') }))}</div>` : `<div class="tp-bl">${esc(BR[m].reg)} · ${esc(t('tp.kids', { n: fmt(KIDS[m].length), k: fmt(kids.length) }))}</div>
     <div class="tp-br">${kids.slice(0, 3).map(([c, k]) => `<span class="tp-bn">${esc(BR[c].name)}${c === m ? '' : ` <small>${esc(c)}</small>`}</span><span class="tp-mini"><span class="agestack" style="width:${(k / kids[0][1]) * 100}%">${ageSegs(o.rows.filter(r => r.dst === c))}</span></span><b>${fmt(k)}</b>`).join('')}</div>`}
-    <div class="tp-bl">${esc(t('tp.tier'))}</div>
-    <div class="tp-br">${tiers.map(([x, rr]) => `<span class="tp-bn${rr.length ? '' : ' z'}">${esc(t('lvs.' + x))}</span><span class="tp-mini">${rr.length ? `<span class="agestack" style="width:${(rr.length / tmax) * 100}%">${ageSegs(rr)}</span>` : ''}</span><b>${fmt(rr.length)}</b>`).join('')}</div>
+    ${code ? '' : `<div class="tp-bl">${esc(t('tp.tier'))}</div>
+    <div class="tp-br">${tiers.map(([x, rr]) => `<span class="tp-bn${rr.length ? '' : ' z'}">${esc(t('lvs.' + x))}</span><span class="tp-mini">${rr.length ? `<span class="agestack" style="width:${(rr.length / tmax) * 100}%">${ageSegs(rr)}</span>` : ''}</span><b>${fmt(rr.length)}</b>`).join('')}</div>`}
     <div class="tp-go">${esc(t('map.click'))}</div>`;
 }
 // zoom per pulau: hanya tampilan (bukan filter); kotak lon/lat
@@ -1941,11 +1941,14 @@ function placeLegend() {
 }
 function renderMap() {
   // tanpa Tier: satu titik per CABANG UTAMA (sub-cabang ikut); Tier dipilih: satu titik per KODE CABANG seperti master coverage
+  // tombol pulau = AWB pada titik di pulau itu (lokasi titik cabang, sama dengan yang tergambar); pulau 0 nonaktif, zoom kembali ke Semua
+  const islN = k => (k ? [...brGroups().values()].filter(o => o.ll && ISL_PROV[k].includes(BR[o.m].p)).reduce((a, o) => a + o.rows.length, 0) : F.filter(NODE.belum.t).length);
+  if (MAPZ && !islN(MAPZ)) MAPZ = '';
   const by = brGroups(), code = brKey() === 'dst', bb = (ISL.find(x => x[0] === MAPZ) || ISL[0])[1];
   const list = [...by.values()].sort((a2, b2) => b2.rows.length - a2.rows.length || sumV(b2.rows) - sumV(a2.rows) || a2.m.localeCompare(b2.m));
   const drawn = list.filter(o => o.ll), off = [...by.values()].filter(o => !o.ll);
   const max = list.length ? list[0].rows.length : 1;
-  MAP.by = by; MAP.list = list; MAP.max = max; MAP.ver++;
+  MAP.by = by; MAP.list = list; MAP.drawn = drawn; MAP.max = max; MAP.ver++;
   const P = ll => [(ll[0] - GEO.lon0) * GEO.k, (GEO.lat0 - ll[1]) * GEO.k];
   let vb = [0, 0, GEO.w, GEO.h];
   if (bb) {   // kotak pulau, diperlebar ke rasio peta supaya tinggi kotak peta tetap
@@ -1995,8 +1998,7 @@ function renderMap() {
   $('#map-note').innerHTML = (offRows.length ? go(code ? { node: 'belum', nomapc: 1 } : { node: 'belum', nomap: 1 }, esc(t('map.none', { n: fmt(offRows.length), v: rp(sumV(offRows)) })), '', offWhy(off)) : '')
     + `<span class="map-sug" data-tip="${esc(t('ru.br.d'))}">${esc(code ? t('map.code', { x: t('lv.' + S.lv), n: fmt(BRANCHES.filter(b => b.areas[LEVELS.indexOf(S.lv)] > 0).length) }) : t('map.sug', { n: MAINS.length }))}</span>`;
   $('#map-top').textContent = `${t(code ? 'map.topc' : 'map.top')}${MAPZ ? ' · ' + t('isl.' + MAPZ) : ''}`;
-  const islN = k => (k ? F.filter(NODE.belum.t).filter(r => ISL_PROV[k].includes(pOf(r))) : F.filter(NODE.belum.t)).length;
-  $('#map-z').innerHTML = ISL.map(([k]) => `<button type="button" data-zoom="${k}" aria-pressed="${MAPZ === k}">${esc(t(k ? 'isl.' + k : 'isl.all'))} <small class="mz-n">${fmt(islN(k))}</small></button>`).join('');
+  $('#map-z').innerHTML = ISL.map(([k]) => `<button type="button" data-zoom="${k}" aria-pressed="${MAPZ === k}"${k && !islN(k) ? ' disabled' : ''}>${esc(t(k ? 'isl.' + k : 'isl.all'))} <small class="mz-n">${fmt(islN(k))}</small></button>`).join('');
   // legenda dibaca langsung di peta: ukuran titik (AWB), warna (umur), arsiran provinsi (AWB per provinsi)
   const ppu = wpx / vb[2], rPx = f => Math.max(2.5, (3 + 13 * Math.sqrt(f)) * bs * ppu), sizes = [1, .25, .04].map(f => ({ f, n: Math.max(1, Math.round(max * f)) })).filter((x, i, a) => !i || x.n < a[i - 1].n);
   $('#map-lg').innerHTML = `<div class="ml-r"><span class="ml-k">${esc(t('mlg.size'))}</span><span class="ml-ag">${SEV.map(x => `<i class="sq bg-${x.k}" title="${esc(L(x.label))}"></i>`).join('')}</span>${sizes.map(x => `<span class="ml-s"><i style="width:${(rPx(x.n / max) * 2).toFixed(1)}px;height:${(rPx(x.n / max) * 2).toFixed(1)}px"></i>${fmt(x.n)}</span>`).join('')}</div>

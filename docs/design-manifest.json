@@ -75,7 +75,8 @@
         "present_title_vs_desc": true,
         "numbers_linked_across_levels": true,
         "official_main_branches": true,
-        "tier1_main_only": true
+        "tier1_main_only": true,
+        "island_follows_tier": true
       },
       "conformance": "pass",
       "status": "specified",

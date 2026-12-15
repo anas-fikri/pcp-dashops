@@ -434,6 +434,12 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v58 — tombol pulau mengikuti Tier; tooltip peta dirapikan (15 Des 2026)
+- **Tombol pulau** kini menghitung AWB **pada titik yang tergambar di pulau itu** (lokasi titik cabang), bukan provinsi tujuan AWB. Jumlah semua pulau = jumlah titik di peta, di setiap Tier. Sebelumnya mis. Remote Area: Sulawesi 3 padahal tidak ada titik di Sulawesi; Tier 2: Nusa Tenggara 15 padahal titiknya 13.
+- **Pulau bernilai 0 dinonaktifkan** (pudar, tidak bisa diklik). Bila pulau yang sedang dibuka menjadi 0 setelah Tier diganti, zoom kembali ke Semua.
+- Arsiran provinsi tetap memakai provinsi tujuan AWB (beda makna: "di mana penerimanya", bukan "cabang mana yang menanggung").
+- **Tooltip titik**: peringkat dihitung dari titik di peta (#1 / 41, bukan / 42 yang ikut menghitung "belum ditentukan"). Saat Tier dipilih: blok "Per tier area tujuan" dihilangkan (selalu hanya satu tier berisi), dan "area T1/T2/Remote 46 / 0 / 0" diganti kalimat "area coverage: 46 Tier 1" — hanya tier yang ada.
+
 ## v57 — Tier 1 = cabang utama resmi saja; legenda peta tidak menutupi titik (15 Des 2026)
 - **Tier dipetakan dari jenis kode cabang**, bukan lagi dari tier area di coverage: **Tier 1 · cabang utama = 41 kode resmi** (semua area kota/kabupatennya ikut Tier 1), **Tier 2 = 420 kode lainnya**, **Remote Area = 63 kode** (tetap dari coverage). Sebelumnya 78 kode punya area Tier 1 sehingga Tier 1 di peta tampak "banyak banget".
 - Label filter: "Tier 1 · cabang utama (41)"; catatan peta menyebut jumlah kode di tier terpilih; tooltip judul peta & filter Tier menjelaskan aturan baru.
