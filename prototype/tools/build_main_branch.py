@@ -8,7 +8,8 @@ Aturan (v29, SEMENTARA sampai daftar resmi diterima):
   (49 kode pada coverage_area_20260123.xlsx). Induknya diri sendiri. Tanda `mk: 1` disimpan di master,
   jadi xlsx hanya perlu diberikan sekali; tanpa xlsx dipakai tanda yang sudah ada.
 - DAFTAR RESMI diutamakan: prototype/data/cabang-utama.csv dengan kolom `kode_cabang,kode_cabang_utama`
-  (baris lain diabaikan). Kode cabang utama di daftar resmi harus termasuk cabang utama di atas.
+  (dibuat oleh import_cabang_utama.py dari master grup origin). Bila ada, SEMUA kode_cabang_utama di daftar itu
+  menjadi cabang utama (menggantikan aturan mayoritas "Cabang" di atas).
 - Tanpa daftar resmi: cabang utama TERDEKAT (jarak garis lurus antar titik kabupaten) di region yang sama;
   bila region itu tidak punya cabang utama, terdekat di semua region. Ditandai `usulan`.
 - Tanpa koordinat dan tanpa daftar resmi: `?` (belum ditentukan).
@@ -64,6 +65,19 @@ def main():
             b.pop("mk", None)
             if b["c"] in keep:
                 b["mk"] = 1
+    official_mains = set()
+    if OFFICIAL.exists():   # daftar resmi menentukan SIAPA cabang utama (v56: master grup origin)
+        with OFFICIAL.open(newline="", encoding="utf-8-sig") as f:
+            official_mains = {(r.get("kode_cabang_utama") or "").strip().upper() for r in csv.DictReader(f)} & set(by)
+        with OFFICIAL.open(newline="", encoding="utf-8-sig") as f:
+            names = {(r.get("kode_cabang_utama") or "").strip().upper(): (r.get("nama_cabang_utama") or "").strip() for r in csv.DictReader(f)}
+        for b in master:
+            b.pop("mk", None)
+            if b["c"] in official_mains:
+                b["mk"] = 1
+                if names.get(b["c"]):
+                    b.setdefault("n0", b["n"])          # nama asal coverage disimpan
+                    b["n"] = names[b["c"]]              # nama cabang utama resmi
     mains = [b for b in master if b.get("mk")]
     if not mains:
         sys.exit("Belum ada tanda cabang utama (mk): jalankan sekali dengan path coverage_area.xlsx")

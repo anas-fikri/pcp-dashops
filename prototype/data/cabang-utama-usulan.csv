@@ -1,192 +1,192 @@
 kode_cabang,nama_cabang,region,jenis,kode_cabang_utama_usulan,nama_cabang_utama_usulan,cara,jarak_km,kode_cabang_utama_resmi
-CIN,Cilegon,DKI JAKARTA,anggota,JKT,Jakarta,usulan,93,
-JKT,Jakarta,DKI JAKARTA,utama,JKT,Jakarta,sendiri,,
+CIN,Cilegon,DKI JAKARTA,anggota,JKT,Jakarta,resmi,,JKT
+JKT,Jakarta,DKI JAKARTA,utama,JKT,Jakarta,resmi,,JKT
 PGG,Pandeglang,DKI JAKARTA,anggota,JKT,Jakarta,usulan,123,
 RKB,Lebak,DKI JAKARTA,anggota,JKT,Jakarta,usulan,78,
-SER,Serang,DKI JAKARTA,anggota,JKT,Jakarta,usulan,74,
+SER,Serang,DKI JAKARTA,anggota,JKT,Jakarta,resmi,,JKT
 PND,Langkaplancar,JABASRA,anggota,?,,belum,,
-BOG,Bogor,JABASRA,utama,BOG,Bogor,sendiri,,
-CBN,Cirebon,JABASRA,anggota,BOG,Bogor,usulan,198,
-CTT,Tangerang Selatan,JABASRA,anggota,BOG,Bogor,usulan,48,
-IDM,Indramayu,JABASRA,anggota,BOG,Bogor,usulan,155,
-MJL,Majalengka,JABASRA,anggota,BOG,Bogor,usulan,167,
-TRG,Tangerang,JABASRA,anggota,BOG,Bogor,usulan,48,
-KNG,Kuningan,JABASRA,anggota,MKD,Magelang,usulan,192,
-MKD,Magelang,JABASRA,utama,MKD,Magelang,sendiri,,
-BDO,Bandung,JABATENG,utama,BDO,Bandung,sendiri,,
-CJR,Cianjur,JABATENG,anggota,BDO,Bandung,usulan,44,
-GRT,Garut,JABATENG,anggota,BDO,Bandung,usulan,48,
-NPH,Bandung Barat,JABATENG,anggota,BDO,Bandung,usulan,0,
-SMD,Sumedang,JABATENG,anggota,BDO,Bandung,usulan,54,
-BKA,Bekasi,JABATENG,utama,BKA,Bekasi,sendiri,,
-BBS,Brebes,JABATENG,anggota,CXP,Cilacap,usulan,48,
-BJR,Banjar,JABATENG,anggota,CXP,Cilacap,usulan,39,
-CMS,Ciamis,JABATENG,anggota,CXP,Cilacap,usulan,47,
-CXP,Cilacap,JABATENG,utama,CXP,Cilacap,sendiri,,
-TSY,Tasikmalaya,JABATENG,anggota,CXP,Cilacap,usulan,76,
-DPK,Depok,JABATENG,utama,DPK,Depok,sendiri,,
-SUK,Sukabumi,JABATENG,anggota,DPK,Depok,usulan,62,
-IBL,Bantul,JABATENG,utama,IBL,Bantul,sendiri,,
-JOG,Yogyakarta,JABATENG,utama,JOG,Yogyakarta,sendiri,,
-KLN,Klaten,JABATENG,utama,KLN,Klaten,sendiri,,
-KWA,Karawang,JABATENG,utama,KWA,Karawang,sendiri,,
-PUR,Purwakarta,JABATENG,anggota,KWA,Karawang,usulan,38,
-SBA,Subang,JABATENG,anggota,KWA,Karawang,usulan,49,
-BNR,Banjarnegara,JABATENG,anggota,PBG,Purbalingga,usulan,28,
-KBM,Kebumen,JABATENG,anggota,PBG,Purbalingga,usulan,44,
-PBG,Purbalingga,JABATENG,utama,PBG,Purbalingga,sendiri,,
-PEX,Pekalongan,JABATENG,anggota,PBG,Purbalingga,usulan,56,
-PML,Pemalang,JABATENG,anggota,PBG,Purbalingga,usulan,32,
-TEG,Tegal,JABATENG,anggota,PBG,Purbalingga,usulan,60,
-PWT,Banyumas,JABATENG,utama,PWT,Banyumas,sendiri,,
-SMN,Sleman,JABATENG,utama,SMN,Sleman,sendiri,,
-BLA,Blora,JABATENG,anggota,SOC,Surakarta /solo,usulan,82,
-BYL,Gladagsari,JABATENG,anggota,SOC,Surakarta /solo,usulan,25,
-KDS,Kudus,JABATENG,anggota,SOC,Surakarta /solo,usulan,84,
-KRG,Karanganyar,JABATENG,anggota,SOC,Surakarta /solo,usulan,22,
-PTI,Pati,JABATENG,anggota,SOC,Surakarta /solo,usulan,93,
-PWD,Grobogan,JABATENG,anggota,SOC,Surakarta /solo,usulan,50,
-REM,Rembang,JABATENG,anggota,SOC,Surakarta /solo,usulan,112,
-SGN,Sragen,JABATENG,anggota,SOC,Surakarta /solo,usulan,25,
-SOC,Surakarta /solo,JABATENG,utama,SOC,Surakarta /solo,sendiri,,
-SUO,Sukoharjo,JABATENG,anggota,SOC,Surakarta /solo,usulan,15,
-BTG,Batang,JABATENG,anggota,TMG,Temanggung,usulan,40,
-DMK,Demak,JABATENG,anggota,TMG,Temanggung,usulan,66,
-JEP,Jepara,JABATENG,anggota,TMG,Temanggung,usulan,104,
-KDL,Kendal,JABATENG,anggota,TMG,Temanggung,usulan,25,
-SLT,Salatiga,JABATENG,anggota,TMG,Temanggung,usulan,40,
-SRG,Semarang,JABATENG,anggota,TMG,Temanggung,usulan,38,
-TMG,Temanggung,JABATENG,utama,TMG,Temanggung,sendiri,,
-WSB,Wonosobo,JABATENG,anggota,TMG,Temanggung,usulan,31,
-PWR,Purworejo,JABATENG,anggota,WAT,Kulon Progo,usulan,26,
-WAT,Kulon Progo,JABATENG,utama,WAT,Kulon Progo,sendiri,,
-WNG,Wonogiri,JABATENG,anggota,WON,Gunung Kidul,usulan,43,
-WON,Gunung Kidul,JABATENG,utama,WON,Gunung Kidul,sendiri,,
-MBY,Nagekeo,JATIMBARA,anggota,?,,belum,,
+IDM,Indramayu,JABASRA,anggota,BDO,Bandung,resmi,,BDO
+MJL,Majalengka,JABASRA,anggota,BDO,Bandung,resmi,,BDO
+CBN,Cirebon,JABASRA,utama,CBN,Cirebon,resmi,,CBN
+CTT,Tangerang Selatan,JABASRA,anggota,CBN,Cirebon,usulan,230,
+KNG,Kuningan,JABASRA,anggota,CBN,Cirebon,usulan,29,
+BOG,Bogor,JABASRA,anggota,JKT,Jakarta,resmi,,JKT
+TRG,Tangerang,JABASRA,anggota,JKT,Jakarta,resmi,,JKT
+MKD,Magelang,JABASRA,anggota,JOG,Yogyakarta,resmi,,JOG
+BDO,Bandung,JABATENG,utama,BDO,Bandung,resmi,,BDO
+BJR,Banjar,JABATENG,anggota,BDO,Bandung,usulan,120,
+CJR,Cianjur,JABATENG,anggota,BDO,Bandung,resmi,,BDO
+CMS,Ciamis,JABATENG,anggota,BDO,Bandung,usulan,114,
+GRT,Garut,JABATENG,anggota,BDO,Bandung,resmi,,BDO
+NPH,Bandung Barat,JABATENG,anggota,BDO,Bandung,resmi,,BDO
+PUR,Purwakarta,JABATENG,anggota,BDO,Bandung,resmi,,BDO
+SMD,Sumedang,JABATENG,anggota,BDO,Bandung,resmi,,BDO
+TSY,Tasikmalaya,JABATENG,anggota,BDO,Bandung,resmi,,BDO
+BKA,Bekasi,JABATENG,anggota,JKT,Jakarta,resmi,,JKT
+DPK,Depok,JABATENG,anggota,JKT,Jakarta,resmi,,JKT
+KWA,Karawang,JABATENG,anggota,JKT,Jakarta,resmi,,JKT
+SBA,Subang,JABATENG,anggota,JKT,Jakarta,resmi,,JKT
+SUK,Sukabumi,JABATENG,anggota,JKT,Jakarta,resmi,,JKT
+BNR,Banjarnegara,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+CXP,Cilacap,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+IBL,Bantul,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+JOG,Yogyakarta,JABATENG,utama,JOG,Yogyakarta,resmi,,JOG
+KBM,Kebumen,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+KLN,Klaten,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+PBG,Purbalingga,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+PWR,Purworejo,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+PWT,Banyumas,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+SMN,Sleman,JABATENG,anggota,JOG,Yogyakarta,usulan,10,
+TMG,Temanggung,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+WAT,Kulon Progo,JABATENG,anggota,JOG,Yogyakarta,usulan,22,
+WON,Gunung Kidul,JABATENG,anggota,JOG,Yogyakarta,usulan,34,
+WSB,Wonosobo,JABATENG,anggota,JOG,Yogyakarta,resmi,,JOG
+BYL,Gladagsari,JABATENG,anggota,SOC,Surakarta (Solo),resmi,,SOC
+KRG,Karanganyar,JABATENG,anggota,SOC,Surakarta (Solo),resmi,,SOC
+SGN,Sragen,JABATENG,anggota,SOC,Surakarta (Solo),resmi,,SOC
+SOC,Surakarta (Solo),JABATENG,utama,SOC,Surakarta (Solo),resmi,,SOC
+SUO,Sukoharjo,JABATENG,anggota,SOC,Surakarta (Solo),resmi,,SOC
+WNG,Wonogiri,JABATENG,anggota,SOC,Surakarta (Solo),resmi,,SOC
+BBS,Brebes,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+BLA,Blora,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+BTG,Batang,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+DMK,Demak,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+JEP,Jepara,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+KDL,Kendal,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+KDS,Kudus,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+PEX,Pekalongan,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+PML,Pemalang,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+PTI,Pati,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+PWD,Grobogan,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+REM,Rembang,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+SLT,Salatiga,JABATENG,anggota,SRG,Semarang,resmi,,SRG
+SRG,Semarang,JABATENG,utama,SRG,Semarang,resmi,,SRG
+TEG,Tegal,JABATENG,anggota,SRG,Semarang,resmi,,SRG
 SBB,Sabu Raijua,JATIMBARA,anggota,?,,belum,,
-ABU,Belu,JATIMBARA,anggota,AMI,Mataram,usulan,972,
-AMI,Mataram,JATIMBARA,utama,AMI,Mataram,sendiri,,
-BAA,Rote Ndao,JATIMBARA,anggota,AMI,Mataram,usulan,805,
-BJW,Ngada,JATIMBARA,anggota,AMI,Mataram,usulan,550,
-BMU,Bima,JATIMBARA,anggota,AMI,Mataram,usulan,272,
-BRG,Manggarai Timur,JATIMBARA,anggota,AMI,Mataram,usulan,462,
+AMI,Mataram,JATIMBARA,utama,AMI,Mataram,resmi,,AMI
+BMU,Bima,JATIMBARA,anggota,AMI,Mataram,resmi,,AMI
 DPU,Dompu,JATIMBARA,anggota,AMI,Mataram,usulan,234,
-ENE,Ende,JATIMBARA,anggota,AMI,Mataram,usulan,616,
 GRG,Lombok Barat,JATIMBARA,anggota,AMI,Mataram,usulan,11,
-KBH,Alor,JATIMBARA,anggota,AMI,Mataram,usulan,930,
-KFM,Timor Tengah Utara,JATIMBARA,anggota,AMI,Mataram,usulan,933,
-KOE,Kupang,JATIMBARA,anggota,AMI,Mataram,usulan,841,
-LBJ,Manggarai Barat,JATIMBARA,anggota,AMI,Mataram,usulan,462,
-LKA,Flores Timur,JATIMBARA,anggota,AMI,Mataram,usulan,752,
-LWE,Lembata,JATIMBARA,anggota,AMI,Mataram,usulan,817,
-MOF,Sikka,JATIMBARA,anggota,AMI,Mataram,usulan,681,
-PYA,Lombok Tengah,JATIMBARA,anggota,AMI,Mataram,usulan,25,
-RTG,Manggarai,JATIMBARA,anggota,AMI,Mataram,usulan,462,
-SBW,Sumbawa,JATIMBARA,anggota,AMI,Mataram,usulan,138,
-SEL,Lombok Timur,JATIMBARA,anggota,AMI,Mataram,usulan,47,
-SOE,Timor Tengah Selatan,JATIMBARA,anggota,AMI,Mataram,usulan,919,
-TJN,Lombok Utara,JATIMBARA,anggota,AMI,Mataram,usulan,11,
-TLW,Sumbawa Barat,JATIMBARA,anggota,AMI,Mataram,usulan,138,
-TMC,Sumba Barat Daya,JATIMBARA,anggota,AMI,Mataram,usulan,382,
+PYA,Lombok Tengah,JATIMBARA,anggota,AMI,Mataram,resmi,,AMI
+SBW,Sumbawa,JATIMBARA,anggota,AMI,Mataram,resmi,,AMI
+SEL,Lombok Timur,JATIMBARA,anggota,AMI,Mataram,resmi,,AMI
+TJN,Lombok Utara,JATIMBARA,anggota,AMI,Mataram,resmi,,AMI
+TLW,Sumbawa Barat,JATIMBARA,anggota,AMI,Mataram,resmi,,AMI
 WBL,Sumba Tengah,JATIMBARA,anggota,AMI,Mataram,usulan,382,
-WGP,Sumba Timur,JATIMBARA,anggota,AMI,Mataram,usulan,477,
-WKB,Sumba Barat,JATIMBARA,anggota,AMI,Mataram,usulan,382,
-BTU,Batu,JATIMBARA,utama,BTU,Batu,sendiri,,
-MLG,Malang,JATIMBARA,anggota,BTU,Batu,usulan,19,
 BLI,Bangli,JATIMBARA,anggota,DPS,Denpasar,usulan,44,
-DPS,Denpasar,JATIMBARA,utama,DPS,Denpasar,sendiri,,
-IGR,Gianyar,JATIMBARA,anggota,DPS,Denpasar,usulan,22,
+DPS,Denpasar,JATIMBARA,utama,DPS,Denpasar,resmi,,DPS
+IGR,Gianyar,JATIMBARA,anggota,DPS,Denpasar,resmi,,DPS
 KRA,Karangasem,JATIMBARA,anggota,DPS,Denpasar,usulan,47,
-MGW,Badung,JATIMBARA,anggota,DPS,Denpasar,usulan,10,
-NGA,Jembrana,JATIMBARA,anggota,DPS,Denpasar,usulan,72,
-SGR,Buleleng,JATIMBARA,anggota,DPS,Denpasar,usulan,59,
+MGW,Badung,JATIMBARA,anggota,DPS,Denpasar,resmi,,DPS
+NGA,Jembrana,JATIMBARA,anggota,DPS,Denpasar,resmi,,DPS
+SGR,Buleleng,JATIMBARA,anggota,DPS,Denpasar,resmi,,DPS
 SRP,Klungkung,JATIMBARA,anggota,DPS,Denpasar,usulan,30,
-TAB,Tabanan,JATIMBARA,anggota,DPS,Denpasar,usulan,31,
-GSK,Gresik,JATIMBARA,utama,GSK,Gresik,sendiri,,
-LMG,Lamongan,JATIMBARA,anggota,GSK,Gresik,usulan,37,
-TBN,Tuban,JATIMBARA,anggota,GSK,Gresik,usulan,74,
-BDW,Bondowoso,JATIMBARA,anggota,JEM,Jember,usulan,45,
-BYW,Banyuwangi,JATIMBARA,anggota,JEM,Jember,usulan,62,
-JEM,Jember,JATIMBARA,utama,JEM,Jember,sendiri,,
-LMJ,Lumajang,JATIMBARA,anggota,JEM,Jember,usulan,59,
-SIT,Situbondo,JATIMBARA,anggota,JEM,Jember,usulan,65,
-SUM,Sumenep,JATIMBARA,anggota,JEM,Jember,usulan,164,
-BOJ,Bojonegoro,JATIMBARA,anggota,KDR,Kediri,usulan,71,
-JBG,Jombang,JATIMBARA,anggota,KDR,Kediri,usulan,37,
-KDR,Kediri,JATIMBARA,utama,KDR,Kediri,sendiri,,
-KNR,Blitar,JATIMBARA,anggota,KDR,Kediri,usulan,37,
-MAD,Madiun,JATIMBARA,anggota,KDR,Kediri,usulan,65,
-MGT,Magetan,JATIMBARA,anggota,KDR,Kediri,usulan,82,
-NGW,Ngawi,JATIMBARA,anggota,KDR,Kediri,usulan,93,
-NJK,Nganjuk,JATIMBARA,anggota,KDR,Kediri,usulan,30,
-PCT,Pacitan,JATIMBARA,anggota,KDR,Kediri,usulan,105,
-PON,Ponorogo,JATIMBARA,anggota,KDR,Kediri,usulan,66,
-TGK,Trenggalek,JATIMBARA,anggota,KDR,Kediri,usulan,63,
-TLG,Tulungagung,JATIMBARA,anggota,KDR,Kediri,usulan,39,
-MJK,Mojokerto,JATIMBARA,anggota,SDJ,Sidoarjo,usulan,29,
-PAZ,Pasuruan,JATIMBARA,anggota,SDJ,Sidoarjo,usulan,32,
-PRO,Probolinggo,JATIMBARA,anggota,SDJ,Sidoarjo,usulan,67,
-SDJ,Sidoarjo,JATIMBARA,utama,SDJ,Sidoarjo,sendiri,,
-BKL,Bangkalan,JATIMBARA,anggota,SUB,Surabaya,usulan,35,
-PMK,Pamekasan,JATIMBARA,anggota,SUB,Surabaya,usulan,89,
-SPG,Sampang,JATIMBARA,anggota,SUB,Surabaya,usulan,65,
-SUB,Surabaya,JATIMBARA,utama,SUB,Surabaya,sendiri,,
-MPW,Mempawah,KALIMANTAN,anggota,?,,belum,,
+TAB,Tabanan,JATIMBARA,anggota,DPS,Denpasar,resmi,,DPS
+ABU,Belu,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+BAA,Rote Ndao,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+BJW,Ngada,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+BRG,Manggarai Timur,JATIMBARA,anggota,KOE,Kupang,usulan,403,
+ENE,Ende,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+KBH,Alor,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+KFM,Timor Tengah Utara,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+KOE,Kupang,JATIMBARA,utama,KOE,Kupang,resmi,,KOE
+LBJ,Manggarai Barat,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+LKA,Flores Timur,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+LWE,Lembata,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+MBY,Nagekeo,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+MOF,Sikka,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+RTG,Manggarai,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+SOE,Timor Tengah Selatan,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+TMC,Sumba Barat Daya,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+WGP,Sumba Timur,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+WKB,Sumba Barat,JATIMBARA,anggota,KOE,Kupang,resmi,,KOE
+BTU,Batu,JATIMBARA,anggota,MLG,Malang,usulan,19,
+MLG,Malang,JATIMBARA,utama,MLG,Malang,resmi,,MLG
+TGK,Trenggalek,JATIMBARA,anggota,MLG,Malang,usulan,113,
+BDW,Bondowoso,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+BKL,Bangkalan,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+BOJ,Bojonegoro,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+BYW,Banyuwangi,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+GSK,Gresik,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+JBG,Jombang,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+JEM,Jember,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+KDR,Kediri,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+KNR,Blitar,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+LMG,Lamongan,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+LMJ,Lumajang,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+MAD,Madiun,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+MGT,Magetan,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+MJK,Mojokerto,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+NGW,Ngawi,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+NJK,Nganjuk,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+PAZ,Pasuruan,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+PCT,Pacitan,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+PMK,Pamekasan,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+PON,Ponorogo,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+PRO,Probolinggo,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+SDJ,Sidoarjo,JATIMBARA,anggota,SUB,Surabaya,usulan,19,
+SIT,Situbondo,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+SPG,Sampang,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+SUB,Surabaya,JATIMBARA,utama,SUB,Surabaya,resmi,,SUB
+SUM,Sumenep,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+TBN,Tuban,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
+TLG,Tulungagung,JATIMBARA,anggota,SUB,Surabaya,resmi,,SUB
 PRN,Balangan,KALIMANTAN,anggota,?,,belum,,
 SED,Sekadau,KALIMANTAN,anggota,?,,belum,,
-SGT,Sangatta,KALIMANTAN,anggota,?,,belum,,
 SKD,Kayong Utara,KALIMANTAN,anggota,?,,belum,,
-TDP,Betayau,KALIMANTAN,anggota,?,,belum,,
-BDJ,Banjarmasin,KALIMANTAN,utama,BDJ,Banjarmasin,sendiri,,
-MHA,Barito Kuala,KALIMANTAN,anggota,BDJ,Banjarmasin,usulan,28,
-MTP,Banjar,KALIMANTAN,anggota,BDJ,Banjarmasin,usulan,804,
-MTW,Lahei,KALIMANTAN,anggota,BDJ,Banjarmasin,usulan,28,
-BEG,Kutai Timur,KALIMANTAN,utama,BEG,Kutai Timur,sendiri,,
-BEJ,Berau,KALIMANTAN,anggota,BEG,Kutai Timur,usulan,100,
-MLN,Malinau,KALIMANTAN,anggota,BEG,Kutai Timur,usulan,229,
-AMT,Hulu Sungai Utara,KALIMANTAN,anggota,BJB,Banjarbaru,usulan,144,
-BJB,Banjarbaru,KALIMANTAN,utama,BJB,Banjarbaru,sendiri,,
-BLN,Tanah Bumbu,KALIMANTAN,anggota,BJB,Banjarbaru,usulan,94,
-BRB,Hulu Sungai Tengah,KALIMANTAN,anggota,BJB,Banjarbaru,usulan,118,
-KBR,Site Taurung,KALIMANTAN,anggota,BJB,Banjarbaru,usulan,41,
-KGN,Hulu Sungai Selatan,KALIMANTAN,anggota,BJB,Banjarbaru,usulan,94,
-NGP,Melawi,KALIMANTAN,anggota,BJB,Banjarbaru,usulan,41,
-PLI,Tanah Laut,KALIMANTAN,anggota,BJB,Banjarbaru,usulan,41,
-RTA,Tapin,KALIMANTAN,anggota,BJB,Banjarbaru,usulan,68,
-BON,Bontang,KALIMANTAN,utama,BON,Bontang,sendiri,,
-TGO,Ibu KOTA Negara (ikn),KALIMANTAN,anggota,BON,Bontang,usulan,88,
-BPN,Balikpapan,KALIMANTAN,utama,BPN,Balikpapan,sendiri,,
-BEK,Bengkayang,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,561,
-BNT,Barito Selatan,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,122,
-KKA,Kapuas,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,63,
-KKN,Gunung Mas,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,98,
+BDJ,Banjarmasin,KALIMANTAN,utama,BDJ,Banjarmasin,resmi,,BDJ
+BJB,Banjarbaru,KALIMANTAN,anggota,BDJ,Banjarmasin,resmi,,BDJ
+BLN,Tanah Bumbu,KALIMANTAN,anggota,BDJ,Banjarmasin,resmi,,BDJ
+BRB,Hulu Sungai Tengah,KALIMANTAN,anggota,BDJ,Banjarmasin,resmi,,BDJ
+KBR,Site Taurung,KALIMANTAN,anggota,BDJ,Banjarmasin,resmi,,BDJ
+MTP,Banjar,KALIMANTAN,anggota,BDJ,Banjarmasin,resmi,,BDJ
+PLI,Tanah Laut,KALIMANTAN,anggota,BDJ,Banjarmasin,resmi,,BDJ
+BEJ,Berau,KALIMANTAN,utama,BEJ,Berau,resmi,,BEJ
+BEG,Kutai Timur,KALIMANTAN,anggota,BPN,Balikpapan,resmi,,BPN
+BON,Bontang,KALIMANTAN,anggota,BPN,Balikpapan,resmi,,BPN
+BPN,Balikpapan,KALIMANTAN,utama,BPN,Balikpapan,resmi,,BPN
+PNJ,Penajam Paser Utara,KALIMANTAN,anggota,BPN,Balikpapan,resmi,,BPN
+SDW,Kutai Barat,KALIMANTAN,anggota,BPN,Balikpapan,resmi,,BPN
+SGT,Sangatta,KALIMANTAN,anggota,BPN,Balikpapan,resmi,,BPN
+TGT,Paser,KALIMANTAN,anggota,BPN,Balikpapan,resmi,,BPN
+AMT,Hulu Sungai Utara,KALIMANTAN,anggota,MTW,Barito Utara (Muara Teweh),usulan,124,
+KGN,Hulu Sungai Selatan,KALIMANTAN,anggota,MTW,Barito Utara (Muara Teweh),usulan,77,
+MHA,Barito Kuala,KALIMANTAN,anggota,MTW,Barito Utara (Muara Teweh),usulan,0,
+MTW,Barito Utara (Muara Teweh),KALIMANTAN,utama,MTW,Barito Utara (Muara Teweh),resmi,,MTW
+RTA,Tapin,KALIMANTAN,anggota,MTW,Barito Utara (Muara Teweh),usulan,52,
+TJG,Tabalong,KALIMANTAN,anggota,MTW,Barito Utara (Muara Teweh),resmi,,MTW
+BNT,Barito Selatan,KALIMANTAN,anggota,PKY,Palangkaraya,resmi,,PKY
+KKA,Kapuas,KALIMANTAN,anggota,PKY,Palangkaraya,resmi,,PKY
+KKN,Gunung Mas,KALIMANTAN,anggota,PKY,Palangkaraya,resmi,,PKY
 KLP,Seruyan,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,185,
 KSN,Katingan,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,80,
-KTG,Site Kebun Singkup,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,361,
-NBA,Landak,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,514,
-NGB,Lamandau,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,272,
-PKN,Kotawaringin Barat,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,234,
-PKY,Palangkaraya,KALIMANTAN,utama,PKY,Palangkaraya,sendiri,,
-PNK,Pontianak,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,507,
+PKN,Kotawaringin Barat,KALIMANTAN,anggota,PKY,Palangkaraya,resmi,,PKY
+PKY,Palangkaraya,KALIMANTAN,utama,PKY,Palangkaraya,resmi,,PKY
 PPS,Pulang Pisau,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,89,
-PRC,Murung Raya,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,206,
+PRC,Murung Raya,KALIMANTAN,anggota,PKY,Palangkaraya,resmi,,PKY
 PSU,Kapuas Hulu,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,312,
-SBS,Sambas,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,608,
-SGU,Sanggau,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,415,
 SKR,Sukamara,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,299,
-SKW,Singkawang,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,605,
-SMQ,Kotawaringin Timur,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,124,
-SQG,Sintang,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,273,
-SRY,Kubu Raya,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,206,
-TML,Barito Timur,KALIMANTAN,anggota,PKY,Palangkaraya,usulan,149,
-SRI,Sungai Pinang,KALIMANTAN,utama,SRI,Sungai Pinang,sendiri,,
-PNJ,Penajam Paser Utara,KALIMANTAN,anggota,TGT,Paser,usulan,0,
-SDW,Kutai Barat,KALIMANTAN,anggota,TGT,Paser,usulan,210,
-TGT,Paser,KALIMANTAN,utama,TGT,Paser,sendiri,,
-TJG,Tabalong,KALIMANTAN,anggota,TGT,Paser,usulan,145,
-NNX,Sei Menggaris,KALIMANTAN,anggota,TRK,Tarakan,usulan,125,
-TJS,Bulungan /bulongan,KALIMANTAN,anggota,TRK,Tarakan,usulan,75,
-TRK,Tarakan,KALIMANTAN,utama,TRK,Tarakan,sendiri,,
+SMQ,Kotawaringin Timur,KALIMANTAN,anggota,PKY,Palangkaraya,resmi,,PKY
+TML,Barito Timur,KALIMANTAN,anggota,PKY,Palangkaraya,resmi,,PKY
+BEK,Bengkayang,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+KTG,Site Kebun Singkup,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+MPW,Mempawah,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+NBA,Landak,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+NGB,Lamandau,KALIMANTAN,anggota,PNK,Pontianak,usulan,262,
+NGP,Melawi,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+PNK,Pontianak,KALIMANTAN,utama,PNK,Pontianak,resmi,,PNK
+SBS,Sambas,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+SGU,Sanggau,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+SKW,Singkawang,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+SQG,Sintang,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+SRY,Kubu Raya,KALIMANTAN,anggota,PNK,Pontianak,resmi,,PNK
+SRI,Samarinda,KALIMANTAN,utama,SRI,Samarinda,resmi,,SRI
+TGO,Kutai Kartanegara,KALIMANTAN,utama,TGO,Kutai Kartanegara,resmi,,TGO
+MLN,Malinau,KALIMANTAN,anggota,TRK,Tarakan,resmi,,TRK
+NNX,Sei Menggaris,KALIMANTAN,anggota,TRK,Tarakan,resmi,,TRK
+TDP,Betayau,KALIMANTAN,anggota,TRK,Tarakan,resmi,,TRK
+TJS,Bulungan /bulongan,KALIMANTAN,anggota,TRK,Tarakan,resmi,,TRK
+TRK,Tarakan,KALIMANTAN,utama,TRK,Tarakan,resmi,,TRK
 MHU,Long Pahangai,KALSTRA,anggota,?,,belum,,
 PSN,Pesawaran,KALSTRA,anggota,?,,belum,,
 BHR,Muara Bulian,KALSTRA,anggota,PLM,Palembang,usulan,99,
@@ -195,12 +195,10 @@ AFT,Maybrat,SUMAPA,anggota,?,,belum,,
 APN,Tojo Una-una,SUMAPA,anggota,?,,belum,,
 BRM,Mamberamo Raya /burmeso,SUMAPA,anggota,?,,belum,,
 DRH,Seram Bagian Timur,SUMAPA,anggota,?,,belum,,
-ELL,Yalimo,SUMAPA,anggota,?,,belum,,
 FEF,Tambrauw,SUMAPA,anggota,?,,belum,,
 KBG,Kotamobagu,SUMAPA,anggota,?,,belum,,
 KBK,Mamberamo Tengah,SUMAPA,anggota,?,,belum,,
 KGM,Dogiyai,SUMAPA,anggota,?,,belum,,
-MAR,Pohuwato,SUMAPA,anggota,?,,belum,,
 MTS,Pulau Morotai,SUMAPA,anggota,?,,belum,,
 RMB,Bombana,SUMAPA,anggota,?,,belum,,
 SGB,Sigi,SUMAPA,anggota,?,,belum,,
@@ -208,255 +206,257 @@ SRW,Supiori,SUMAPA,anggota,?,,belum,,
 TIG,Deiyai /deliyai,SUMAPA,anggota,?,,belum,,
 TMH,Tomohon,SUMAPA,anggota,?,,belum,,
 TMY,/wamena,SUMAPA,anggota,?,,belum,,
-UNH,Konawe,SUMAPA,anggota,?,,belum,,
-WGD,Andowia,SUMAPA,anggota,?,,belum,,
 WTB,Wakatobi,SUMAPA,anggota,?,,belum,,
-AGT,Asmat,SUMAPA,anggota,AMQ,Ambon,usulan,1177,
-AMQ,Ambon,SUMAPA,utama,AMQ,Ambon,sendiri,,
-BIK,Biak Numfor,SUMAPA,anggota,AMQ,Ambon,usulan,900,
-BTW,Waropen,SUMAPA,anggota,AMQ,Ambon,usulan,1025,
-DJJ,Jayapura,SUMAPA,anggota,AMQ,Ambon,usulan,1322,
-ERT,Paniai Timur,SUMAPA,anggota,AMQ,Ambon,usulan,943,
-FKQ,Fakfak,SUMAPA,anggota,AMQ,Ambon,usulan,532,
-ILG,Puncak,SUMAPA,anggota,AMQ,Ambon,usulan,1051,
-KAM,Kaimana,SUMAPA,anggota,AMQ,Ambon,usulan,652,
-KBF,Tolikara,SUMAPA,anggota,AMQ,Ambon,usulan,1159,
-KEI,Mappi,SUMAPA,anggota,AMQ,Ambon,usulan,1285,
-MKQ,Merauke,SUMAPA,anggota,AMQ,Ambon,usulan,1356,
-MKW,Manokwari,SUMAPA,anggota,AMQ,Ambon,usulan,658,
+AMQ,Ambon,SUMAPA,utama,AMQ,Ambon,resmi,,AMQ
 MSH,Maluku Tengah,SUMAPA,anggota,AMQ,Ambon,usulan,150,
-MUL,Puncak Jaya,SUMAPA,anggota,AMQ,Ambon,usulan,1051,
-NAM,Lolong Guba,SUMAPA,anggota,AMQ,Ambon,usulan,169,
-NBX,Nabire,SUMAPA,anggota,AMQ,Ambon,usulan,818,
-NMR,Buru Selatan,SUMAPA,anggota,AMQ,Ambon,usulan,169,
-NTI,Teluk Bintuni,SUMAPA,anggota,AMQ,Ambon,usulan,601,
-OKL,Pegunungan Bintang,SUMAPA,anggota,AMQ,Ambon,usulan,1380,
-RAS,Teluk Wondama,SUMAPA,anggota,AMQ,Ambon,usulan,695,
-RTN,Minahasa Tenggara,SUMAPA,anggota,AMQ,Ambon,usulan,728,
-SGP,Intan Jaya,SUMAPA,anggota,AMQ,Ambon,usulan,1051,
-SMH,Yahukimo,SUMAPA,anggota,AMQ,Ambon,usulan,1272,
-SOQ,Sorong,SUMAPA,anggota,AMQ,Ambon,usulan,510,
-SXK,Maluku Tenggara Barat,SUMAPA,anggota,AMQ,Ambon,usulan,470,
-TIM,Mimika,SUMAPA,anggota,AMQ,Ambon,usulan,936,
+NAM,Lolong Guba,SUMAPA,anggota,AMQ,Ambon,resmi,,AMQ
+NMR,Buru Selatan,SUMAPA,anggota,AMQ,Ambon,resmi,,AMQ
+SXK,Maluku Tenggara Barat,SUMAPA,anggota,AMQ,Ambon,resmi,,AMQ
 TKR,Maluku Barat Daya,SUMAPA,anggota,AMQ,Ambon,usulan,150,
-TMR,Boven Digoel,SUMAPA,anggota,AMQ,Ambon,usulan,1384,
-TUA,Maluku Tenggara,SUMAPA,anggota,AMQ,Ambon,usulan,728,
-TXM,Sorong Selatan,SUMAPA,anggota,AMQ,Ambon,usulan,510,
-WAR,Keerom,SUMAPA,anggota,AMQ,Ambon,usulan,1384,
-WMX,Jayawijaya,SUMAPA,anggota,AMQ,Ambon,usulan,1176,
-ZRI,Kepulauan Yapen /yapen Waropen,SUMAPA,anggota,AMQ,Ambon,usulan,918,
-ZRM,Sarmi,SUMAPA,anggota,AMQ,Ambon,usulan,1195,
-BGG,Luwuk Utara,SUMAPA,anggota,GTO,Gorontalo,usulan,197,
+BIK,Biak Numfor,SUMAPA,anggota,DJJ,Jayapura,resmi,,DJJ
+DJJ,Jayapura,SUMAPA,utama,DJJ,Jayapura,resmi,,DJJ
+ELL,Yalimo,SUMAPA,anggota,DJJ,Jayapura,resmi,,DJJ
+KBF,Tolikara,SUMAPA,anggota,DJJ,Jayapura,usulan,167,
+MKQ,Merauke,SUMAPA,anggota,DJJ,Jayapura,resmi,,DJJ
+MUL,Puncak Jaya,SUMAPA,anggota,DJJ,Jayapura,resmi,,DJJ
+NBX,Nabire,SUMAPA,anggota,DJJ,Jayapura,resmi,,DJJ
+OKL,Pegunungan Bintang,SUMAPA,anggota,DJJ,Jayapura,usulan,183,
+SMH,Yahukimo,SUMAPA,anggota,DJJ,Jayapura,usulan,174,
+TMR,Boven Digoel,SUMAPA,anggota,DJJ,Jayapura,resmi,,DJJ
+WAR,Keerom,SUMAPA,anggota,DJJ,Jayapura,usulan,73,
+WMX,Jayawijaya,SUMAPA,anggota,DJJ,Jayapura,resmi,,DJJ
+ZRM,Sarmi,SUMAPA,anggota,DJJ,Jayapura,usulan,142,
 BJG,Bolaang Mongondow /bolmong,SUMAPA,anggota,GTO,Gorontalo,usulan,117,
 BLU,Bolaang Mongondow Selatan,SUMAPA,anggota,GTO,Gorontalo,usulan,117,
 BRK,Bolaang Mongondow Utara,SUMAPA,anggota,GTO,Gorontalo,usulan,117,
-GTO,Gorontalo,SUMAPA,utama,GTO,Gorontalo,sendiri,,
 KWO,Gorontalo Utara,SUMAPA,anggota,GTO,Gorontalo,usulan,0,
+MAR,Pohuwato,SUMAPA,anggota,GTO,Gorontalo,resmi,,GTO
 OUL,Buol,SUMAPA,anggota,GTO,Gorontalo,usulan,171,
 SKN,Banggai Kepulauan,SUMAPA,anggota,GTO,Gorontalo,usulan,243,
 TMA,Boalemo,SUMAPA,anggota,GTO,Gorontalo,usulan,110,
 TTY,Bolaang Mongondow Timur,SUMAPA,anggota,GTO,Gorontalo,usulan,117,
 BNG,Buton Utara,SUMAPA,anggota,KDI,Kendari,usulan,158,
-BUW,Bau-bau,SUMAPA,anggota,KDI,Kendari,usulan,204,
-KDI,Kendari,SUMAPA,utama,KDI,Kendari,sendiri,,
-KOL,Kolaka,SUMAPA,anggota,KDI,Kendari,usulan,76,
+BUW,Bau-bau,SUMAPA,anggota,KDI,Kendari,resmi,,KDI
+KDI,Kendari,SUMAPA,utama,KDI,Kendari,resmi,,KDI
+KOL,Kolaka,SUMAPA,anggota,KDI,Kendari,resmi,,KDI
 LSS,Kolaka Utara,SUMAPA,anggota,KDI,Kendari,usulan,76,
-MLI,Luwu Timur,SUMAPA,anggota,KDI,Kendari,usulan,223,
-MOW,Bungku Pesisir,SUMAPA,anggota,KDI,Kendari,usulan,197,
-PLP,Luwu,SUMAPA,anggota,KDI,Kendari,usulan,223,
+MOW,Bungku Pesisir,SUMAPA,anggota,KDI,Kendari,resmi,,KDI
 PSW,Buton,SUMAPA,anggota,KDI,Kendari,usulan,158,
-RAQ,Muna,SUMAPA,anggota,KDI,Kendari,usulan,143,
+RAQ,Muna,SUMAPA,anggota,KDI,Kendari,resmi,,KDI
+UNH,Konawe,SUMAPA,anggota,KDI,Kendari,resmi,,KDI
+WGD,Andowia,SUMAPA,anggota,KDI,Kendari,resmi,,KDI
 ARG,Minahasa Selatan,SUMAPA,anggota,MDC,Manado,usulan,34,
-ARM,Minahasa Utara,SUMAPA,anggota,MDC,Manado,usulan,34,
+ARM,Minahasa Utara,SUMAPA,anggota,MDC,Manado,resmi,,MDC
 BIT,Bitung,SUMAPA,anggota,MDC,Manado,usulan,33,
-MDC,Manado,SUMAPA,utama,MDC,Manado,sendiri,,
-MGN,Kepulauan Talaud,SUMAPA,anggota,MDC,Manado,usulan,296,
-THA,Kepulauan Sangihe,SUMAPA,anggota,MDC,Manado,usulan,296,
+GTO,Gorontalo,SUMAPA,utama,MDC,Manado,resmi,,MDC
+LAH,Halmahera Selatan,SUMAPA,anggota,MDC,Manado,resmi,,MDC
+MDC,Manado,SUMAPA,utama,MDC,Manado,resmi,,MDC
+MGN,Kepulauan Talaud,SUMAPA,anggota,MDC,Manado,resmi,,MDC
+ODS,Kepulauan Siau Tagulandang Biaro /sitaro,SUMAPA,anggota,MDC,Manado,resmi,,MDC
+THA,Kepulauan Sangihe,SUMAPA,anggota,MDC,Manado,resmi,,MDC
 TNN,Minahasa,SUMAPA,anggota,MDC,Manado,usulan,34,
-DGL,Donggala,SUMAPA,anggota,PLW,Mantikulore,usulan,6,
-MJU,Mamuju,SUMAPA,anggota,PLW,Mantikulore,usulan,147,
-MXB,Luwu Utara,SUMAPA,anggota,PLW,Mantikulore,usulan,196,
-PLW,Mantikulore,SUMAPA,utama,PLW,Mantikulore,sendiri,,
-PRI,Parigi Moutong,SUMAPA,anggota,PLW,Mantikulore,usulan,113,
-PSJ,Poso,SUMAPA,anggota,PLW,Mantikulore,usulan,128,
-PYU,Mamuju Utara,SUMAPA,anggota,PLW,Mantikulore,usulan,147,
-TLI,Toli-toli,SUMAPA,anggota,PLW,Mantikulore,usulan,222,
+TTE,Ternate,SUMAPA,utama,MDC,Manado,resmi,,MDC
+WED,Halmahera Tengah,SUMAPA,anggota,MDC,Manado,resmi,,MDC
+BGG,Luwuk Utara,SUMAPA,anggota,PLW,Palu,resmi,,PLW
+DGL,Donggala,SUMAPA,anggota,PLW,Palu,usulan,6,
+MXB,Luwu Utara,SUMAPA,anggota,PLW,Palu,usulan,196,
+PLW,Palu,SUMAPA,utama,PLW,Palu,resmi,,PLW
+PRI,Parigi Moutong,SUMAPA,anggota,PLW,Palu,usulan,113,
+PSJ,Poso,SUMAPA,anggota,PLW,Palu,usulan,128,
+PYU,Mamuju Utara,SUMAPA,anggota,PLW,Palu,usulan,147,
+TLI,Toli-toli,SUMAPA,anggota,PLW,Palu,usulan,222,
+FKQ,Fakfak,SUMAPA,anggota,SOQ,Sorong,resmi,,SOQ
+KAM,Kaimana,SUMAPA,anggota,SOQ,Sorong,resmi,,SOQ
+MKW,Manokwari,SUMAPA,anggota,SOQ,Sorong,resmi,,SOQ
+NTI,Teluk Bintuni,SUMAPA,anggota,SOQ,Sorong,resmi,,SOQ
+RAS,Teluk Wondama,SUMAPA,anggota,SOQ,Sorong,usulan,300,
+SOQ,Sorong,SUMAPA,utama,SOQ,Sorong,resmi,,SOQ
+TXM,Sorong Selatan,SUMAPA,anggota,SOQ,Sorong,usulan,0,
+WAS,Raja Ampat,SUMAPA,anggota,SOQ,Sorong,resmi,,SOQ
+AGT,Asmat,SUMAPA,anggota,TIM,Mimika,usulan,251,
+BTW,Waropen,SUMAPA,anggota,TIM,Mimika,usulan,229,
+ERT,Paniai Timur,SUMAPA,anggota,TIM,Mimika,usulan,87,
+ILG,Puncak,SUMAPA,anggota,TIM,Mimika,usulan,153,
+KEI,Mappi,SUMAPA,anggota,TIM,Mimika,usulan,389,
+RTN,Minahasa Tenggara,SUMAPA,anggota,TIM,Mimika,usulan,319,
+SGP,Intan Jaya,SUMAPA,anggota,TIM,Mimika,usulan,153,
+TIM,Mimika,SUMAPA,utama,TIM,Mimika,resmi,,TIM
+TUA,Maluku Tenggara,SUMAPA,anggota,TIM,Mimika,usulan,319,
+ZRI,Kepulauan Yapen /yapen Waropen,SUMAPA,anggota,TIM,Mimika,usulan,302,
 JLL,Halmahera Barat,SUMAPA,anggota,TTE,Ternate,usulan,92,
-LAH,Halmahera Selatan,SUMAPA,anggota,TTE,Ternate,usulan,92,
-MAB,Halmahera Timur,SUMAPA,anggota,TTE,Ternate,usulan,92,
+MAB,Halmahera Timur,SUMAPA,anggota,TTE,Ternate,resmi,,TTE
 TBO,Halmahera Utara,SUMAPA,anggota,TTE,Ternate,usulan,102,
-TTE,Ternate,SUMAPA,utama,TTE,Ternate,sendiri,,
-WAS,Raja Ampat,SUMAPA,anggota,TTE,Ternate,usulan,403,
-WED,Halmahera Tengah,SUMAPA,anggota,TTE,Ternate,usulan,92,
+TDR,Tidore Kepulauan,SUMAPA,anggota,TTE,Ternate,resmi,,TTE
 BAN,Bantaeng,SUMAPA,anggota,UPG,Makassar,usulan,71,
-BAR,Barru,SUMAPA,anggota,UPG,Makassar,usulan,82,
-BEN,Selayar /kepulauan Selayar,SUMAPA,anggota,UPG,Makassar,usulan,210,
-BLK,Bulukumba,SUMAPA,anggota,UPG,Makassar,usulan,92,
+BAR,Barru,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+BEN,Selayar /kepulauan Selayar,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+BLK,Bulukumba,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
 DOB,Kepulauan Aru,SUMAPA,anggota,UPG,Makassar,usulan,44,
 ENR,Enrekang,SUMAPA,anggota,UPG,Makassar,usulan,188,
 JNP,Jeneponto,SUMAPA,anggota,UPG,Makassar,usulan,56,
 MAJ,Majene,SUMAPA,anggota,UPG,Makassar,usulan,230,
+MJU,Mamuju,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+MLI,Luwu Timur,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
 MMS,Mamasa,SUMAPA,anggota,UPG,Makassar,usulan,242,
-MRS,Maros,SUMAPA,anggota,UPG,Makassar,usulan,33,
-ODS,Kepulauan Siau Tagulandang Biaro /sitaro,SUMAPA,anggota,UPG,Makassar,usulan,44,
-PAP,Pare-pare,SUMAPA,anggota,UPG,Makassar,usulan,126,
-PIN,Pinrang,SUMAPA,anggota,UPG,Makassar,usulan,170,
+MRS,Maros,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+PAP,Pare-pare,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+PIN,Pinrang,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
 PKJ,Pangkajene Kepulauan,SUMAPA,anggota,UPG,Makassar,usulan,44,
-PWM,Polewali Mandar,SUMAPA,anggota,UPG,Makassar,usulan,206,
+PLP,Luwu,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+PWM,Polewali Mandar,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
 RTP,Toraja Utara,SUMAPA,anggota,UPG,Makassar,usulan,239,
-SDR,Sidenreng Rappang - Rapang,SUMAPA,anggota,UPG,Makassar,usulan,159,
-SGM,Gowa,SUMAPA,anggota,UPG,Makassar,usulan,35,
-SKG,Wajo,SUMAPA,anggota,UPG,Makassar,usulan,149,
-SNJ,Sinjai,SUMAPA,anggota,UPG,Makassar,usulan,77,
+SDR,Sidenreng Rappang - Rapang,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+SGM,Gowa,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+SKG,Wajo,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+SNJ,Sinjai,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
 SQN,Kepulauan Sula,SUMAPA,anggota,UPG,Makassar,usulan,44,
 SWW,Bone Bolango,SUMAPA,anggota,UPG,Makassar,usulan,90,
-TDR,Tidore Kepulauan,SUMAPA,anggota,UPG,Makassar,usulan,44,
 TKA,Takalar,SUMAPA,anggota,UPG,Makassar,usulan,32,
-TTR,Tana Toraja,SUMAPA,anggota,UPG,Makassar,usulan,239,
-UPG,Makassar,SUMAPA,utama,UPG,Makassar,sendiri,,
-WNS,Soppeng,SUMAPA,anggota,UPG,Makassar,usulan,102,
-WTP,Bone,SUMAPA,anggota,UPG,Makassar,usulan,90,
+TTR,Tana Toraja,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+UPG,Makassar,SUMAPA,utama,UPG,Makassar,resmi,,UPG
+WNS,Soppeng,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
+WTP,Bone,SUMAPA,anggota,UPG,Makassar,resmi,,UPG
 BHN,Kaur,SUMATERA,anggota,?,,belum,,
-BSB,Bintan,SUMATERA,anggota,?,,belum,,
-DKL,Lingga,SUMATERA,anggota,?,,belum,,
 DLS,Humbang Hasundutan,SUMATERA,anggota,?,,belum,,
 KPH,Kepahiang,SUMATERA,anggota,?,,belum,,
 MSJ,Mesuji,SUMATERA,anggota,?,,belum,,
 MUK,Muko Muko,SUMATERA,anggota,?,,belum,,
-PLJ,Dharmasraya,SUMATERA,anggota,?,,belum,,
-PRW,Pringsewu,SUMATERA,anggota,?,,belum,,
 SAL,Pakpak Bharat,SUMATERA,anggota,?,,belum,,
 SPN,Sungaipenuh,SUMATERA,anggota,?,,belum,,
 STR,Bener Meriah,SUMATERA,anggota,?,,belum,,
 SUS,Subulussalam,SUMATERA,anggota,?,,belum,,
-TAS,Seluma,SUMATERA,anggota,?,,belum,,
 TBG,Empat Lawang,SUMATERA,anggota,?,,belum,,
-DRI,Duri,SUMATERA,utama,DRI,Duri,sendiri,,
-AKK,Labuhan Batu Utara,SUMATERA,anggota,DUM,Dumai,usulan,169,
-BKI,Bengkalis,SUMATERA,anggota,DUM,Dumai,usulan,78,
-DUM,Dumai,SUMATERA,utama,DUM,Dumai,sendiri,,
-KPI,Labuhan Batu Selatan,SUMATERA,anggota,DUM,Dumai,usulan,169,
-LMP,Batu Bara,SUMATERA,anggota,DUM,Dumai,usulan,169,
-PSP,Tapanuli Selatan,SUMATERA,anggota,DUM,Dumai,usulan,203,
-RAP,Labuhan Batu,SUMATERA,anggota,DUM,Dumai,usulan,169,
-RNI,Natuna,SUMATERA,anggota,DUM,Dumai,usulan,736,
-UJT,Rokan Hilir,SUMATERA,anggota,DUM,Dumai,usulan,70,
-BIR,Bireuen,SUMATERA,anggota,MES,Medan,usulan,280,
+AGM,Ulok Kupai,SUMATERA,anggota,BKS,Bengkulu,resmi,,BKS
+BKO,Merangin,SUMATERA,anggota,BKS,Bengkulu,usulan,186,
+BKS,Bengkulu,SUMATERA,utama,BKS,Bengkulu,resmi,,BKS
+CRP,Rejang Lebong,SUMATERA,anggota,BKS,Bengkulu,usulan,61,
+KRT,Bengkulu Tengah,SUMATERA,anggota,BKS,Bengkulu,usulan,0,
+MBL,Musi Rawas,SUMATERA,anggota,BKS,Bengkulu,usulan,120,
+MNA,Bengkulu Selatan,SUMATERA,anggota,BKS,Bengkulu,usulan,101,
+PGA,Pagar Alam,SUMATERA,anggota,BKS,Bengkulu,usulan,122,
+TAS,Seluma,SUMATERA,anggota,BKS,Bengkulu,resmi,,BKS
+TUB,Lebong,SUMATERA,anggota,BKS,Bengkulu,usulan,61,
+BTH,Batam,SUMATERA,utama,BTH,Batam,resmi,,BTH
+KMN,Karimun,SUMATERA,anggota,BTH,Batam,usulan,62,
+BIR,Bireuen,SUMATERA,anggota,BTJ,Banda Aceh,resmi,,BTJ
+BTJ,Banda Aceh,SUMATERA,utama,BTJ,Banda Aceh,resmi,,BTJ
+CLG,Aceh Jaya,SUMATERA,anggota,BTJ,Banda Aceh,usulan,85,
+JTH,Aceh Besar,SUMATERA,anggota,BTJ,Banda Aceh,usulan,26,
+LSK,Aceh Utara,SUMATERA,anggota,BTJ,Banda Aceh,usulan,210,
+LSM,Lhokseumawe,SUMATERA,anggota,BTJ,Banda Aceh,resmi,,BTJ
+MEQ,Aceh Barat,SUMATERA,anggota,BTJ,Banda Aceh,resmi,,BTJ
+MRN,Pidie Jaya,SUMATERA,anggota,BTJ,Banda Aceh,usulan,85,
+SBG,Sabang,SUMATERA,anggota,BTJ,Banda Aceh,usulan,33,
+SGI,Pidie,SUMATERA,anggota,BTJ,Banda Aceh,usulan,96,
+SKM,Nagan Raya,SUMATERA,anggota,BTJ,Banda Aceh,usulan,201,
+TKN,Aceh Tengah,SUMATERA,anggota,BTJ,Banda Aceh,usulan,204,
+DJB,Jambi,SUMATERA,utama,DJB,Jambi,resmi,,DJB
+KLT,Tanjung Jabung Barat,SUMATERA,anggota,DJB,Jambi,usulan,83,
+MRB,Bungo,SUMATERA,anggota,DJB,Jambi,resmi,,DJB
+MRT,Tebo,SUMATERA,anggota,DJB,Jambi,usulan,148,
+MSB,Tanjung Jabung Timur,SUMATERA,anggota,DJB,Jambi,usulan,57,
+SNT,Muaro Jambi,SUMATERA,anggota,DJB,Jambi,resmi,,DJB
+SRL,Sarolangun,SUMATERA,anggota,DJB,Jambi,resmi,,DJB
+TJQ,Belitung,SUMATERA,anggota,JKT,Jakarta,resmi,,JKT
+AKK,Labuhan Batu Utara,SUMATERA,anggota,MES,Medan,usulan,219,
 BKJ,Gayo Lues,SUMATERA,anggota,MES,Medan,usulan,150,
-BLG,Parmaksian,SUMATERA,anggota,MES,Medan,usulan,140,
-BNJ,Binjai,SUMATERA,anggota,MES,Medan,usulan,21,
+BLG,Parmaksian,SUMATERA,anggota,MES,Medan,resmi,,MES
+BNJ,Binjai,SUMATERA,anggota,MES,Medan,resmi,,MES
 BPD,Aceh Barat Daya,SUMATERA,anggota,MES,Medan,usulan,195,
-BTJ,Banda Aceh,SUMATERA,anggota,MES,Medan,usulan,424,
-CLG,Aceh Jaya,SUMATERA,anggota,MES,Medan,usulan,358,
-GST,Gunungsitoli,SUMATERA,anggota,MES,Medan,usulan,333,
-JTH,Aceh Besar,SUMATERA,anggota,MES,Medan,usulan,399,
+GST,Gunungsitoli,SUMATERA,anggota,MES,Medan,resmi,,MES
 KBJ,Karo,SUMATERA,anggota,MES,Medan,usulan,71,
-KIS,Asahan,SUMATERA,anggota,MES,Medan,usulan,129,
+KIS,Asahan,SUMATERA,anggota,MES,Medan,resmi,,MES
+KPI,Labuhan Batu Selatan,SUMATERA,anggota,MES,Medan,usulan,219,
 KRB,Aceh Tamiang,SUMATERA,anggota,MES,Medan,usulan,101,
 KTN,Aceh Tenggara,SUMATERA,anggota,MES,Medan,usulan,112,
 LAS,Aceh Timur,SUMATERA,anggota,MES,Medan,usulan,161,
-LBP,Deli Serdang,SUMATERA,anggota,MES,Medan,usulan,32,
+LBP,Deli Serdang,SUMATERA,anggota,MES,Medan,resmi,,MES
 LGS,Langsa,SUMATERA,anggota,MES,Medan,usulan,124,
 LHM,Nias Barat,SUMATERA,anggota,MES,Medan,usulan,333,
-LSK,Aceh Utara,SUMATERA,anggota,MES,Medan,usulan,225,
-LSM,Lhokseumawe,SUMATERA,anggota,MES,Medan,usulan,244,
+LMP,Batu Bara,SUMATERA,anggota,MES,Medan,resmi,,MES
 LTU,Nias Utara,SUMATERA,anggota,MES,Medan,usulan,333,
-MEQ,Aceh Barat,SUMATERA,anggota,MES,Medan,usulan,290,
-MES,Medan,SUMATERA,utama,MES,Medan,sendiri,,
-MRN,Pidie Jaya,SUMATERA,anggota,MES,Medan,usulan,358,
-PMS,Simalungun,SUMATERA,anggota,MES,Medan,usulan,85,
+MES,Medan,SUMATERA,utama,MES,Medan,resmi,,MES
+PMS,Simalungun,SUMATERA,anggota,MES,Medan,resmi,,MES
 PRR,Samosir,SUMATERA,anggota,MES,Medan,usulan,140,
-SBG,Sabang,SUMATERA,anggota,MES,Medan,usulan,445,
+PSP,Tapanuli Selatan,SUMATERA,anggota,MES,Medan,resmi,,MES
+PYB,Mandailing Natal,SUMATERA,anggota,MES,Medan,resmi,,MES
+RAP,Labuhan Batu,SUMATERA,anggota,MES,Medan,resmi,,MES
 SDK,Dairi,SUMATERA,anggota,MES,Medan,usulan,110,
-SGI,Pidie,SUMATERA,anggota,MES,Medan,usulan,328,
 SKL,Aceh Singkil,SUMATERA,anggota,MES,Medan,usulan,156,
-SKM,Nagan Raya,SUMATERA,anggota,MES,Medan,usulan,246,
-SLG,Tapanuli Tengah,SUMATERA,anggota,MES,Medan,usulan,202,
+SLG,Tapanuli Tengah,SUMATERA,anggota,MES,Medan,resmi,,MES
 SNG,Simeulue,SUMATERA,anggota,MES,Medan,usulan,309,
 SRH,Serdang Bedagai,SUMATERA,anggota,MES,Medan,usulan,32,
-STB,Langkat,SUMATERA,anggota,MES,Medan,usulan,50,
-TBT,Tebing Tinggi,SUMATERA,anggota,MES,Medan,usulan,64,
-TJB,Tanjung Balai,SUMATERA,anggota,MES,Medan,usulan,147,
-TKN,Aceh Tengah,SUMATERA,anggota,MES,Medan,usulan,221,
-TLD,Nias Selatan,SUMATERA,anggota,MES,Medan,usulan,333,
-TRT,Tapanuli Utara,SUMATERA,anggota,MES,Medan,usulan,175,
+STB,Langkat,SUMATERA,anggota,MES,Medan,resmi,,MES
+TBT,Tebing Tinggi,SUMATERA,anggota,MES,Medan,resmi,,MES
+TJB,Tanjung Balai,SUMATERA,anggota,MES,Medan,resmi,,MES
+TLD,Nias Selatan,SUMATERA,anggota,MES,Medan,resmi,,MES
+TRT,Tapanuli Utara,SUMATERA,anggota,MES,Medan,resmi,,MES
 TTN,Aceh Selatan,SUMATERA,anggota,MES,Medan,usulan,147,
-BBU,Way Kanan,SUMATERA,anggota,MET,Metro,usulan,100,
-BTA,Ogan Komering Ulu,SUMATERA,anggota,MET,Metro,usulan,155,
-GNS,Lampung Tengah,SUMATERA,anggota,MET,Metro,usulan,28,
-KTB,Lampung Utara,SUMATERA,anggota,MET,Metro,usulan,64,
-MET,Metro,SUMATERA,utama,MET,Metro,sendiri,,
-MGL,Tulang Bawang,SUMATERA,anggota,MET,Metro,usulan,93,
-MPR,Ogan Komering Ulu Timur,SUMATERA,anggota,MET,Metro,usulan,155,
-MRD,Ogan Komering Ulu Selatan,SUMATERA,anggota,MET,Metro,usulan,155,
-SDN,Lampung Timur,SUMATERA,anggota,MET,Metro,usulan,34,
-TWG,Tulang Bawang Barat,SUMATERA,anggota,MET,Metro,usulan,93,
+BKT,Bukittinggi,SUMATERA,anggota,PDG,Padang,resmi,,PDG
+BSK,Tanah Datar,SUMATERA,anggota,PDG,Padang,usulan,59,
+GNT,Padang Lawas Utara,SUMATERA,anggota,PDG,Padang,usulan,0,
+ISO,Sawah Lunto,SUMATERA,anggota,PDG,Padang,usulan,52,
+KRC,Kerinci,SUMATERA,anggota,PDG,Padang,usulan,162,
+LBB,Agam,SUMATERA,anggota,PDG,Padang,usulan,86,
+LBS,Pasaman,SUMATERA,anggota,PDG,Padang,usulan,155,
+MRJ,Sijunjung /sawah Lunto Sijunjung,SUMATERA,anggota,PDG,Padang,usulan,97,
+NPM,Padang Pariaman,SUMATERA,anggota,PDG,Padang,usulan,47,
+PDA,Solok Selatan,SUMATERA,anggota,PDG,Padang,usulan,30,
+PDG,Padang,SUMATERA,utama,PDG,Padang,resmi,,PDG
+PDP,Padang Panjang,SUMATERA,anggota,PDG,Padang,usulan,58,
+PLJ,Dharmasraya,SUMATERA,anggota,PDG,Padang,resmi,,PDG
+PMN,Pariaman,SUMATERA,anggota,PDG,Padang,usulan,47,
+PNN,Pesisir Selatan,SUMATERA,anggota,PDG,Padang,usulan,100,
+PYH,Payakumbuh,SUMATERA,anggota,PDG,Padang,usulan,85,
+SBH,Padang Lawas,SUMATERA,anggota,PDG,Padang,usulan,0,
+SLK,Solok,SUMATERA,anggota,PDG,Padang,usulan,30,
+SPE,Pasaman Barat,SUMATERA,anggota,PDG,Padang,usulan,155,
+SRK,Lima Puluh Koto - KOTA,SUMATERA,anggota,PDG,Padang,usulan,109,
+TPT,Kepulauan Mentawai,SUMATERA,anggota,PDG,Padang,usulan,157,
+KBA,Bangka Tengah,SUMATERA,anggota,PGK,Pangkal Pinang,usulan,29,
+MAN,Belitung Timur,SUMATERA,anggota,PGK,Pangkal Pinang,usulan,225,
+MTK,Bangka Barat,SUMATERA,anggota,PGK,Pangkal Pinang,usulan,77,
+PGK,Pangkal Pinang,SUMATERA,utama,PGK,Pangkal Pinang,resmi,,PGK
+SGL,Bangka,SUMATERA,anggota,PGK,Pangkal Pinang,usulan,42,
+TBI,Bangka Selatan,SUMATERA,anggota,PGK,Pangkal Pinang,usulan,64,
+BKI,Bengkalis,SUMATERA,anggota,PKU,Pekanbaru,resmi,,PKU
 BKN,Kampar,SUMATERA,anggota,PKU,Pekanbaru,usulan,50,
-BKO,Merangin,SUMATERA,anggota,PKU,Pekanbaru,usulan,309,
-BKT,Bukittinggi,SUMATERA,anggota,PKU,Pekanbaru,usulan,151,
-BSK,Tanah Datar,SUMATERA,anggota,PKU,Pekanbaru,usulan,148,
-BTH,Batam,SUMATERA,anggota,PKU,Pekanbaru,usulan,293,
-GNT,Padang Lawas Utara,SUMATERA,anggota,PKU,Pekanbaru,usulan,203,
-ISO,Sawah Lunto,SUMATERA,anggota,PKU,Pekanbaru,usulan,153,
-KLT,Tanjung Jabung Barat,SUMATERA,anggota,PKU,Pekanbaru,usulan,259,
-KMN,Karimun,SUMATERA,anggota,PKU,Pekanbaru,usulan,232,
-KRC,Kerinci,SUMATERA,anggota,PKU,Pekanbaru,usulan,286,
-LBB,Agam,SUMATERA,anggota,PKU,Pekanbaru,usulan,169,
-LBS,Pasaman,SUMATERA,anggota,PKU,Pekanbaru,usulan,177,
-MRB,Bungo,SUMATERA,anggota,PKU,Pekanbaru,usulan,243,
-MRJ,Sijunjung /sawah Lunto Sijunjung,SUMATERA,anggota,PKU,Pekanbaru,usulan,162,
-MRT,Tebo,SUMATERA,anggota,PKU,Pekanbaru,usulan,228,
-NPM,Padang Pariaman,SUMATERA,anggota,PKU,Pekanbaru,usulan,185,
-PDA,Solok Selatan,SUMATERA,anggota,PKU,Pekanbaru,usulan,173,
-PDG,Padang,SUMATERA,anggota,PKU,Pekanbaru,usulan,203,
-PDP,Padang Panjang,SUMATERA,anggota,PKU,Pekanbaru,usulan,160,
-PKK,Pelalawan,SUMATERA,anggota,PKU,Pekanbaru,usulan,103,
-PKU,Pekanbaru,SUMATERA,utama,PKU,Pekanbaru,sendiri,,
-PMN,Pariaman,SUMATERA,anggota,PKU,Pekanbaru,usulan,185,
-PNN,Pesisir Selatan,SUMATERA,anggota,PKU,Pekanbaru,usulan,264,
-PRP,Rokan Hulu,SUMATERA,anggota,PKU,Pekanbaru,usulan,117,
-PYB,Mandailing Natal,SUMATERA,anggota,PKU,Pekanbaru,usulan,232,
-PYH,Payakumbuh,SUMATERA,anggota,PKU,Pekanbaru,usulan,126,
-SBH,Padang Lawas,SUMATERA,anggota,PKU,Pekanbaru,usulan,203,
-SIK,Siak,SUMATERA,anggota,PKU,Pekanbaru,usulan,54,
-SLK,Solok,SUMATERA,anggota,PKU,Pekanbaru,usulan,173,
-SPE,Pasaman Barat,SUMATERA,anggota,PKU,Pekanbaru,usulan,177,
-SRK,Lima Puluh Koto - KOTA,SUMATERA,anggota,PKU,Pekanbaru,usulan,115,
-TBH,Indragiri Hilir,SUMATERA,anggota,PKU,Pekanbaru,usulan,210,
+DRI,Duri,SUMATERA,anggota,PKU,Pekanbaru,resmi,,PKU
+DUM,Dumai,SUMATERA,anggota,PKU,Pekanbaru,resmi,,PKU
+PKK,Pelalawan,SUMATERA,anggota,PKU,Pekanbaru,resmi,,PKU
+PKU,Pekanbaru,SUMATERA,utama,PKU,Pekanbaru,resmi,,PKU
+PRP,Rokan Hulu,SUMATERA,anggota,PKU,Pekanbaru,resmi,,PKU
+SIK,Siak,SUMATERA,anggota,PKU,Pekanbaru,resmi,,PKU
+TBH,Indragiri Hilir,SUMATERA,anggota,PKU,Pekanbaru,resmi,,PKU
 TLK,Kuantan Singingi,SUMATERA,anggota,PKU,Pekanbaru,usulan,115,
-TNJ,Tanjung Pinang,SUMATERA,anggota,PKU,Pekanbaru,usulan,338,
-TPT,Kepulauan Mentawai,SUMATERA,anggota,PKU,Pekanbaru,usulan,356,
-TRP,Kepulauan Anambas,SUMATERA,anggota,PKU,Pekanbaru,usulan,342,
-TTI,Kepulauan Meranti,SUMATERA,anggota,PKU,Pekanbaru,usulan,342,
-AGM,Ulok Kupai,SUMATERA,anggota,PLM,Palembang,usulan,322,
-BKS,Bengkulu,SUMATERA,anggota,PLM,Palembang,usulan,284,
-CRP,Rejang Lebong,SUMATERA,anggota,PLM,Palembang,usulan,250,
-DJB,Jambi,SUMATERA,anggota,PLM,Palembang,usulan,195,
+UJT,Rokan Hilir,SUMATERA,anggota,PKU,Pekanbaru,resmi,,PKU
+BTA,Ogan Komering Ulu,SUMATERA,anggota,PLM,Palembang,resmi,,PLM
 IDL,Ogan Ilir,SUMATERA,anggota,PLM,Palembang,usulan,76,
-KBA,Bangka Tengah,SUMATERA,anggota,PLM,Palembang,usulan,182,
-KRT,Bengkulu Tengah,SUMATERA,anggota,PLM,Palembang,usulan,284,
-KYA,Ogan Komering Ilir,SUMATERA,anggota,PLM,Palembang,usulan,76,
-LHT,Lahat,SUMATERA,anggota,PLM,Palembang,usulan,186,
-LLG,Lubuk Linggau,SUMATERA,anggota,PLM,Palembang,usulan,208,
-MAN,Belitung Timur,SUMATERA,anggota,PLM,Palembang,usulan,369,
-MBL,Musi Rawas,SUMATERA,anggota,PLM,Palembang,usulan,197,
-MNA,Bengkulu Selatan,SUMATERA,anggota,PLM,Palembang,usulan,236,
-MRE,Empat Petulai Dangku,SUMATERA,anggota,PLM,Palembang,usulan,99,
-MSB,Tanjung Jabung Timur,SUMATERA,anggota,PLM,Palembang,usulan,213,
-MTK,Bangka Barat,SUMATERA,anggota,PLM,Palembang,usulan,154,
-PBM,Prabumulih,SUMATERA,anggota,PLM,Palembang,usulan,77,
-PGA,Pagar Alam,SUMATERA,anggota,PLM,Palembang,usulan,197,
-PGK,Pangkal Pinang,SUMATERA,anggota,PLM,Palembang,usulan,179,
-PKB,Banyuasin,SUMATERA,anggota,PLM,Palembang,usulan,50,
-PLM,Palembang,SUMATERA,utama,PLM,Palembang,sendiri,,
-SGL,Bangka,SUMATERA,anggota,PLM,Palembang,usulan,180,
-SKY,Musi Banyuasin,SUMATERA,anggota,PLM,Palembang,usulan,116,
-SNT,Muaro Jambi,SUMATERA,anggota,PLM,Palembang,usulan,187,
-SRL,Sarolangun,SUMATERA,anggota,PLM,Palembang,usulan,244,
-TBI,Bangka Selatan,SUMATERA,anggota,PLM,Palembang,usulan,181,
-TJQ,Belitung,SUMATERA,anggota,PLM,Palembang,usulan,154,
-TUB,Lebong,SUMATERA,anggota,PLM,Palembang,usulan,250,
+KYA,Ogan Komering Ilir,SUMATERA,anggota,PLM,Palembang,resmi,,PLM
+LHT,Lahat,SUMATERA,anggota,PLM,Palembang,resmi,,PLM
+LLG,Lubuk Linggau,SUMATERA,anggota,PLM,Palembang,resmi,,PLM
+MPR,Ogan Komering Ulu Timur,SUMATERA,anggota,PLM,Palembang,usulan,156,
+MRD,Ogan Komering Ulu Selatan,SUMATERA,anggota,PLM,Palembang,usulan,156,
+MRE,Empat Petulai Dangku,SUMATERA,anggota,PLM,Palembang,resmi,,PLM
+PBM,Prabumulih,SUMATERA,anggota,PLM,Palembang,resmi,,PLM
+PKB,Banyuasin,SUMATERA,anggota,PLM,Palembang,resmi,,PLM
+PLM,Palembang,SUMATERA,utama,PLM,Palembang,resmi,,PLM
+SKY,Musi Banyuasin,SUMATERA,anggota,PLM,Palembang,resmi,,PLM
+BBU,Way Kanan,SUMATERA,anggota,TKG,Bandar Lampung,usulan,122,
+GNS,Lampung Tengah,SUMATERA,anggota,TKG,Bandar Lampung,resmi,,TKG
 KAG,Tanggamus,SUMATERA,anggota,TKG,Bandar Lampung,usulan,59,
 KLA,Lampung Selatan,SUMATERA,anggota,TKG,Bandar Lampung,usulan,25,
+KTB,Lampung Utara,SUMATERA,anggota,TKG,Bandar Lampung,resmi,,TKG
 LIW,Lampung Barat,SUMATERA,anggota,TKG,Bandar Lampung,usulan,119,
-TKG,Bandar Lampung,SUMATERA,utama,TKG,Bandar Lampung,sendiri,,
+MET,Metro,SUMATERA,anggota,TKG,Bandar Lampung,resmi,,TKG
+MGL,Tulang Bawang,SUMATERA,anggota,TKG,Bandar Lampung,usulan,127,
+PRW,Pringsewu,SUMATERA,anggota,TKG,Bandar Lampung,resmi,,TKG
+SDN,Lampung Timur,SUMATERA,anggota,TKG,Bandar Lampung,usulan,43,
+TKG,Bandar Lampung,SUMATERA,utama,TKG,Bandar Lampung,resmi,,TKG
+TWG,Tulang Bawang Barat,SUMATERA,anggota,TKG,Bandar Lampung,usulan,127,
+BSB,Bintan,SUMATERA,anggota,TNJ,Tanjung Pinang,resmi,,TNJ
+DKL,Lingga,SUMATERA,anggota,TNJ,Tanjung Pinang,resmi,,TNJ
+RNI,Natuna,SUMATERA,anggota,TNJ,Tanjung Pinang,resmi,,TNJ
+TNJ,Tanjung Pinang,SUMATERA,utama,TNJ,Tanjung Pinang,resmi,,TNJ
+TRP,Kepulauan Anambas,SUMATERA,anggota,TNJ,Tanjung Pinang,resmi,,TNJ
+TTI,Kepulauan Meranti,SUMATERA,anggota,TNJ,Tanjung Pinang,usulan,94,

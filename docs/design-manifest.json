@@ -73,15 +73,16 @@
         "kpi_delta_same_age": true,
         "export_reconciled": true,
         "present_title_vs_desc": true,
-        "numbers_linked_across_levels": true
+        "numbers_linked_across_levels": true,
+        "official_main_branches": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
-        "date": "2026-12-14",
-        "reason": "v55: audit keterhubungan angka — 192 angka × 12 kondisi filter = daftar AWB-nya, 0 selisih; rincian 'belum di peta'",
+        "date": "2026-12-15",
+        "reason": "v56: cabang utama resmi (master grup origin, 41 cabang utama) di semua widget",
         "conformance": "pass",
-        "e2e": "175/175 (suite v55)",
+        "e2e": "175/175 (suite v56)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       },
       "escalations": [
@@ -135,15 +136,16 @@
         "returned_rate_trend": true,
         "no_return_view": true,
         "not_delivered_view": true,
-        "export_reconciled": true
+        "export_reconciled": true,
+        "official_main_branches": true
       },
       "conformance": "pass",
       "status": "specified",
       "reverified": {
-        "date": "2026-12-14",
-        "reason": "v51: ekspor Excel — Bukan POD Balik tidak lagi termasuk Belum Terkirim, % POD Balik dari Terkirim, kolom '% dari', sheet AWB berisi semua AWB, angka modal ikut diekspor",
+        "date": "2026-12-15",
+        "reason": "v56: cabang utama resmi (master grup origin, 41 cabang utama) di semua widget",
         "conformance": "pass",
-        "e2e": "171/171 (suite v51)",
+        "e2e": "175/175 (suite v56)",
         "a11y": "axe-core WCAG 2.1 AA 0 pelanggaran (6 kondisi)"
       }
     },

@@ -434,6 +434,12 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v56 — cabang utama resmi (15 Des 2026)
+- Semua widget (peta, daftar teratas, filter Cabang utama, modal, Excel) memakai **daftar cabang utama resmi** dari master grup origin: **41 cabang utama** (menggantikan 49 sementara). Nama cabang utama memakai nama resmi (mis. TGO = Kutai Kartanegara, SRI = Samarinda, PLW = Palu, MTW = Barito Utara (Muara Teweh)).
+- Kode yang tidak ada di daftar ikut cabang utama resmi terdekat di region yang sama; ditandai "di luar daftar resmi → terdekat" di Excel master cabang. Catatan peta: "41 cabang utama (daftar resmi)".
+- Peta: kode cabang tanpa provinsi tetapi cabang utamanya punya titik kini dihitung di provinsi/pulau cabang utamanya, sehingga titik = arsiran provinsi = tombol pulau tetap sama jumlahnya.
+- Audit v55 diulang dengan master baru: 12 kondisi filter, 0 selisih.
+
 ## v55 — audit keterhubungan angka (14 Des 2026)
 - **Audit**: setiap angka yang bisa diklik (192 di kondisi default) dibandingkan dengan jumlah AWB & Rp di daftarnya, pada 12 kondisi filter (customer, cabang utama, scope, tier, region, internal/agen, basis POS, periode 30/180 hari, hari kerja Sen–Jum, kombinasi). Hasil: **0 selisih**. Invarian antarlevel juga cocok di semua kondisi: Total = Terkirim + Belum Terkirim; Terkirim = POD Balik + Bukan POD Balik; POD Balik = Sudah + Belum; Sudah = M+0..>M+2; Belum = 4 status umur = 7 rentang umur = 4 status POD = jumlah per customer = jumlah per cabang utama (peta + belum di peta); KPI Belum Balik = semuanya.
 - **Diperjelas**: "Belum di peta: 36" dulu tidak tersambung ke "Cabang utama belum ditentukan: 34" di daftar teratas. Tooltip kini merinci: 34 cabang utama belum ditentukan · 2 tanpa koordinat (DRI).

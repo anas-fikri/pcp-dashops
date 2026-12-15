@@ -197,6 +197,8 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v56 — cabang utama resmi (15 Des 2026).** Lihat `design.md` v56. *Verifikasi:* E2E v56 **175/175** (teks catatan peta diperbarui), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
+
 **v55 — audit keterhubungan angka (14 Des 2026).** Lihat `design.md` v55: 192 angka × 12 kondisi filter, 0 selisih. *Verifikasi:* E2E v55 **175/175**; cek baru gagal di v54 hanya pada rincian "belum di peta" (pencocokan angka sudah lulus di v54). axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
 
 **v54 — mode presentasi (14 Des 2026).** Lihat `design.md` v54. *Verifikasi:* E2E v54 **174/174**; cek baru gagal di v53, lulus di v54. axe 0 (6 kondisi), `php artisan test` 11/11, pint lulus.
