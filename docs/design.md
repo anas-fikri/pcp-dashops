@@ -434,6 +434,12 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v57 — Tier 1 = cabang utama resmi saja; legenda peta tidak menutupi titik (15 Des 2026)
+- **Tier dipetakan dari jenis kode cabang**, bukan lagi dari tier area di coverage: **Tier 1 · cabang utama = 41 kode resmi** (semua area kota/kabupatennya ikut Tier 1), **Tier 2 = 420 kode lainnya**, **Remote Area = 63 kode** (tetap dari coverage). Sebelumnya 78 kode punya area Tier 1 sehingga Tier 1 di peta tampak "banyak banget".
+- Label filter: "Tier 1 · cabang utama (41)"; catatan peta menyebut jumlah kode di tier terpilih; tooltip judul peta & filter Tier menjelaskan aturan baru.
+- **Legenda peta**: ditaruh otomatis di pojok peta yang kosong (kiri bawah → kanan bawah → kanan atas → kiri atas). Bila semua pojok berisi titik, legenda turun ke bawah peta dan peta dikecilkan setinggi legenda, sehingga layar 1366×768 tetap muat (bawah section 758 px). Mode presentasi memakai posisi tetap (kiri atas) karena panel 1.1 ada di kiri bawah.
+- Perkiraan lebar label angka di peta sedikit dilonggarkan agar label tidak bersinggungan saat peta dikecilkan.
+
 ## v56 — cabang utama resmi (15 Des 2026)
 - Semua widget (peta, daftar teratas, filter Cabang utama, modal, Excel) memakai **daftar cabang utama resmi** dari master grup origin: **41 cabang utama** (menggantikan 49 sementara). Nama cabang utama memakai nama resmi (mis. TGO = Kutai Kartanegara, SRI = Samarinda, PLW = Palu, MTW = Barito Utara (Muara Teweh)).
 - Kode yang tidak ada di daftar ikut cabang utama resmi terdekat di region yang sama; ditandai "di luar daftar resmi → terdekat" di Excel master cabang. Catatan peta: "41 cabang utama (daftar resmi)".

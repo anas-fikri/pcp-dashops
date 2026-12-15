@@ -1086,8 +1086,10 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .ks-x > span { white-space: nowrap; }
 .motion .in .ks-c > :is(.ks-b, .ks-st) { transform-origin: center bottom; animation: m-gy 700ms var(--ease) backwards; animation-delay: 260ms; }
 .mz-n { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; } .map-z button[aria-pressed="true"] .mz-n { color: inherit; opacity: .8; }
-.map-lg { position: absolute; bottom: 0; right: 6%; display: grid; gap: 3px; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--bg) 80%, transparent); font-size: 11px; color: var(--muted); pointer-events: none; }
+/* legenda: pojok peta yang kosong (placeLegend); bila semua pojok terisi, di bawah peta */
+.map-lg { position: absolute; bottom: 0; left: 0; display: grid; gap: 3px; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--bg) 80%, transparent); font-size: 11px; color: var(--muted); pointer-events: none; }
 .ml-r { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; } .ml-k { color: var(--ink); font-weight: 600; } .ml-ag { display: inline-flex; gap: 1px; } .ml-ag .sq { display: inline-block; width: 7px; height: 9px; }
+#map-lg.below { position: static; margin-top: 4px; }
 @media (max-width: 860px) { .map-lg { position: static; margin-top: 6px; background: none; padding: 0; } }
 .ml-s { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
 .ml-s i { display: inline-block; border-radius: 50%; background: var(--sev-hitam); opacity: .75; } .ml-s i.sq { width: 9px; height: 9px; border-radius: 2px; opacity: 1; }
@@ -1249,13 +1251,13 @@ const T = {
   'f.type': ['Internal / Agent', 'Internal / Perwakilan'],
   'f.type.tip': ['Who serves the destination area. Internal = Cabang or Satelit (our own office). Agent = Agen or Perwakilan (partner office).', 'Siapa yang melayani area tujuan. Internal = Cabang atau Satelit (kantor sendiri). Perwakilan = Agen atau Perwakilan (kantor mitra).'],
   'f.level': ['Tier', 'Tier'],
-  'f.level.tip': ['Tier of the destination area, as in the coverage master (Tier & Tipe tujuan columns): Tier 1 = main city (KOTA UTAMA), Tier 2 = follow-on city (KOTA LANJUTAN), Remote Area. Applies to every widget, the map included, and narrows the destination branch list.', 'Tier area tujuan, sesuai master coverage (kolom Tier & Tipe tujuan): Tier 1 = KOTA UTAMA, Tier 2 = KOTA LANJUTAN, Remote Area. Berlaku untuk semua widget termasuk peta, dan menyaring daftar cabang tujuan.'],
+  'f.level.tip': ['Tier of the destination branch code: Tier 1 = official main branch (41), Tier 2 = every other branch code (follow-on city), Remote Area = remote areas from the coverage master. Applies to every widget, the map included, and narrows the destination branch list.', 'Tier kode cabang tujuan: Tier 1 = cabang utama resmi (41), Tier 2 = kode cabang lain (kota lanjutan), Remote Area = area terpencil dari master coverage. Berlaku untuk semua widget, termasuk peta, dan mempersempit daftar cabang tujuan.'],
   'f.branch': ['Main branch', 'Cabang utama'],
   'f.branch.tip': ['The main branch responsible for returning the POD; its sub-branches are included. The list follows Region, Internal/Agent and Tier.', 'Cabang utama yang bertanggung jawab atas POD; sub-cabangnya ikut terhitung. Daftar mengikuti Region, Internal/Perwakilan, dan Tier.'],
   'all': ['All', 'Semua'], 'allN': ['All ({n})', 'Semua ({n})'], 'reset': ['Reset all', 'Reset semua'],
   'sc.INTRACITY': ['Intracity', 'Intracity'], 'sc.DOMESTIK': ['Domestic', 'Domestik'],
   'ty.INTERNAL': ['Internal', 'Internal'], 'ty.AGENT': ['Agent', 'Perwakilan'],
-  'lv.BRANCH': ['Tier 1 · main city', 'Tier 1 · kota utama'], 'lv.SUB': ['Tier 2 · follow-on city', 'Tier 2 · kota lanjutan'], 'lv.SITE': ['Remote Area', 'Remote Area'],
+  'lv.BRANCH': ['Tier 1 · main branch', 'Tier 1 · cabang utama'], 'lv.SUB': ['Tier 2 · follow-on city', 'Tier 2 · kota lanjutan'], 'lv.SITE': ['Remote Area', 'Remote Area'],
   'lvs.BRANCH': ['Tier 1', 'Tier 1'], 'lvs.SUB': ['Tier 2', 'Tier 2'], 'lvs.SITE': ['Remote Area', 'Remote Area'],
   'wd': ['WD', 'HK'],
   'ww.ms': ['Mon–Sat', 'Senin–Sabtu'], 'ww.mf': ['Mon–Fri', 'Senin–Jumat'],
@@ -1371,7 +1373,7 @@ const T = {
   'bl.ot': ['On-time return', 'Tepat waktu'],
   'top': ['Back to top', 'Kembali ke atas'],
   'map.title': ['Where POD not returned are · per main branch', 'Sebaran POD belum balik · per cabang utama'],
-  'map.tip': ['Each circle = POD not returned. Without a Tier: one main branch, its sub-branches included. With a Tier selected: one branch code (CityCode), as in the coverage master. Size = AWB, colours = age. Zoom with the island buttons. Click a circle for its AWB list.', 'Setiap lingkaran = POD belum balik. Tanpa Tier: satu cabang utama, termasuk sub-cabangnya. Saat Tier dipilih: satu kode cabang (CityCode), seperti master coverage. Ukuran = AWB, warna = umur. Perbesar per pulau dengan tombol pulau. Klik lingkaran untuk daftar AWB-nya.'],
+  'map.tip': ['Each circle = POD not returned. Without a Tier: one main branch, its sub-branches included. With a Tier selected: one branch code (CityCode) — Tier 1 = the 41 official main branches only, Tier 2 = other codes. Size = AWB, colours = age. Zoom with the island buttons. Click a circle for its AWB list.', 'Setiap lingkaran = POD belum balik. Tanpa Tier: satu cabang utama, termasuk sub-cabangnya. Saat Tier dipilih: satu kode cabang (CityCode) — Tier 1 = hanya 41 cabang utama resmi, Tier 2 = kode lainnya. Ukuran = AWB, warna = umur. Perbesar per pulau dengan tombol pulau. Klik lingkaran untuk daftar AWB-nya.'],
   'map.sub': ['dot = main branch (or branch code when a Tier is selected) · size = AWB · colour = age · province shade = AWB per province', 'titik = cabang utama (kode cabang saat Tier dipilih) · ukuran = AWB · warna = umur · arsiran provinsi = AWB per provinsi'],
   'map.sug': ['{n} main branches (official list)', '{n} cabang utama (daftar resmi)'],
   'n.kids': ['{n} branches', '{n} cabang'],
@@ -1389,7 +1391,7 @@ const T = {
   'rank.code': ['Branch (CityCode)', 'Cabang (kode CityCode)'],
   'sp.code': ['Branch: {x}', 'Cabang: {x}'],
   'tp.areas': ['areas T1/T2/Remote {a}', 'area T1/T2/Remote {a}'],
-  'map.code': ['{x} selected: per branch code, as in the coverage master ({n} branches have this tier)', '{x} dipilih: per kode cabang seperti master coverage ({n} cabang punya tier ini)'],
+  'map.code': ['{x} selected: one dot per branch code ({n} codes in this tier)', '{x} dipilih: satu titik per kode cabang ({n} kode di tier ini)'],
   'xl.byCode': ['Per branch (code)', 'Per cabang (kode)'],
   'isl.all': ['All', 'Semua'], 'mlg.size': ['Dot = AWB · colour = age', 'Titik = AWB · warna = umur'], 'mlg.age': ['Colour = age', 'Warna = umur'], 'mlg.prov': ['Shade = AWB per province', 'Arsiran = AWB per provinsi'],
   'isl.sum': ['Sumatra', 'Sumatera'],
@@ -1580,7 +1582,10 @@ const LEVELS = ['BRANCH', 'SUB', 'SITE'];
 const OFF_GROUP = { Cabang: 'INTERNAL', Satelit: 'INTERNAL', Agen: 'AGENT', Perwakilan: 'AGENT' };
 // cabang = kode 3 huruf CityCode (area & tier di bawahnya, region = RegionName). Sub-cabang IKUT cabang utamanya (m):
 // cabang utama & anggota = master grup origin resmi (prototype/data/cabang-utama.csv); kode di luar daftar -> cabang utama terdekat di region yang sama
-const BR = Object.fromEntries(BRANCH_MASTER.map(m => [m.c, { code: m.c, name: m.n, reg: m.r, areas: m.a, office: m.o, p: m.p || '?', ll: m.ll || null, m: m.m || '?', ms: m.ms || 'belum', main: !!m.mk }]));
+// Tier = jenis kode cabang: Tier 1 = cabang utama resmi (semua area kota/kabupatennya), Tier 2 = kode lain, Remote Area tetap dari coverage
+const tierA = m => (m.mk ? [m.a[0] + m.a[1], 0, m.a[2]] : [0, m.a[0] + m.a[1], m.a[2]]);
+const tierO = m => (m.mk ? [m.o[0] || m.o[1], '', m.o[2]] : ['', m.o[1] || m.o[0], m.o[2]]);
+const BR = Object.fromEntries(BRANCH_MASTER.map(m => [m.c, { code: m.c, name: m.n, reg: m.r, areas: tierA(m), office: tierO(m), p: m.p || '?', ll: m.ll || null, m: m.m || '?', ms: m.ms || 'belum', main: !!m.mk }]));
 const BRANCHES = Object.values(BR).sort((a, b) => a.name.localeCompare(b.name));
 const MAINS = BRANCHES.filter(b => b.main);
 const KIDS = Object.fromEntries(MAINS.map(b => [b.code, BRANCHES.filter(x => x.m === b.code)]));
@@ -1915,6 +1920,25 @@ const ISL_PROV = { sum: ['Aceh', 'Sumatera Utara', 'Sumatera Barat', 'Riau', 'Ke
   sul: ['Sulawesi Utara', 'Gorontalo', 'Sulawesi Tengah', 'Sulawesi Barat', 'Sulawesi Selatan', 'Sulawesi Tenggara'],
   nus: ['Nusatenggara Barat', 'Nusa Tenggara Timur'], map: ['Maluku', 'Maluku Utara', 'Papua', 'Papua Barat'] };
 const inIsl = code => !MAPZ || ISL_PROV[MAPZ].includes(BR[code].p);   // anggota pulau = provinsi cabang (bukan kotak koordinat)
+// legenda tidak boleh menutup titik/label: coba 4 pojok, pakai yang kosong; kalau tak ada, taruh di bawah peta
+function placeLegend() {
+  const lg = $('#map-lg'), box = $('#map');
+  if (!lg || !box || getComputedStyle(lg).position === 'static' && !lg.classList.contains('below')) return;
+  if (document.body.classList.contains('present')) { lg.classList.remove('below'); lg.removeAttribute('style'); return; }   // presentasi: posisi dari CSS (pojok kiri atas, panel 1.1 di kiri bawah)
+  const marks = [...box.querySelectorAll('svg circle, svg text')].map(e => e.getBoundingClientRect()).filter(r => r.width);
+  const top = ($('#map-z')?.getBoundingClientRect().bottom || 0) - box.getBoundingClientRect().top + 4;
+  const spots = [{ bottom: '0', left: '0' }, { bottom: '0', right: '0' }, { top: top + 'px', right: '0' }, { top: top + 'px', left: '0' }];
+  lg.classList.remove('below');
+  for (const sp of spots) {
+    lg.style.top = sp.top || 'auto'; lg.style.bottom = sp.bottom || 'auto'; lg.style.left = sp.left || 'auto'; lg.style.right = sp.right || 'auto';
+    const L = lg.getBoundingClientRect();
+    if (!marks.some(r => r.right > L.left && r.left < L.right && r.bottom > L.top && r.top < L.bottom)) return;
+  }
+  // tak ada pojok kosong: legenda di bawah, peta dikecilkan setinggi legenda agar tinggi section tetap (layar 1366×768)
+  lg.classList.add('below'); lg.style.inset = '';
+  const svg = box.querySelector('svg');
+  if (svg && !document.body.classList.contains('present')) { const h = svg.getBoundingClientRect().height; svg.style.height = Math.max(160, h - lg.offsetHeight - 4) + 'px'; svg.style.width = '100%'; svg.style.overflow = 'hidden'; }
+}
 function renderMap() {
   // tanpa Tier: satu titik per CABANG UTAMA (sub-cabang ikut); Tier dipilih: satu titik per KODE CABANG seperti master coverage
   const by = brGroups(), code = brKey() === 'dst', bb = (ISL.find(x => x[0] === MAPZ) || ISL[0])[1];
@@ -1949,7 +1973,7 @@ function renderMap() {
   });
   vis.forEach((o, i) => {
     if (i >= maxLab) return;
-    const n = fmt(o.rows.length), v = `${o.m} · ${rp(sumV(o.rows))}`, w = Math.max(n.length * fs * .62, v.length * fs * .47) + 4, h = lh * 2;
+    const n = fmt(o.rows.length), v = `${o.m} · ${rp(sumV(o.rows))}`, w = Math.max(n.length * fs * .62, v.length * fs * .5) + 4, h = lh * 2;
     const opts = [[o.x + o.r + 3, o.y - h / 2], [o.x - o.r - 3 - w, o.y - h / 2], [o.x - w / 2, o.y - o.r - h - 2], [o.x - w / 2, o.y + o.r + 2]];
     for (const [lx, ly] of opts) {
       const bx = { x: lx, y: ly, w, h };
@@ -1977,6 +2001,7 @@ function renderMap() {
   const ppu = wpx / vb[2], rPx = f => Math.max(2.5, (3 + 13 * Math.sqrt(f)) * bs * ppu), sizes = [1, .25, .04].map(f => ({ f, n: Math.max(1, Math.round(max * f)) })).filter((x, i, a) => !i || x.n < a[i - 1].n);
   $('#map-lg').innerHTML = `<div class="ml-r"><span class="ml-k">${esc(t('mlg.size'))}</span><span class="ml-ag">${SEV.map(x => `<i class="sq bg-${x.k}" title="${esc(L(x.label))}"></i>`).join('')}</span>${sizes.map(x => `<span class="ml-s"><i style="width:${(rPx(x.n / max) * 2).toFixed(1)}px;height:${(rPx(x.n / max) * 2).toFixed(1)}px"></i>${fmt(x.n)}</span>`).join('')}</div>
     <div class="ml-r"><span class="ml-k">${esc(t('mlg.prov'))}</span><span class="ml-ramp">${[0, 1, 2, 3, 4, 5].map(s => `<i class="pv-sw${s ? ' ch' + s : ''}"></i>`).join('')}</span><span class="ml-mm">0–${fmt(pMax)}</span></div>`;
+  placeLegend();
   $('#map-tier').innerHTML = [''].concat(LEVELS).map(x => `<button type="button" data-lvset="${x}" aria-pressed="${S.lv === x}">${esc(x ? t('lvs.' + x) : t('all'))}</button>`).join('');
 }
 let mapW = 0;

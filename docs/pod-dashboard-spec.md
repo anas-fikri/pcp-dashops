@@ -175,6 +175,9 @@ Temuan kualitas data:
 - Ada kolom tanpa judul (kolom ke-12) berisi angka pada 4 baris; diabaikan.
 - 233 baris INTERNATIONAL dikecualikan.
 
+### Tier 1 = cabang utama resmi (v57, 15 Des 2026)
+Masukan user: Tier 1 di peta terlalu banyak, harusnya hanya cabang utama. Aturan baru (menggantikan "Tier melekat pada area" untuk Tier 1/2): **Tier 1 = 41 kode cabang utama resmi** (seluruh area kota/kabupatennya), **Tier 2 = kode cabang lain** (420), **Remote Area tetap dari coverage** (63 kode). Angka 78/415 di v30 di bawah sudah tidak berlaku. Bila cabang utama resmi berubah, cukup perbarui `prototype/data/cabang-utama.csv`.
+
 ### Tier = tampilan per kode cabang, zoom pulau (v30, 14 Des 2026)
 Masukan user: bila Tier dipilih, tampilkan data seperti Excel coverage; peta diberi area pulau untuk zoom.
 - **Tanpa Tier:** per cabang utama (v29). **Tier dipilih** (filter atas atau tombol Tier di peta): peta, 1.1, tooltip, 5.1, dan Excel peta beralih ke **per kode cabang (3 huruf CityCode)** seperti di `coverage_area_20260123.xlsx`, karena Tier melekat pada area kode itu. Hanya kode yang punya area tier tersebut yang muncul (Tier 1 = 78 kode, Tier 2 = 415, Remote Area = 63). Tooltip menyebut region, cabang utamanya, dan jumlah area T1/T2/Remote. Klik titik = AWB kode itu saja (`dst`).

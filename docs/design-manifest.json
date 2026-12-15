@@ -74,7 +74,8 @@
         "export_reconciled": true,
         "present_title_vs_desc": true,
         "numbers_linked_across_levels": true,
-        "official_main_branches": true
+        "official_main_branches": true,
+        "tier1_main_only": true
       },
       "conformance": "pass",
       "status": "specified",
