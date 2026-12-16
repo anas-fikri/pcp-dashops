@@ -197,6 +197,8 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v63 — 2.2 = 3.1 (16 Des 2026).** Lihat `design.md` v63. *Verifikasi:* E2E v63 **190/190** (tes baru: 9 angka 3.1 sama persis di 2.2, total Sudah + Belum = POD Balik; v62 gagal), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
+
 **v62 — legenda warna per visual (16 Des 2026).** Lihat `design.md` v62. *Verifikasi:* E2E v62 **189/189** (tes baru: 9 blok berwarna masing-masing punya legenda, setiap warna bernama & berswatch; tes legenda lama diarahkan ke legenda per blok; v61 gagal), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
 
 **v61 — re-verifikasi bagian 2: ringkasan + tabel pohon (16 Des 2026).** User menilai v60 "malah kaya rusak". Analisis & keputusan di `design.md` v61. Komposisi: kartu KPI (ada) + komponen baru *tabel pohon* (baris tombol, kolom angka tetap, batang porsi) — memakai token yang ada (`--data-ret`, warna umur, `c-nd`, `c-none`, `--muted`), tidak ada warna baru → tidak perlu eskalasi ke design system. *Verifikasi:* E2E v61 **188/188** (tes v60 diganti: 11 baris, anak = jumlah induk, angka satu kolom, ber-Rp, urutan 2.1–2.4; tiap baris = daftar AWB sebanyak angkanya; gagal di v60), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, HP 390 tanpa geser, `php artisan test` 11/11, pint lulus.

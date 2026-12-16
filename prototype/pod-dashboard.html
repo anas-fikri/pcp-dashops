@@ -1079,6 +1079,8 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .tt-r.d1 .tt-n, .tt-r.d2 .tt-n, .tt-r.d3 .tt-n { font-weight: 600; }
 .tt-v { text-align: right; font-weight: 700; } .tt-rp, .tt-p { text-align: right; color: var(--muted); font-size: var(--t-meta); }
 .tt-b { height: 10px; background: color-mix(in srgb, var(--line) 50%, transparent); border-radius: 2px; overflow: hidden; } .tt-bw { display: flex; height: 100%; }
+.tt-r.is-tot { border-top: 1px dashed var(--line); background: color-mix(in srgb, var(--soft) 60%, transparent); } .tt-r.is-tot .tt-n, .tt-r.is-tot .tt-v { font-weight: 700; }
+.tt-s { position: absolute; left: calc(var(--d) * 22px - 17px); top: 0; font-style: normal; color: var(--muted); font-size: 12px; }
 .tt-bw .c-ink { background: var(--muted); opacity: .55; }
 @media (max-width: 760px) { .tt-h { display: none; } .tt-r { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 10px; } .tt-p { display: none; } .tt-b { grid-column: 1 / -1; } .tt-n { padding-left: calc(var(--d) * 12px); } .tt-g { left: calc(var(--d) * 12px - 10px); width: 7px; } }
 .k-sp { display: grid; gap: 3px; margin-top: 4px; }
@@ -1492,7 +1494,7 @@ const T = {
   'rk.tip': ['Open the AWB list not returned for {x}', 'Buka daftar AWB belum balik untuk {x}'],
   'kl.ot': ['On time', 'Tepat waktu'], 'vc.h': ['Targets that need action', 'Target yang perlu tindakan'], 'vc.hok': ['Targets', 'Target'],
   'vc.d': ['not met first (!) · click a card for its AWB list', 'yang belum tercapai di depan (!) · klik kartu untuk daftar AWB-nya'],
-  'kp.h': ['Summary', 'Ringkasan'], 'tt.h': ['Breakdown · from total to detail', 'Rincian · dari total ke detail'], 'tt.d': ['Same tree as the POD flow: each row is part of the row above it · click a row for its AWB list', 'Mengikuti pohon POD: setiap baris adalah bagian dari baris di atasnya · klik baris untuk daftar AWB-nya'], 'tt.lvl': ['Level', 'Tingkat'], 'tt.par': ['% of parent', '% dari induk'], 'tt.all': ['Share of all shipments', 'Porsi dari semua kiriman'], 'kp.d': ['Delivered → returned → on time; not returned = still to chase · small charts per POS week (last 12), click a column for its AWB list', 'Terkirim → sudah balik → tepat waktu; belum balik = yang masih harus ditagih · grafik kecil per minggu POS (12 terakhir), klik kolom untuk daftar AWB-nya'],
+  'kp.h': ['Summary', 'Ringkasan'], 'tt.h': ['Breakdown · from total to detail', 'Rincian · dari total ke detail'], 'tt.d': ['Same tree as the POD flow (3.1): each row is part of the row above it; Σ rows = Intracity + Domestic · click a row for its AWB list', 'Mengikuti pohon POD, sama dengan 3.1: setiap baris adalah bagian dari baris di atasnya; baris Σ = Intracity + Domestik · klik baris untuk daftar AWB-nya'], 'tt.lvl': ['Level', 'Tingkat'], 'tt.tot': ['Total {x}', 'Total {x}'], 'tt.totTip': ['Intracity + Domestic; same as the column in 3.1', 'Intracity + Domestik; sama dengan kolom di 3.1'], 'tt.par': ['% of parent', '% dari induk'], 'tt.all': ['Share of all shipments', 'Porsi dari semua kiriman'], 'kp.d': ['Delivered → returned → on time; not returned = still to chase · small charts per POS week (last 12), click a column for its AWB list', 'Terkirim → sudah balik → tepat waktu; belum balik = yang masih harus ditagih · grafik kecil per minggu POS (12 terakhir), klik kolom untuk daftar AWB-nya'],
   'ks.part': ['(current week, not complete)', '(minggu berjalan, belum lengkap)'], 'lg.line': ['line = target', 'garis = target'], 'ks.wk': ['per POS week', 'per minggu POS'], 'ks.when': ['returned in', 'balik di'],
   'ks.kirim': ['Week of {d}: {n} delivered · {v}', 'Minggu {d}: {n} terkirim · {v}'], 'ks.not': ['Week of {d}: {n} not returned yet · {v}', 'Minggu {d}: {n} belum balik · {v}'],
   'ks.ret': ['Returned in {m}: {n} ({p}) · {v}', 'Balik di {m}: {n} ({p}) · {v}'], 
@@ -2096,14 +2098,16 @@ function renderNow() {
   // v61: rincian bertingkat = tabel pohon POD (seperti laporan keuangan): nama menjorok, angka rata kanan di kolom yang sama
   const TT = [['all', { node: 'all' }, 0], ['kirim', { node: 'kirim' }, 1], ['balik', { node: 'balik' }, 2],
     ...['INTRACITY', 'DOMESTIK'].flatMap(sc => [['sc-' + sc, { node: 'balik', scope: sc }, 3], ['sudah', { node: 'sudah', scope: sc }, 4], ['belum', { node: 'belum', scope: sc }, 4]]),
-    ['tidak', { node: 'tidak' }, 2], ['ND', { node: 'ND' }, 1]].map(([id, sp, d]) => ({ id, sp, d, rows: F.filter(testOf(sp)) }));
+    // v63: subtotal status (Intracity + Domestik) = kolom Sudah / Belum Balik di 3.1 — angka yang sama tampil di kedua tempat
+    ['sudah', { node: 'sudah' }, 3, true], ['belum', { node: 'belum' }, 3, true],
+    ['tidak', { node: 'tidak' }, 2], ['ND', { node: 'ND' }, 1]].map(([id, sp, d, tot]) => ({ id, sp, d, tot, rows: F.filter(testOf(sp)) }));
   const nAll = Math.max(1, TT[0].rows.length);
-  TT.forEach((r, i) => { r.par = TT.slice(0, i).reverse().find(q => q.d === r.d - 1); });
-  const ttName = r => (r.id.startsWith('sc-') ? t('sc.' + r.id.slice(3)) : nl(r.id));
+  TT.forEach((r, i) => { r.par = TT.slice(0, i).reverse().find(q => q.d === r.d - 1 && !q.tot); });
+  const ttName = r => (r.id.startsWith('sc-') ? t('sc.' + r.id.slice(3)) : r.tot ? t('tt.tot', { x: nl(r.id) }) : nl(r.id));
   const ttBar = r => r.id === 'sudah' ? `<span class="c-ret" style="flex:1"></span>` : r.id === 'belum' ? `<span class="agestack" style="flex:1">${ageSegs(r.rows)}</span>` : `<span class="${r.id === 'ND' ? 'c-nd' : r.id === 'tidak' ? 'c-none' : 'c-ink'}" style="flex:1"></span>`;
   $('#kpi-tree').innerHTML = `<div class="tt-h" aria-hidden="true"><span>${esc(t('tt.lvl'))}</span><span>AWB</span><span>${esc(t('c.val'))}</span><span>${esc(t('tt.par'))}</span><span>${esc(t('tt.all'))}</span></div>`
-    + TT.map(r => `<button type="button" class="tt-r d${r.d}${r.id === 'belum' ? ' is-out' : ''}" data-n="${r.rows.length}" data-open="${spec(r.sp)}" data-tip="${esc(`${r.par ? ttName(r.par) + ' › ' : ''}${ttName(r) + (r.d === 4 ? ' · ' + ttName(TT.find(q => q === r.par)) : '')}: ${fmt(r.rows.length)} AWB · ${rp(sumV(r.rows), true)}`)}">
-      <span class="tt-n" style="--d:${r.d}">${r.d ? '<i class="tt-g" aria-hidden="true"></i>' : ''}${esc(ttName(r))}</span>
+    + TT.map(r => `<button type="button" class="tt-r d${r.d}${r.id === 'belum' ? ' is-out' : ''}${r.tot ? ' is-tot' : ''}" data-n="${r.rows.length}" data-open="${spec(r.sp)}" data-tip="${esc(`${r.par ? ttName(r.par) + ' › ' : ''}${ttName(r) + (r.d === 4 ? ' · ' + ttName(r.par) : '') + (r.tot ? ' · ' + t('tt.totTip') : '')}: ${fmt(r.rows.length)} AWB · ${rp(sumV(r.rows), true)}`)}">
+      <span class="tt-n" style="--d:${r.d}">${r.tot ? '<i class="tt-s" aria-hidden="true">Σ</i>' : r.d ? '<i class="tt-g" aria-hidden="true"></i>' : ''}${esc(ttName(r))}</span>
       <b class="tt-v">${fmt(r.rows.length)}</b><span class="tt-rp">${rp(sumV(r.rows))}</span>
       <span class="tt-p">${r.par ? fp(pct(r.rows.length, r.par.rows.length)) : ''}</span>
       <span class="tt-b"><span class="tt-bw" style="width:${Math.max(r.rows.length ? .6 : 0, r.rows.length / nAll * 100)}%">${ttBar(r)}</span></span></button>`).join('');

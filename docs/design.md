@@ -434,6 +434,10 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v63 — 2.2 dan 3.1 menampilkan angka yang sama (16 Des 2026)
+- Masukan user: "angka pada 2.2 dan 3.1 beda?". Hasil cek 8 kondisi filter: angka dasar **selalu sama** (7 node bersama, 0 selisih). Yang beda adalah **pengelompokan**: 3.1 menampilkan Sudah / Belum Balik sebagai total (3.921 · 607), sedangkan 2.2 hanya per rute (1.579 + 2.342; 235 + 372), sehingga angka total & persennya (86,6% vs 87,0% / 86,3%) tidak pernah terlihat di 2.2.
+- Perbaikan: 2.2 diberi dua **baris subtotal Σ** di bawah POD Balik — **Total Sudah Balik** dan **Total Belum Balik** (Intracity + Domestik), latar tipis + garis putus di atas, persen terhadap POD Balik. Kini setiap angka kolom 3.1 sampai Sudah / Belum Balik muncul sama persis di 2.2.
+
 ## v62 — legenda warna di setiap visual (16 Des 2026)
 - Aturan baru: **setiap visual yang memakai warna punya legenda "Warna" sendiri tepat di bawahnya**, hanya berisi warna yang dipakai visual itu (bukan satu legenda umum di dasar bagian). Satu helper `colorKey(keys)` dipakai semua blok supaya nama & swatch konsisten.
 - Lokasi: 2.1 Ringkasan (sudah balik, balik di M+0…>M+2, status umur, bukan POD balik, belum terkirim, garis target, pudar = minggu berjalan) · 2.2 Rincian (abu = jumlah belum dipilah, + warna status) · 2.3 Target (sudah balik, kritis, garis target, ✓/!) · 2.4 per bulan kirim · 3.1 Sankey · 3.3 (status umur, sebelumnya hanya kalimat) · 3.4 rute · 4.2 sebaran umur · 5 daftar teratas (status umur + "batang kecil = porsi yang kritis"). Peta (1) dan 3.2 sudah punya legenda sendiri.
