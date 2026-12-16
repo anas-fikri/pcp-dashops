@@ -434,6 +434,12 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v62 — legenda warna di setiap visual (16 Des 2026)
+- Aturan baru: **setiap visual yang memakai warna punya legenda "Warna" sendiri tepat di bawahnya**, hanya berisi warna yang dipakai visual itu (bukan satu legenda umum di dasar bagian). Satu helper `colorKey(keys)` dipakai semua blok supaya nama & swatch konsisten.
+- Lokasi: 2.1 Ringkasan (sudah balik, balik di M+0…>M+2, status umur, bukan POD balik, belum terkirim, garis target, pudar = minggu berjalan) · 2.2 Rincian (abu = jumlah belum dipilah, + warna status) · 2.3 Target (sudah balik, kritis, garis target, ✓/!) · 2.4 per bulan kirim · 3.1 Sankey · 3.3 (status umur, sebelumnya hanya kalimat) · 3.4 rute · 4.2 sebaran umur · 5 daftar teratas (status umur + "batang kecil = porsi yang kritis"). Peta (1) dan 3.2 sudah punya legenda sendiri.
+- Legenda umum lama di dasar bagian 2 dihapus (digantikan legenda per blok).
+- Modal tidak diubah: warna di sana selalu disertai teks namanya (mis. "Kritis").
+
 ## v61 — Bagian 2: ringkasan dulu, lalu rincian sebagai tabel pohon (16 Des 2026; menggantikan v60)
 **Kenapa v60 terasa rusak** (analisis): (1) dua jenis komponen bercampur dalam satu tangga — chip satu baris di tingkat 1/3/4, kartu tinggi bergrafik di tingkat 2/5 — sehingga mata tidak menemukan pola; (2) tiap tingkat menjorok, jadi angka tidak pernah berada di kolom yang sama dan tidak bisa dibandingkan dengan melirik ke bawah; (3) kartu Terkirim yang tinggi meninggalkan ruang kosong besar di sebelah Belum Terkirim; (4) ringkasan (angka yang paling sering dicari) baru muncul di tingkat 5, paling bawah.
 **Pola yang dipakai** = pola yang sudah akrab bagi pembaca angka operasional: **laporan bertingkat seperti laporan keuangan / outline Excel** — nama menjorok, angka rata kanan dalam kolom tetap, dan **ringkasan di atas** (inverted pyramid: jawaban dulu, rincian sesudahnya).

@@ -1132,7 +1132,10 @@ body.present .wrap:has(#s-map.active) { max-width: none; }
 .verdict { border: 0; padding: 0; background: none; margin: 0; }
 .verdict .vc-top { display: block; margin: -6px 0 12px; } .verdict .vc-top b { color: var(--ink); font-weight: 600; }
 :is(.sub-blk, #targets, .fd, .scs, .sub-h.ag-ch) { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 22px; }
-#targets { row-gap: 10px; } #legend { border-top: 1px dashed var(--line); margin-top: 18px; padding-top: 12px; }
+#targets { row-gap: 10px; }
+.ckey { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); gap: 4px 16px; } .ckey .lg-k { font-weight: 700; color: var(--ink); }
+.ck-mini { display: inline-block; width: 22px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; } .ck-mini span { display: block; width: 40%; height: 100%; background: var(--sev-ungu); }
+.lg i.ck-ink { background: var(--muted); opacity: .55; } .lg i.ck-part { opacity: .45; }
 .ks-k .ks-c { position: relative; }
 .ks-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ks-line polyline { fill: none; stroke: var(--ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
@@ -1195,12 +1198,12 @@ body.present .rules-box { display: none; } body.present .sec { border: 0; border
   <section class="sec slide" id="s-now" aria-labelledby="now-title">
     <div class="sec-h"><h2 id="now-title"><span class="no">2</span><span class="term" data-t="now.title" data-tt="now.tip"></span></h2><span class="sec-m" id="now-meta"></span><button type="button" class="xbtn" data-xport="now" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <div class="sub-blk" id="kpi-blk"><h3 class="sub-h"><span class="no">2.1</span><span data-t="kp.h"></span></h3><p class="sub-d" data-t="kp.d"></p>
-    <div class="kpis" id="kpis"></div></div>
+    <div class="kpis" id="kpis"></div><div id="ck-kpi"></div></div>
     <div class="sub-blk" id="tree-blk"><h3 class="sub-h"><span class="no">2.2</span><span data-t="tt.h"></span></h3><p class="sub-d" data-t="tt.d"></p>
-    <div class="tt" id="kpi-tree"></div></div>
-    <div class="verdict" id="status" aria-live="polite"></div>
-    <div class="tgts" id="targets"></div>
-    <div class="legend" id="legend"></div>
+    <div class="tt" id="kpi-tree"></div><div id="ck-tree"></div></div>
+    <div class="verdict" id="status" aria-live="polite"></div><div id="ck-tgt"></div>
+    <div class="tgts" id="targets"></div><div id="ck-coh"></div>
+    <div id="legend" hidden></div>
   </section>
 
   <section class="sec slide" id="s-tree" aria-labelledby="flow-title">
@@ -1216,6 +1219,7 @@ body.present .rules-box { display: none; } body.present .sec { border: 0; border
   <section class="sec slide" id="s-rank" aria-labelledby="rank-title">
     <div class="sec-h"><h2 id="rank-title"><span class="no">5</span><span class="term" data-t="rank.title" data-tt="rank.tip"></span></h2><span class="sec-m" data-t="rank.sub"></span><button type="button" class="xbtn" data-xport="rank" data-tt="xp.tip"><span data-t="xp"></span></button></div>
     <div class="rank2"><div><h3 class="sub-h"><span class="no">5.1</span><span id="rk-br-h"></span></h3><div id="rk-br-top"></div><ol class="rk-list" id="rk-br"></ol></div><div><h3 class="sub-h"><span class="no">5.2</span><span data-t="f.cust"></span></h3><div id="rk-cust-top"></div><ol class="rk-list" id="rk-cust"></ol></div></div>
+  <div id="ck-rank"></div>
   </section>
 
   <details class="sec rules-box">
@@ -1447,7 +1451,7 @@ const T = {
   'tg.run': ['month still running', 'bulan berjalan'], 'tg.met': ['met', 'tercapai'], 'tg.backn': ['{n} AWB returned', '{n} AWB sudah balik'],
   'kx.kirim': ['{p} of {n} shipments · {x} not delivered yet', '{p} dari {n} kiriman · {x} belum terkirim'],
   'kx.crit': ['{n} critical ({p}) · limit {m}%', '{n} kritis ({p}) · batas {m}%'],
-  'lg.k': ['Status', 'Status'], 'lg.when': ['Back in', 'Balik di'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['not met yet', 'belum tercapai'],
+  'lg.k': ['Status', 'Status'], 'ck.h': ['Colours', 'Warna'], 'ck.cshare': ['small bar = share that is critical', 'batang kecil = porsi yang kritis'], 'ck.ink': ['Total (no status yet)', 'Jumlah (belum dipilah)'], 'ck.part': ['pale = current week, not complete', 'pudar = minggu berjalan, belum lengkap'], 'lg.when': ['Back in', 'Balik di'], 'lg.tgt': ['Target', 'Target'], 'lg.met': ['met', 'tercapai'], 'lg.below': ['not met yet', 'belum tercapai'],
   'fl.sub': ['One picture of the whole flow, then where returned POD stop and where outstanding POD are held. Click any number for its AWB list.', 'Satu gambar untuk seluruh alur, lalu sampai tahap mana POD yang sudah balik dan di mana POD yang belum balik tertahan. Klik angka untuk daftar AWB-nya.'],
   'st.from': ['From', 'Dari'], 'st.next': ['see {x}', 'lanjut di {x}'], 'st.when': ['Returned in:', 'Kembali di:'],
   'st.q1': ['Delivered yet?', 'Sudah terkirim?'], 'st.q2': ['Must the POD come back?', 'Wajib POD balik?'], 'st.q3': ['Is the POD back?', 'POD sudah balik?'],
@@ -2120,13 +2124,31 @@ function renderNow() {
   $('#targets').innerHTML = `<div class="tg-h"><span class="tg-k sub-h"><span class="no">2.4</span>${t('tg.title')}</span><span class="sub-d">${t('tg.sub')} · ${t('m.key')}</span></div>${tg('m0', cohStats('m0'))}${tg('m1', T1)}${tg('m2', T2)}`;
 }
 
+// v62: setiap visual berwarna punya legenda sendiri tepat di bawahnya (hanya warna yang dipakai visual itu)
+function colorKey(keys) {
+  const sw = (cls, txt, tip) => `<span class="lg"${tip ? ` data-tip="${esc(tip)}"` : ''}><i class="${cls}"></i>${esc(txt)}</span>`;
+  const K = {
+    ret: () => sw('c-ret', nl('sudah')),
+    when: () => [0, 1, 2, 3].map(k => sw('c-ret c-r' + k, k < 3 ? `${t('ks.when')} M+${k}` : `${t('ks.when')} >M+2`, nl('r' + k))).join(''),
+    age: () => SEV.map(x => sw('bg-' + x.k, `${L(x.label)} ${rangeTxt(x, 6)}`, `${L(x.short)}. ${sevRanges(x)}`)).join(''),
+    crit: () => sw('bg-ungu', L(SEVK.ungu.label), L(SEVK.ungu.short)),
+    cshare: () => `<span class="lg"><span class="ck-mini" aria-hidden="true"><span></span></span>${esc(t('ck.cshare'))}</span>`,
+    none: () => sw('c-none', nl('tidak')), nd: () => sw('c-nd', nl('ND')), ink: () => sw('ck-ink', t('ck.ink')),
+    ot: () => sw('c-ret', t('kl.ot')),
+    tick: () => `<span class="lg"><span class="lg-tick" aria-hidden="true"></span>${esc(t('lg.line'))}</span>`,
+    marks: () => `<span class="lg"><b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('lg.met'))}</span><span class="lg"><b class="lg-m" aria-hidden="true">!</b>${esc(t('lg.below'))}</span>`,
+    part: () => sw('c-ret ck-part', t('ck.part')),
+    sla: () => `<span class="lg-n">${esc(t('lg.sla'))}</span>`, m: () => `<span class="lg-n">${esc(t('m.short'))}</span>`,
+  };
+  return `<div class="legend ckey" role="note" aria-label="${esc(t('ck.h'))}"><span class="lg-k">${esc(t('ck.h'))}</span>${keys.map(k => K[k]()).join('')}</div>`;
+}
 function renderLegend() {
-  const sw = (cls, txt, tip) => `<span class="lg" data-tip="${esc(tip || '')}"><i class="${cls}"></i>${esc(txt)}</span>`;
-  const grp = (k, items) => `<span class="lg-g"><span class="lg-k">${t(k)}</span>${items}</span>`;
-  $('#legend').innerHTML = grp('lg.k', sw('c-ret', nl('sudah')) + sw('c-none', nl('tidak')) + sw('c-nd', nl('ND')))
-    + grp('lg.when', [0, 1, 2, 3].map(k => sw('c-ret c-r' + k, k < 3 ? `M+${k}` : '>M+2', nl('r' + k))).join('') + `<span class="lg-n">${t('m.short')}</span>`)
-    + grp('lg.age', SEV.map(x => sw('bg-' + x.k, `${L(x.label)} ${rangeTxt(x, 6)}`, `${L(x.short)}. ${sevRanges(x)}`)).join('') + `<span class="lg-n">${t('lg.sla')}</span>`)
-    + grp('lg.tgt', `<span class="lg"><b class="lg-m t-ok" aria-hidden="true">✓</b>${esc(t('lg.met'))}</span><span class="lg"><b class="lg-m" aria-hidden="true">!</b>${esc(t('lg.below'))}</span><span class="lg"><span class="lg-tick" aria-hidden="true"></span>${esc(t('lg.line'))}</span>`);
+  $('#ck-kpi').innerHTML = colorKey(['ret', 'when', 'age', 'none', 'nd', 'tick', 'part', 'm']);
+  $('#ck-tree').innerHTML = colorKey(['ink', 'ret', 'age', 'none', 'nd']);
+  $('#ck-tgt').innerHTML = colorKey(['ret', 'crit', 'tick', 'marks']);
+  $('#ck-coh').innerHTML = colorKey(['ret', 'age', 'nd', 'tick', 'marks']);
+  $('#ck-rank').innerHTML = colorKey(['age', 'cshare', 'sla']);
+  $('#legend').innerHTML = '';
 }
 
 function prevRows() { const [a, b] = range(), len = b - a + 1; return ROWS.filter(r => r.pos >= a - len && r.pos <= a - 1 && inDims(r)); }
@@ -2247,7 +2269,7 @@ function renderFlow(cnt) {
     + step('', 'st.q3', 'balik', seg('sudah', 'balik', when) + seg('belum', 'balik', `<span class="agestack">${ageSegs(cnt.belum, { node: 'belum' })}</span>`),
       leg('sudah', 'balik', '3.2') + leg('belum', 'balik', '3.3'), chips);
   const steps = `<div class="sk-w"><h3 class="sub-h"><span class="no">3.1</span>${esc(t('sk.title'))}</h3><p class="sub-d">${esc(t('sk.sub'))}</p>
-    <div class="sk-box" id="sankey"></div><p class="sk-foot"><span class="st-mk">${esc(t('m.key'))}</span></p></div><div class="st-mob">${steps0()}</div>`;
+    <div class="sk-box" id="sankey"></div>${colorKey(['ink', 'nd', 'none', 'when', 'age', 'm'])}</div><div class="st-mob">${steps0()}</div>`;
   FLOWCNT = cnt;
   // 3.4 sudah balik: sampai tahap mana (checkpoint dinamis) · 3.5 belum balik: tertahan di status apa
   const sud = cnt.sudah, tot = sud.length || 1;
@@ -2282,8 +2304,8 @@ function renderFlow(cnt) {
         `<span class="sc-fl agestack" style="width:${pct(blr.length, b2.length)}%">${ageSegs(blr)}</span>`, '', `${amt(blr.length, sumV(blr))} <span class="sc-k t-ungu">${esc(t('sc.ungu', { n: fmt(blr.filter(r => r.sev === 'ungu').length) }))}</span>`)}</span></div>`;
   };
   $('#flow').innerHTML = `${steps}
-    <div class="fd">${panel('3.2', 'st.q4', 'sudah', cps + `<p class="cp-leg"><i class="sw-i c-ret"></i>${esc(t('cp.leg'))}</p>`)}${panel('3.3', 'st.q5', 'belum', sts + `<p class="cp-leg"><i class="sw-i age-sw"></i>${esc(t('st.leg'))}</p>`)}</div>
-    <div class="scs"><h3 class="sub-h"><span class="no">3.4</span>${t('fl.sc')}</h3><div class="sc-g">${sc('INTRACITY')}${sc('DOMESTIK')}</div></div>`;
+    <div class="fd">${panel('3.2', 'st.q4', 'sudah', cps + `<p class="cp-leg"><i class="sw-i c-ret"></i>${esc(t('cp.leg'))}</p>`)}${panel('3.3', 'st.q5', 'belum', sts + `<p class="cp-leg">${esc(t('st.leg'))}</p>${colorKey(['age'])}`)}</div>
+    <div class="scs"><h3 class="sub-h"><span class="no">3.4</span>${t('fl.sc')}</h3><div class="sc-g">${sc('INTRACITY')}${sc('DOMESTIK')}</div>${colorKey(['ret', 'age', 'tick', 'marks'])}</div>`;
 }
 
 // Diagram alir (Sankey) kiri → kanan: lebar pita = jumlah AWB; warna = fungsi (tinta induk, biru sudah balik, warna umur belum balik, abu bukan POD balik, arsir belum terkirim)
@@ -2361,7 +2383,7 @@ function agingChart() {
   $('#aging-viz').innerHTML = `${mix}<h3 class="sub-h ag-ch"><span class="no">4.2</span>${esc(t('ag.per'))}</h3><div class="ag-chart">${cols.map(({ b, nb }) => `<div class="ag-col${b.i === medB ? ' is-med' : ''}">
       <div class="ag-plot"><div class="ag-bar"><button type="button" class="ag-v" data-open="${spec({ node: 'belum', bk: b.i })}" data-tip="${esc(`${nl('belum')} · ${b.label} ${U()}: ${fmt(nb.length)} AWB · ${rp(sumV(nb), true)}`)}">${amt(nb.length, sumV(nb))}</button>
         <div class="ag-stack" style="height:${(nb.length / max) * 100}%">${AGE(nb).map(o => `<span class="bg-${o.x.k}" style="flex:${o.rows.length} 0 0" data-open="${spec({ node: 'belum', bk: b.i, sev: o.x.k })}" data-tip="${esc(`${nl('belum')} · ${b.label} ${U()} · ${L(o.x.label)}: ${fmt(o.rows.length)} AWB · ${rp(sumV(o.rows), true)}`)}"></span>`).join('')}</div></div></div>
-      <div class="ag-x">${b.label} ${U()}<small>${fp(pct(nb.length, B.length))}</small>${b.i === medB ? `<span class="ag-md">${esc(t('ag.mdk'))}</span>` : ''}</div></div>`).join('')}</div>`;
+      <div class="ag-x">${b.label} ${U()}<small>${fp(pct(nb.length, B.length))}</small>${b.i === medB ? `<span class="ag-md">${esc(t('ag.mdk'))}</span>` : ''}</div></div>`).join('')}</div>${colorKey(['age', 'sla'])}`;
 }
 function renderAging() { agingChart(); }
 

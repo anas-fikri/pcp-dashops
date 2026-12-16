@@ -79,7 +79,8 @@
         "island_follows_tier": true,
         "sankey_route_level": true,
         "now_hierarchy_levels": false,
-        "now_summary_then_tree_table": true
+        "now_summary_then_tree_table": true,
+        "color_key_per_visual": true
       },
       "conformance": "pass",
       "status": "specified",
