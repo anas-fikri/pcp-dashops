@@ -434,6 +434,14 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v61 — Bagian 2: ringkasan dulu, lalu rincian sebagai tabel pohon (16 Des 2026; menggantikan v60)
+**Kenapa v60 terasa rusak** (analisis): (1) dua jenis komponen bercampur dalam satu tangga — chip satu baris di tingkat 1/3/4, kartu tinggi bergrafik di tingkat 2/5 — sehingga mata tidak menemukan pola; (2) tiap tingkat menjorok, jadi angka tidak pernah berada di kolom yang sama dan tidak bisa dibandingkan dengan melirik ke bawah; (3) kartu Terkirim yang tinggi meninggalkan ruang kosong besar di sebelah Belum Terkirim; (4) ringkasan (angka yang paling sering dicari) baru muncul di tingkat 5, paling bawah.
+**Pola yang dipakai** = pola yang sudah akrab bagi pembaca angka operasional: **laporan bertingkat seperti laporan keuangan / outline Excel** — nama menjorok, angka rata kanan dalam kolom tetap, dan **ringkasan di atas** (inverted pyramid: jawaban dulu, rincian sesudahnya).
+- **2.1 Ringkasan**: 4 kartu seperti sebelum v60 (Terkirim → Sudah Balik → Tepat waktu; Belum Balik) — jawaban cepat dalam 5 detik.
+- **2.2 Rincian · dari total ke detail**: tabel pohon 11 baris — Semua kiriman › Terkirim › POD Balik › Intracity / Domestik › Sudah / Belum Balik; lalu Bukan POD Balik dan Belum Terkirim. Kolom: AWB · Rp · % dari induk · batang porsi dari semua kiriman (warna = fungsi: biru sudah balik, warna umur untuk belum balik, arsir belum terkirim, netral untuk struktur). Garis siku menunjukkan induk. Setiap baris = daftar AWB-nya.
+- **2.3 Target yang perlu tindakan**, **2.4 Sudah balik per bulan kirim** (isi tidak berubah).
+- HP: kolom % disembunyikan, batang turun ke baris sendiri.
+
 ## v60 — Bagian 2 mengikuti pohon POD: angka dulu (bertingkat), target sesudahnya (16 Des 2026)
 - Masukan user: angka di bagian 2 lebih mudah dipahami bila disusun bertingkat dari ringkasan ke detail, sesuai kerangka/pohon POD.
 - **2.1 Angka utama · dari total ke detail** (sebelumnya 2.2) kini 5 tingkat yang menjorok makin dalam dengan rel di kiri: **1 Kiriman** (Semua kiriman) → **2 Status kirim** (kartu Terkirim + Belum Terkirim) → **3 Jenis POD** (POD Balik / Bukan POD Balik) → **4 Rute** (Intracity / Domestik) → **5 Status POD balik** (kartu Sudah Balik, Tepat waktu, Belum Balik). Tingkat 1, 3, 4 = chip ringkas satu baris (nama, AWB, Rp, % dari induk); tingkat 2 dan 5 tetap kartu dengan grafik mingguan.
