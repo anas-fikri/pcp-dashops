@@ -94,7 +94,7 @@ Implikasi data: tabel kanonik perlu kolom `stpod_no` dan `podp_no` supaya satu r
 | Hitam | Aman | 0 … s−3 | 0–3 | 0–4 |
 | Oranye | Mendekati SLA | s−2 … s−1 | 4–5 | 5–6 |
 | Merah | Lewat SLA | s … s+3 | 6–9 | 7–10 |
-| Ungu | Kritis, eskalasi (= overdue) | ≥ s+4 | ≥10 | ≥11 |
+| Ungu | Eskalasi (≥ 4 HK lewat SLA; dulu "Kritis") | ≥ s+4 | ≥10 | ≥11 |
 
   Untuk SLA 6 HK hasilnya sama dengan catatan asli (gap hari ke-9 masuk merah).
 - **"Sort"** di sketsa diterjemahkan sebagai urutan default daftar detail: **umur terlama di atas**. Semua kolom utama bisa diurutkan ulang.
@@ -148,7 +148,7 @@ Catatan: aplikasi Laravel saat ini masih memakai SLA per scope (5/10 hari kalend
 - Filter: Tanggal kirim (**preset** *atau* **rentang tanggal**), Customer, Scope, **Internal / Perwakilan**, **Tier** (Tier 1 · kota utama, Tier 2 · kota lanjutan, Remote Area; sebelum v28 bernama Branch level) › **Cabang utama** (v29: hanya cabang utama, dikelompokkan per Region; sub-cabang ikut terhitung).
 - Semua angka cabang = **cabang tujuan** (yang mengantar & wajib mengembalikan POD). Cabang asal tampil di daftar AWB.
 - Angka hari selalu bulat (tanpa desimal); persentase 1 desimal.
-- Banner kondisi hanya menyebut alasan pemicu; latarnya mengikuti warna alasan utama (ungu bila penyebabnya POD kritis/ungu).
+- Banner kondisi hanya menyebut alasan pemicu; latarnya mengikuti warna alasan utama (ungu bila penyebabnya POD eskalasi/ungu).
 - Tabel aging: **angka** diwarnai sesuai warna umur dominan di sel itu (bukan latar).
 
 ### Master cabang dari coverage area (v5, 25 Nov 2026)

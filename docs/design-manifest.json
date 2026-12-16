@@ -81,7 +81,8 @@
         "now_hierarchy_levels": false,
         "now_summary_then_tree_table": true,
         "color_key_per_visual": true,
-        "tree_matches_sankey": true
+        "tree_matches_sankey": true,
+        "sev_purple_named_eskalasi": true
       },
       "conformance": "pass",
       "status": "specified",

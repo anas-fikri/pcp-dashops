@@ -434,6 +434,11 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v64 — "Kritis" diganti "Eskalasi" (16 Des 2026)
+- Keputusan user (setelah analisa): status umur ungu (≥ 4 HK lewat SLA) bernama **Eskalasi** (EN: *Escalate*). "Over SLA" ditolak karena bertabrakan dengan "Lewat SLA" (6–9 HK) dan "Melewati SLA (total)".
+- Urutan status umur: **Aman → Mendekati SLA → Lewat SLA → Eskalasi** (tiga kondisi, lalu tindakan). Warna ungu & rentang hari tidak berubah.
+- Diterapkan di seluruh teks (kartu target "POD eskalasi (≥ 4 HK lewat SLA) ≤ 15%", ranking "eskalasi terbanyak", legenda, tooltip, modal, Excel), `config/pod.php` (`ungu.name`), dan spec.
+
 ## v63 — 2.2 dan 3.1 menampilkan angka yang sama (16 Des 2026)
 - Masukan user: "angka pada 2.2 dan 3.1 beda?". Hasil cek 8 kondisi filter: angka dasar **selalu sama** (7 node bersama, 0 selisih). Yang beda adalah **pengelompokan**: 3.1 menampilkan Sudah / Belum Balik sebagai total (3.921 · 607), sedangkan 2.2 hanya per rute (1.579 + 2.342; 235 + 372), sehingga angka total & persennya (86,6% vs 87,0% / 86,3%) tidak pernah terlihat di 2.2.
 - Perbaikan: 2.2 diberi dua **baris subtotal Σ** di bawah POD Balik — **Total Sudah Balik** dan **Total Belum Balik** (Intracity + Domestik), latar tipis + garis putus di atas, persen terhadap POD Balik. Kini setiap angka kolom 3.1 sampai Sudah / Belum Balik muncul sama persis di 2.2.

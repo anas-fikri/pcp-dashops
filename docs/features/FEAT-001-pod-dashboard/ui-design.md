@@ -197,6 +197,8 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v64 — Kritis → Eskalasi (16 Des 2026).** Lihat `design.md` v64. *Verifikasi:* E2E v64 **191/191** (tes baru: 0 "Kritis/Critical" di teks, tooltip, aria-label; v63 gagal dengan 229 kemunculan), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
+
 **v63 — 2.2 = 3.1 (16 Des 2026).** Lihat `design.md` v63. *Verifikasi:* E2E v63 **190/190** (tes baru: 9 angka 3.1 sama persis di 2.2, total Sudah + Belum = POD Balik; v62 gagal), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
 
 **v62 — legenda warna per visual (16 Des 2026).** Lihat `design.md` v62. *Verifikasi:* E2E v62 **189/189** (tes baru: 9 blok berwarna masing-masing punya legenda, setiap warna bernama & berswatch; tes legenda lama diarahkan ke legenda per blok; v61 gagal), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
