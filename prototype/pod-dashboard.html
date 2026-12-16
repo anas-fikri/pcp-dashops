@@ -1067,6 +1067,20 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .pv[data-open]:hover { fill: color-mix(in srgb, var(--accent) 30%, var(--soft)); }
 /* v39: bagian 2 — tren mini per minggu POS, kolom "balik di", panah alur */
 #kpis .kpi { position: relative; }
+/* v60: angka utama bertingkat (pohon POD) — baris per tingkat, menjorok ke kanan, garis rel di kiri */
+#kpis.kpis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; border: 0; background: none; overflow: visible; }
+#kpis .lvr { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: start; padding-left: calc((var(--lv) - 1) * 18px); }
+#kpis .lvr[data-lv="1"] { --lv: 1; } #kpis .lvr[data-lv="2"] { --lv: 2; } #kpis .lvr[data-lv="3"] { --lv: 3; } #kpis .lvr[data-lv="4"] { --lv: 4; } #kpis .lvr[data-lv="5"] { --lv: 5; }
+#kpis .lvt { display: flex; align-items: center; gap: 6px; padding-top: 8px; font-size: var(--t-meta); font-weight: 600; color: var(--muted); border-left: 2px solid var(--line); padding-left: 8px; min-height: 24px; }
+#kpis .lvn { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); font-size: 10.5px; color: var(--ink); }
+#kpis .lvi { display: flex; flex-wrap: wrap; gap: 8px; align-items: start; }
+#kpis .lvg .lvi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+#kpis .lvg .lvi > .kch { justify-self: start; align-self: start; margin-top: 2px; }
+.kch { white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; text-align: left; }
+.kch.main { border-color: color-mix(in srgb, var(--ink) 45%, var(--line)); }
+.kch:hover { border-color: var(--ink); } .kch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.kch-l { font-weight: 600; } .kch b { font-size: 17px; font-variant-numeric: tabular-nums; } .kch small, .kch-p { color: var(--muted); font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { #kpis .lvr { grid-template-columns: 1fr; gap: 4px; padding-left: calc((var(--lv) - 1) * 8px); } #kpis .lvg .lvi { grid-template-columns: 1fr; gap: 14px; } #kpis .lvt { padding-top: 0; } .kch { white-space: normal; flex-wrap: wrap; max-width: 100%; box-sizing: border-box; } #kpis .lvg .lvi > .kch { justify-self: stretch; } }
 .k-sp { display: grid; gap: 3px; margin-top: 4px; }
 .kspark { position: relative; display: block; height: 40px; }
 .ks-g { display: flex; align-items: flex-end; gap: 2px; height: 100%; }
@@ -1081,7 +1095,7 @@ h2 .term:hover::after, h2 .term:focus-visible::after { background: var(--ink); b
 .ks-t { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--ink); pointer-events: none; }
 .ks-x { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ks-x.ks-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; text-align: center; }
-#kpis .kpi[data-k="kirim"]::after, #kpis .kpi[data-k="ret"]::after { content: '→'; position: absolute; right: -11px; top: 4px; width: 20px; height: 20px; display: grid; place-items: center; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 50%; }
+#kpis .kpi[data-k="ret"]::after { content: '→'; position: absolute; right: -11px; top: 4px; width: 20px; height: 20px; display: grid; place-items: center; font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 50%; }
 @media (max-width: 860px) { #kpis .kpi[data-k]::after { display: none; } .ks-x:not(.ks-4) > :nth-child(2) { display: none; } }
 .ks-x > span { white-space: nowrap; }
 .motion .in .ks-c > :is(.ks-b, .ks-st) { transform-origin: center bottom; animation: m-gy 700ms var(--ease) backwards; animation-delay: 260ms; }
@@ -1180,9 +1194,9 @@ body.present .rules-box { display: none; } body.present .sec { border: 0; border
 
   <section class="sec slide" id="s-now" aria-labelledby="now-title">
     <div class="sec-h"><h2 id="now-title"><span class="no">2</span><span class="term" data-t="now.title" data-tt="now.tip"></span></h2><span class="sec-m" id="now-meta"></span><button type="button" class="xbtn" data-xport="now" data-tt="xp.tip"><span data-t="xp"></span></button></div>
-    <div class="verdict" id="status" aria-live="polite"></div>
-    <div class="sub-blk" id="kpi-blk"><h3 class="sub-h"><span class="no">2.2</span><span data-t="kp.h"></span></h3><p class="sub-d" data-t="kp.d"></p>
+    <div class="sub-blk" id="kpi-blk"><h3 class="sub-h"><span class="no">2.1</span><span data-t="kp.h"></span></h3><p class="sub-d" data-t="kp.d"></p>
     <div class="kpis" id="kpis"></div></div>
+    <div class="verdict" id="status" aria-live="polite"></div>
     <div class="tgts" id="targets"></div>
     <div class="legend" id="legend"></div>
   </section>
@@ -1472,7 +1486,7 @@ const T = {
   'rk.tip': ['Open the AWB list not returned for {x}', 'Buka daftar AWB belum balik untuk {x}'],
   'kl.ot': ['On time', 'Tepat waktu'], 'vc.h': ['Targets that need action', 'Target yang perlu tindakan'], 'vc.hok': ['Targets', 'Target'],
   'vc.d': ['not met first (!) · click a card for its AWB list', 'yang belum tercapai di depan (!) · klik kartu untuk daftar AWB-nya'],
-  'kp.h': ['Main figures', 'Angka utama'], 'kp.d': ['Delivered → returned → on time; not returned = still to chase · small charts per POS week (last 12), click a column for its AWB list', 'Terkirim → sudah balik → tepat waktu; belum balik = yang masih harus ditagih · grafik kecil per minggu POS (12 terakhir), klik kolom untuk daftar AWB-nya'],
+  'kp.h': ['Main figures · from total to detail', 'Angka utama · dari total ke detail'], 'lv.h1': ['Shipments', 'Kiriman'], 'lv.h2': ['Delivery', 'Status kirim'], 'lv.h3': ['POD type', 'Jenis POD'], 'lv.h4': ['Route', 'Rute'], 'lv.h5': ['POD status', 'Status POD balik'], 'lv.of': ['{p} of {x}', '{p} dari {x}'], 'kp.d': ['Read top-down, like the POD tree: all shipments → delivered → POD to return → route → returned / not returned · small charts per POS week (last 12), click a column for its AWB list', 'Dibaca dari atas seperti pohon POD: semua kiriman → terkirim → POD balik → rute → sudah / belum balik · grafik kecil per minggu POS (12 terakhir), klik kolom untuk daftar AWB'],
   'ks.part': ['(current week, not complete)', '(minggu berjalan, belum lengkap)'], 'lg.line': ['line = target', 'garis = target'], 'ks.wk': ['per POS week', 'per minggu POS'], 'ks.when': ['returned in', 'balik di'],
   'ks.kirim': ['Week of {d}: {n} delivered · {v}', 'Minggu {d}: {n} terkirim · {v}'], 'ks.not': ['Week of {d}: {n} not returned yet · {v}', 'Minggu {d}: {n} belum balik · {v}'],
   'ks.ret': ['Returned in {m}: {n} ({p}) · {v}', 'Balik di {m}: {n} ({p}) · {v}'], 
@@ -2036,7 +2050,7 @@ function renderNow() {
       bar: track(crit, 'var(--sev-ungu)', TARGET.purpleMax), gap: `${okCrit ? '' : `${esc(t('vc.over', { d: gapPt(crit, TARGET.purpleMax) }))} · `}${amtTxt(unguRows, 'vc.n')}`, tip: t('vc.ungu.tip') },
   ];
   const miss = cards.filter(x => !x.ok);
-  $('#status').innerHTML = `<h3 class="sub-h"><span class="no">2.1</span>${esc(t(allOk ? 'vc.hok' : 'vc.h'))}</h3><p class="sub-d vc-top"><b>${esc(t('vc.sum', { n: cards.length - miss.length, m: cards.length }))}</b> · ${esc(t('vc.d'))}</p>`
+  $('#status').innerHTML = `<h3 class="sub-h"><span class="no">2.2</span>${esc(t(allOk ? 'vc.hok' : 'vc.h'))}</h3><p class="sub-d vc-top"><b>${esc(t('vc.sum', { n: cards.length - miss.length, m: cards.length }))}</b> · ${esc(t('vc.d'))}</p>`
     + `<div class="vc-grid">${miss.concat(cards.filter(x => x.ok)).map(vcard).join('')}</div>`;
   const tile = o => `<button type="button" class="kpi" data-k="${o.k}" data-n="${o.n}" data-open="${spec(o.sp)}">
     <span class="k-l" data-tip="${esc(o.tip)}">${o.code ? fm(o.code) : ''}${esc(o.lbl)}</span>
@@ -2062,16 +2076,23 @@ function renderNow() {
   const rW = [0, 1, 2, 3].map(k => ({ k, rows: F.filter(testOf({ node: 'r' + k })) })), rMax = Math.max(1, ...rW.map(x => x.rows.length)), mLbl = k => (k < 3 ? `M+${k}` : '>M+2');
   const sparkRet = spark(rW.map(x => `<span class="ks-c" data-n="${x.rows.length}" data-open="${spec({ node: 'r' + x.k })}" data-tip="${esc(t('ks.ret', { m: mLbl(x.k), n: fmt(x.rows.length), p: fp(pct(x.rows.length, c.sudah)), v: rp(sumV(x.rows), true) }))}"><span class="ks-b c-ret c-r${x.k}" style="height:${pct(x.rows.length, rMax)}%"></span></span>`).join(''), '',
     `<span class="ks-x ks-4">${rW.map(x => `<span>${mLbl(x.k)}</span>`).join('')}</span>`, ' ks-ret');
+  // v60: angka utama bertingkat mengikuti pohon POD — 1 kiriman → 2 status kirim → 3 jenis POD → 4 rute → 5 status POD balik
+  const chip = (id, sp, n, v, par, main) => `<button type="button" class="go kch${main ? ' main' : ''}" data-n="${n}" data-open="${spec(sp)}" data-tip="${esc(`${id}: ${fmt(n)} AWB · ${rp(v, true)}`)}"><span class="kch-l">${esc(id)}</span><b>${fmt(n)}</b><small>${rp(v)}</small>${par ? `<span class="kch-p">${esc(t('lv.of', { p: fp(pct(n, par[0])), x: par[1] }))}</span>` : ''}</button>`;
+  const rowsOf = sp => F.filter(testOf(sp)), scR = ['INTRACITY', 'DOMESTIK'].map(sc => [sc, rowsOf({ node: 'balik', scope: sc })]);
+  const lvr = (k, items, cls = '') => `<div class="lvr${cls}" data-lv="${k}"><span class="lvt"><span class="lvn">${k}</span>${esc(t('lv.h' + k))}</span><div class="lvi">${items}</div></div>`;
   $('#kpis').innerHTML = [
-    tile({ k: 'kirim', code: 'kirim', n: c.kirim, sp: { node: 'kirim' }, lbl: nl('kirim'), tip: L(NODE.kirim.def), big: `<b>${fmt(c.kirim)}</b>`, v: c.vKirim,
+    lvr(1, chip(nl('all'), { node: 'all' }, c.all, sumV(F), null, true)),
+    lvr(2, tile({ k: 'kirim', code: 'kirim', n: c.kirim, sp: { node: 'kirim' }, lbl: nl('kirim'), tip: L(NODE.kirim.def), big: `<b>${fmt(c.kirim)}</b>`, v: c.vKirim,
       bar: `<span class="trk stack"><span class="c-ret" style="flex:${c.sudah} 0 0"></span><span class="agestack" style="flex:${c.belum} 0 0">${ageSegs(c.belumRows)}</span><span class="c-none" style="flex:${c.kirim - c.balik} 0 0"></span><span class="c-nd" style="flex:${c.nd} 0 0"></span></span>`,
-      ctx: esc(t('kx.kirim', { p: fp(pct(c.kirim, c.all)), n: fmt(c.all), x: fmt(c.nd) })), spark: sparkKirim }),
-    tile({ k: 'ret', code: 'sudah', n: c.sudah, sp: { node: 'sudah' }, lbl: nl('sudah'), tip: L(NODE.sudah.def), big: `<b>${fp(pct(c.sudah, c.balik))}</b>`, v: c.vSudah,
+      ctx: esc(t('kx.kirim', { p: fp(pct(c.kirim, c.all)), n: fmt(c.all), x: fmt(c.nd) })), spark: sparkKirim }) + chip(nl('ND'), { node: 'ND' }, c.nd, sumV(rowsOf({ node: 'ND' })), [c.all, nl('all')]), ' lvg'),
+    lvr(3, chip(nl('balik'), { node: 'balik' }, c.balik, sumV(rowsOf({ node: 'balik' })), [c.kirim, nl('kirim')], true) + chip(nl('tidak'), { node: 'tidak' }, c.kirim - c.balik, sumV(rowsOf({ node: 'tidak' })), [c.kirim, nl('kirim')])),
+    lvr(4, scR.map(([sc, rr]) => chip(t('sc.' + sc), { node: 'balik', scope: sc }, rr.length, sumV(rr), [c.balik, nl('balik')], true)).join('')),
+    lvr(5, [tile({ k: 'ret', code: 'sudah', n: c.sudah, sp: { node: 'sudah' }, lbl: nl('sudah'), tip: L(NODE.sudah.def), big: `<b>${fp(pct(c.sudah, c.balik))}</b>`, v: c.vSudah,
       bar: track(pct(c.sudah, c.balik), 'var(--data-ret)'), ctx: esc(t('kx.ret', { n: fmt(c.sudah), b: fmt(c.balik) })), spark: sparkRet }),
     tile({ k: 'ot', n: c.ontime, sp: { node: 'sudah', ot: true }, lbl: t('kl.ot'), tip: t('k5.tip'), big: `<b class="${okOt ? 't-ok' : ''}">${fp(ot)}</b>`, v: c.vOntime,
       bar: track(ot, 'var(--data-ret)', TARGET.ot), ctx: `${esc(t('kx.ot', { n: fmt(c.ontime), s: fmt(c.sudah), t: TARGET.ot }))} ${(() => { const q = prevOtAsOf(); return deltaHtml(ot, q.p, 'p', true, q.p == null ? '' : t('d.ot.tip', { a: fd(q.a), b: fd(q.b), c: fd(q.cut), p: fp(q.p), n: fmt(q.n), s: fmt(q.s), x: fp(pct(cp.ontime, cp.sudah)) })); })()}`, spark: sparkOt }),
     tile({ k: 'not', code: 'belum', n: c.belum, sp: { node: 'belum' }, lbl: nl('belum'), tip: L(NODE.belum.def), big: `<b>${fmt(c.belum)}</b>`, v: c.vBelum,
-      bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>`, spark: sparkNot }),
+      bar: `<span class="trk stack">${ageSegs(c.belumRows)}</span>`, ctx: `<span class="t-ungu">${esc(t('kx.crit', { n: fmt(c.ungu), p: fp(crit), m: TARGET.purpleMax }))}</span>`, spark: sparkNot })].join(''), ' lvg'),
   ].join('');
   // target bertingkat per bulan kirim: 1 bulan lalu >= TARGET.m1 %, >= 2 bulan lalu wajib 100%
   const tg = (k, S2) => {

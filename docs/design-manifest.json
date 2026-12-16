@@ -77,7 +77,8 @@
         "official_main_branches": true,
         "tier1_main_only": true,
         "island_follows_tier": true,
-        "sankey_route_level": true
+        "sankey_route_level": true,
+        "now_hierarchy_levels": true
       },
       "conformance": "pass",
       "status": "specified",

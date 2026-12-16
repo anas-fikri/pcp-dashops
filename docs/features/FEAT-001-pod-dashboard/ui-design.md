@@ -197,6 +197,8 @@ Lihat `design.md` v28. *Verifikasi:*
 - E2E v41 **159/159**. Cek baru: label kolom akhir 3.1 sejajar node (≤ 4 px), node ≥ 18 px, 2 judul kelompok, tak ada teks terpotong; tanpa kunci i18n ganda; detail AWB tanpa placeholder & baris posisi ≠ status. Ketiga cek baru **gagal di v40** (terbukti menangkap masalahnya) dan lulus di v41.
 - axe 0 pelanggaran (6 kondisi, termasuk modal daftar & detail AWB). ESLint 0.
 
+**v60 — 2.1 bertingkat (pohon POD), 2.2 target (16 Des 2026).** Lihat `design.md` v60. *Verifikasi:* E2E v60 **188/188** (2 tes baru: tingkat 1–5 menjumlah ke induk + menjorok + ber-Rp + urutan 2.1→2.2; tiap chip = daftar AWB sebanyak angkanya; v59 gagal), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, HP 390 tanpa geser, `php artisan test` 11/11, pint lulus.
+
 **v59 — Sankey + Intracity/Domestik (16 Des 2026).** Lihat `design.md` v59. *Verifikasi:* E2E v59 **186/186** (tes Sankey diperbarui ke 6 kolom + 2 tes baru: Intracity + Domestik = POD Balik dan Sudah/Belum = jumlah aliran dari keduanya; klik Intracity = daftar AWB sebanyak angkanya; gagal di v58 sebagai baseline), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, `php artisan test` 11/11, pint lulus.
 
 **v58 — pulau mengikuti Tier; tooltip peta (15 Des 2026).** Lihat `design.md` v58. *Verifikasi:* E2E v58 **184/184** (7 tes baru; tes pulau gagal di v57 sebagai baseline), audit angka 12 kondisi 0 selisih, axe 0, ESLint 0, `php artisan test` 11/11, pint lulus, 1366×768 tetap muat.

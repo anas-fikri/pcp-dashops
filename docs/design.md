@@ -434,6 +434,13 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v60 — Bagian 2 mengikuti pohon POD: angka dulu (bertingkat), target sesudahnya (16 Des 2026)
+- Masukan user: angka di bagian 2 lebih mudah dipahami bila disusun bertingkat dari ringkasan ke detail, sesuai kerangka/pohon POD.
+- **2.1 Angka utama · dari total ke detail** (sebelumnya 2.2) kini 5 tingkat yang menjorok makin dalam dengan rel di kiri: **1 Kiriman** (Semua kiriman) → **2 Status kirim** (kartu Terkirim + Belum Terkirim) → **3 Jenis POD** (POD Balik / Bukan POD Balik) → **4 Rute** (Intracity / Domestik) → **5 Status POD balik** (kartu Sudah Balik, Tepat waktu, Belum Balik). Tingkat 1, 3, 4 = chip ringkas satu baris (nama, AWB, Rp, % dari induk); tingkat 2 dan 5 tetap kartu dengan grafik mingguan.
+- **2.2 Target yang perlu tindakan** (sebelumnya 2.1) dipindah ke bawah angka: baca dulu angkanya, lalu penilaian target.
+- Panah "→" antara Terkirim dan Belum Terkirim dihapus (keduanya saudara, bukan urutan). Di HP chip boleh membungkus.
+- Mode presentasi: slide 2 makin tinggi; 2.2 berada di bawah layar 1440×900 (keputusan pecah/skala slide 2–3 masih menunggu user).
+
 ## v59 — Sankey mengikuti kerangka dasar: jenis POD balik Intracity / Domestik (16 Des 2026)
 - Masukan user (sketsa kerangka dasar): setelah **POD Balik** ada cabang **Intracity / Domestik**, baru **Sudah / Belum Balik**. Sankey 3.1 kini 6 kolom: Semua → Terkirim/Belum Terkirim → POD Balik/Bukan POD Balik → **Intracity/Domestik** → Sudah/Belum Balik → M+n & status umur.
 - Sudah dan Belum Balik masing-masing menerima dua aliran (dari Intracity dan dari Domestik); tooltip & klik aliran = daftar AWB rute itu (mis. "Domestik → Belum Balik"). Klik node Intracity/Domestik = daftar AWB POD balik rute itu. Persen Sudah/Belum tetap terhadap POD Balik.
