@@ -2264,13 +2264,15 @@ function renderSankey() {
   if (!box.clientWidth) return;
   const W = Math.max(700, box.clientWidth), H = 330, nw = 12, gap = 10, LW = 262, MINH = 20, CAP = 22;
   const total = Math.max(1, N('all')), k = (H - gap * 3) / total;
-  const xs = [0, 1, 2, 3, 4].map(i => i * (W - LW - nw) / 4);
-  const belR = cnt.belum, sevs = SEV.map(x => ({ x, rows: belR.filter(r => r.sev === x.k) }));
+  const xs = [0, 1, 2, 3, 4, 5].map(i => i * (W - LW - nw) / 5), LAST = 5;
+  const SCOPES = ['INTRACITY', 'DOMESTIK'], belR = cnt.belum, sevs = SEV.map(x => ({ x, rows: belR.filter(r => r.sev === x.k) }));
   // kolom: [id, induk, isi, kelas warna, spec, label]
   const cols = [
     [['all', null]],
     [['kirim', 'all'], ['ND', 'all']],
     [['balik', 'kirim'], ['tidak', 'kirim']],
+    // v59: jenis POD balik = Intracity / Domestik (kerangka dasar), lalu Sudah / Belum dari keduanya
+    SCOPES.map(sc => ['sc-' + sc, 'balik', { rows: cnt.balik.filter(r => r.scope === sc), sc }]),
     [['sudah', 'balik'], ['belum', 'balik']],
     [...[0, 1, 2, 3].map(i => ['r' + i, 'sudah']), ...sevs.map(o => ['sev-' + o.x.k, 'belum', o])]
   ];
@@ -2278,34 +2280,40 @@ function renderSankey() {
   const pos = {}, out = {};
   const caps = [];
   cols.forEach((col, ci) => { let y = 0, grp = null; col.forEach(([id, par, o]) => { const n = o ? o.rows.length : N(id), hs = Math.max(n ? 2 : 0, n * k);
-    if (ci === 4 && par !== grp) { if (grp) y += 8; caps.push({ y, par }); y += CAP; grp = par; }
-    const h = ci === 4 && n ? Math.max(hs, MINH) : hs;
-    pos[id] = { x: xs[ci], y, h, hs, n, v: o ? sumV(o.rows) : V(id), par, o }; out[id] = 0; y += h + (n ? (ci === 4 ? 4 : gap) : 0); }); });
-  const nm = id => id.startsWith('sev-') ? L(pos[id].o.x.label) : /^r\d$/.test(id) ? (id === 'r3' ? '>M+2' : 'M+' + id[1]) : nl(id);
-  const sp = id => id.startsWith('sev-') ? spec({ node: 'belum', sev: id.slice(4) }) : spec({ node: id });
+    if (ci === LAST && par !== grp) { if (grp) y += 8; caps.push({ y, par }); y += CAP; grp = par; }
+    const h = ci === LAST && n ? Math.max(hs, MINH) : hs;
+    pos[id] = { x: xs[ci], y, h, hs, n, v: o ? sumV(o.rows) : V(id), par, o }; out[id] = 0; y += h + (n ? (ci === LAST ? 4 : gap) : 0); }); });
+  const nm = id => id.startsWith('sc-') ? t('sc.' + id.slice(3)) : id.startsWith('sev-') ? L(pos[id].o.x.label) : /^r\d$/.test(id) ? (id === 'r3' ? '>M+2' : 'M+' + id[1]) : nl(id);
+  const sp = id => id.startsWith('sc-') ? spec({ node: 'balik', scope: id.slice(3) }) : id.startsWith('sev-') ? spec({ node: 'belum', sev: id.slice(4) }) : spec({ node: id });
   const tipOf = id => { const q = pos[id], pp = q.par && pos[q.par]; return `${nm(id)}: ${fmt(q.n)} AWB · ${rp(q.v, true)}${pp ? ` (${fp(pct(q.n, pp.n))} ${t('flow.of', { x: nl(q.par) })})` : ''}`; };
   const ribs = [], nodes = [], labs = [];
-  Object.keys(pos).forEach(id => { const q = pos[id]; if (!q.par || !q.n) return; const pp = pos[q.par], y0 = pp.y + out[q.par]; out[q.par] += q.hs;
+  const links = [];
+  Object.keys(pos).forEach(id => { const q = pos[id]; if (!q.par || !q.n) return;
+    if (id === 'sudah' || id === 'belum') SCOPES.forEach(sc => { const rr = cnt[id].filter(r => r.scope === sc); if (rr.length) links.push([`sc-${sc}`, id, rr.length * k, spec({ node: id, scope: sc }), `${t('sc.' + sc)} → ${nm(id)}: ${fmt(rr.length)} AWB · ${rp(sumV(rr), true)}`]); });
+    else links.push([q.par, id, q.hs, sp(id), tipOf(id), true]); });
+  const inn = {};
+  links.forEach(([a, id, hs, spc, tip, whole]) => { const pp = pos[a], q = pos[id], y0 = pp.y + out[a]; out[a] += hs;
+    const y1 = q.y + (inn[id] || 0), h1 = whole ? q.h : hs; inn[id] = (inn[id] || 0) + hs;
     const x0 = pp.x + nw, x1 = q.x, xm = (x0 + x1) / 2;
-    ribs.push(`<path class="sk-rib ${fillOf(id)}" d="M${x0} ${y0.toFixed(1)}C${xm} ${y0.toFixed(1)} ${xm} ${q.y.toFixed(1)} ${x1} ${q.y.toFixed(1)}V${(q.y + q.h).toFixed(1)}C${xm} ${(q.y + q.h).toFixed(1)} ${xm} ${(y0 + q.hs).toFixed(1)} ${x0} ${(y0 + q.hs).toFixed(1)}Z" data-open="${sp(id)}" data-tip="${esc(tipOf(id))}"/>`); });
+    ribs.push(`<path class="sk-rib ${fillOf(id)}" d="M${x0} ${y0.toFixed(1)}C${xm} ${y0.toFixed(1)} ${xm} ${y1.toFixed(1)} ${x1} ${y1.toFixed(1)}V${(y1 + h1).toFixed(1)}C${xm} ${(y1 + h1).toFixed(1)} ${xm} ${(y0 + hs).toFixed(1)} ${x0} ${(y0 + hs).toFixed(1)}Z" data-open="${spc}" data-tip="${esc(tip)}"/>`); });
   // label: dua baris di kolom 0–3, satu baris di kolom 4; digeser bila bertabrakan
-  cols.forEach((col, ci) => { let last = -1e9; const two = ci < 4, lh = two ? 34 : 17;
-    col.forEach(([id]) => { const q = pos[id]; if (!q.n && ci === 4) return;
-      const isNode = !id.startsWith('sev-');
+  cols.forEach((col, ci) => { let last = -1e9; const two = ci < LAST, lh = two ? 34 : 17;
+    col.forEach(([id]) => { const q = pos[id]; if (!q.n && ci === LAST) return;
+      const isNode = !id.startsWith('sev-') && !id.startsWith('sc-');
       if (id === 'belum') { let yy = q.y; sevs.forEach(o => { const hh = o.rows.length * k; if (hh) nodes.push(`<rect class="sk-n bgf-${o.x.k}" x="${q.x}" y="${yy.toFixed(1)}" width="${nw}" height="${hh.toFixed(1)}"/>`); yy += hh; }); }
       else nodes.push(`<rect class="sk-n ${fillOf(id)}" x="${q.x}" y="${q.y.toFixed(1)}" width="${nw}" height="${Math.max(q.h, 1).toFixed(1)}"/>`);
       let ly = Math.max(q.y + q.h / 2 - lh / 2, last + (two ? 2 : 1)); last = ly + lh;
       const pc = q.par ? `<tspan class="sk-p">${fp(pct(q.n, pos[q.par].n))}</tspan>` : '';
       const attrs = isNode && NODE[id] ? `data-node="${id}" data-n="${q.n}" data-v="${q.v}"` : `data-n="${q.n}"`;
       labs.push(`<g class="sk-l" role="button" tabindex="0" ${attrs} data-open="${sp(id)}" data-tip="${esc(tipOf(id))}" aria-label="${esc(tipOf(id))}">
-        <rect class="hit" x="${q.x - 2}" y="${Math.min(q.y, ly).toFixed(1)}" width="${LW - 10}" height="${Math.max(q.h, lh).toFixed(1)}"/>
+        <rect class="hit" x="${q.x - 2}" y="${Math.min(q.y, ly).toFixed(1)}" width="${ci === LAST ? LW - 10 : Math.min(LW - 10, xs[1] - nw)}" height="${Math.max(q.h, lh).toFixed(1)}"/>
         ${two ? `<text x="${q.x + nw + 6}" y="${(ly + 13).toFixed(1)}"><tspan class="sk-t">${esc(nm(id))}</tspan> ${pc}</text><text x="${q.x + nw + 6}" y="${(ly + 29).toFixed(1)}"><tspan class="sk-b">${fmt(q.n)}</tspan><tspan class="sk-m"> AWB · ${esc(rp(q.v))}</tspan></text>`
         : `<text x="${q.x + nw + 6}" y="${(ly + 12).toFixed(1)}"><tspan class="sk-t">${esc(nm(id))}</tspan> <tspan class="sk-b">${fmt(q.n)}</tspan><tspan class="sk-m"> ${esc(rp(q.v))}</tspan> ${pc}</text>`}</g>`); });
   });
   const hBox = Math.max(H, ...Object.values(pos).map(q => q.y + q.h)) + 6;
   box.innerHTML = `<svg class="sk" viewBox="0 0 ${W} ${hBox.toFixed(0)}" width="${W}" height="${hBox.toFixed(0)}" role="group" aria-label="${esc(t('sk.title'))}">
     <defs><pattern id="sk-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="sk-hb"/><line x1="0" y1="0" x2="0" y2="5" class="sk-hl"/></pattern></defs>
-    ${ribs.join('')}${nodes.join('')}${caps.map(c => `<text class="sk-cap" x="${xs[4]}" y="${(c.y + 14).toFixed(1)}">${esc(t(c.par === 'sudah' ? 'sk.capR' : 'sk.capB'))}</text>`).join('')}${labs.join('')}</svg>`;
+    ${ribs.join('')}${nodes.join('')}${caps.map(c => `<text class="sk-cap" x="${xs[LAST]}" y="${(c.y + 14).toFixed(1)}">${esc(t(c.par === 'sudah' ? 'sk.capR' : 'sk.capB'))}</text>`).join('')}${labs.join('')}</svg>`;
 }
 
 function agingChart() {

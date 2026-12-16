@@ -434,6 +434,11 @@ Masukan user: visual bagian 2 masih aneh; pemisah tiap bagian kurang jelas; teks
 - **Bagian 2** kini 2.1 *Target yang perlu tindakan* (dulu kotak "Perlu tindakan") · 2.2 *Angka utama* (baru, dengan keterangan cara baca) · 2.3 *Sudah balik per bulan kirim* (dulu 2.1). Minggu berjalan di tren mini ditandai (titik kosong/garis putus/pudar + "minggu berjalan, belum lengkap") agar penurunan di minggu terakhir tidak disalahbaca.
 - Legenda target: ✓ tercapai · ! belum tercapai · | garis = target.
 
+## v59 — Sankey mengikuti kerangka dasar: jenis POD balik Intracity / Domestik (16 Des 2026)
+- Masukan user (sketsa kerangka dasar): setelah **POD Balik** ada cabang **Intracity / Domestik**, baru **Sudah / Belum Balik**. Sankey 3.1 kini 6 kolom: Semua → Terkirim/Belum Terkirim → POD Balik/Bukan POD Balik → **Intracity/Domestik** → Sudah/Belum Balik → M+n & status umur.
+- Sudah dan Belum Balik masing-masing menerima dua aliran (dari Intracity dan dari Domestik); tooltip & klik aliran = daftar AWB rute itu (mis. "Domestik → Belum Balik"). Klik node Intracity/Domestik = daftar AWB POD balik rute itu. Persen Sudah/Belum tetap terhadap POD Balik.
+- Warna node rute = netral (tinta), sama seperti node struktur lain; tidak menambah warna baru.
+
 ## v58 — tombol pulau mengikuti Tier; tooltip peta dirapikan (15 Des 2026)
 - **Tombol pulau** kini menghitung AWB **pada titik yang tergambar di pulau itu** (lokasi titik cabang), bukan provinsi tujuan AWB. Jumlah semua pulau = jumlah titik di peta, di setiap Tier. Sebelumnya mis. Remote Area: Sulawesi 3 padahal tidak ada titik di Sulawesi; Tier 2: Nusa Tenggara 15 padahal titiknya 13.
 - **Pulau bernilai 0 dinonaktifkan** (pudar, tidak bisa diklik). Bila pulau yang sedang dibuka menjadi 0 setelah Tier diganti, zoom kembali ke Semua.
